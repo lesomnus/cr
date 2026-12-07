@@ -17,6 +17,7 @@ import (
 	"github.com/lesomnus/cr/cmd"
 	"github.com/lesomnus/cr/server/pd"
 	"github.com/lesomnus/payday/config"
+	"github.com/lesomnus/payday/frame"
 	"github.com/lesomnus/payday/pdid"
 	"github.com/lesomnus/payday/pdpb"
 	"github.com/lesomnus/payday/spin"
@@ -29,6 +30,12 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/test/bufconn"
 )
+
+type called struct{ grpc.ServerStream }
+
+func (s called) Context() context.Context {
+	return frame.Into(s.ServerStream.Context(), frame.New(pdid.New(1), pdid.New(1), frame.Whole()))
+}
 
 func TestPostgresManifestCreationWatch(t *testing.T) {
 	dsn := os.Getenv("CR_TEST_POSTGRES")
@@ -78,7 +85,11 @@ func TestPostgresManifestCreationWatch(t *testing.T) {
 			done := make(chan struct{})
 			go func() { defer close(done); spin.Run(ctx, slices.Values(a.Spin)) }()
 			t.Cleanup(func() { cancel(); <-done })
-			g := grpc.NewServer()
+			// A watch sends rows read as somebody, so the stream needs a caller: here
+			// one with the whole grant, as serve's authentication gives an operator.
+			g := grpc.NewServer(grpc.ChainStreamInterceptor(func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+				return handler(srv, called{ss})
+			}))
 			api.RegisterManifestServiceServer(g, b.Ungated.Manifest())
 			guard := c.Server.Guard(nil)
 			resources, err := pd.Resources(b.Watch, pd.ResourceProjector(b.Ent, nil, guard))
