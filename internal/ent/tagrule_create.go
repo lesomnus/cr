@@ -9,8 +9,8 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/tagrule"
-	"github.com/lesomnus/cr/internal/ent/tenant"
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
+	enttenant "github.com/lesomnus/cr/internal/ent/tenant"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -223,11 +223,11 @@ func (_c *TagRuleCreate) sqlSave(ctx context.Context) (*TagRule, error) {
 func (_c *TagRuleCreate) createSpec() (*TagRule, *sqlgraph.CreateSpec) {
 	var (
 		_node = &TagRule{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tagrule.Table, sqlgraph.NewFieldSpec(tagrule.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(enttagrule.Table, sqlgraph.NewFieldSpec(enttagrule.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &TagRule{config: _c.config}
-		_spec.Returning = tagrule.Columns
+		_spec.Returning = enttagrule.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -242,58 +242,58 @@ func (_c *TagRuleCreate) createSpec() (*TagRule, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Alias(); ok {
-		_spec.SetField(tagrule.FieldAlias, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldAlias, field.TypeString, value)
 		_node.Alias = value
 	}
 	if value, ok := _c.mutation.Desc(); ok {
-		_spec.SetField(tagrule.FieldDesc, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldDesc, field.TypeString, value)
 		_node.Desc = value
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(tagrule.FieldRepo, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Tag(); ok {
-		_spec.SetField(tagrule.FieldTag, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldTag, field.TypeString, value)
 		_node.Tag = value
 	}
 	if value, ok := _c.mutation.Kind(); ok {
-		_spec.SetField(tagrule.FieldKind, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldKind, field.TypeString, value)
 		_node.Kind = value
 	}
 	if value, ok := _c.mutation.Pattern(); ok {
-		_spec.SetField(tagrule.FieldPattern, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldPattern, field.TypeString, value)
 		_node.Pattern = value
 	}
 	if value, ok := _c.mutation.Groups(); ok {
-		_spec.SetField(tagrule.FieldGroups, field.TypeJson, value)
+		_spec.SetField(enttagrule.FieldGroups, field.TypeJson, value)
 		_node.Groups = value
 	}
 	if value, ok := _c.mutation.Keep(); ok {
-		_spec.SetField(tagrule.FieldKeep, field.TypeInt32, value)
+		_spec.SetField(enttagrule.FieldKeep, field.TypeInt32, value)
 		_node.Keep = value
 	}
 	if value, ok := _c.mutation.DateErased(); ok {
-		_spec.SetField(tagrule.FieldDateErased, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateErased, field.TypeTime, value)
 		_node.DateErased = &value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(tagrule.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(tagrule.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	if nodes := _c.mutation.TenantIds(); len(nodes) > 0 {
 		edge := &sqlgraph.EdgeSpec{
 			Rel:     sqlgraph.M2O,
 			Inverse: false,
-			Table:   tagrule.TenantTable,
-			Columns: []string{tagrule.TenantColumn},
+			Table:   enttagrule.TenantTable,
+			Columns: []string{enttagrule.TenantColumn},
 			Bidi:    false,
 			Target: &sqlgraph.EdgeTarget{
-				IdSpec: sqlgraph.NewFieldSpec(tenant.FieldId, field.TypeUuid),
+				IdSpec: sqlgraph.NewFieldSpec(enttenant.FieldId, field.TypeUuid),
 			},
 		}
 		for _, k := range nodes {

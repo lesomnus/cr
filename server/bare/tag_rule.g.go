@@ -9,9 +9,7 @@ import (
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
-	tagrule "github.com/lesomnus/cr/internal/ent/tagrule"
 	patchpb "github.com/lesomnus/protobuf-patch/patchpb"
-	ent1 "github.com/protobuf-orm/ent"
 	dialect "github.com/protobuf-orm/ent/dialect"
 	sql "github.com/protobuf-orm/ent/dialect/sql"
 	sqlgraph "github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -25,6 +23,10 @@ import (
 	uuid "uuid"
 )
 
+import (
+	entTagRule "github.com/lesomnus/cr/internal/ent/tagrule"
+)
+
 type TagRuleServiceServer struct {
 	Store
 
@@ -35,11 +37,14 @@ type TagRuleServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewTagRuleServiceServer(db *ent.Client, opts ...Option) api.TagRuleServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return TagRuleServiceServer{Store: s.Store}
 }
@@ -55,7 +60,7 @@ func TagRuleNarrow(ctx context.Context, scope Scope, p predicate.TagRule) (predi
 	ps := make([]predicate.TagRule, 0, 3)
 
 	// A row that was erased is not a row a read answers with.
-	ps = append(ps, tagrule.DateErasedIsNil())
+	ps = append(ps, entTagRule.DateErasedIsNil())
 	if p != nil {
 		ps = append(ps, p)
 	}
@@ -75,7 +80,7 @@ func TagRuleNarrow(ctx context.Context, scope Scope, p predicate.TagRule) (predi
 	case 1:
 		return ps[0], nil
 	default:
-		return tagrule.And(ps...), nil
+		return entTagRule.And(ps...), nil
 	}
 }
 
@@ -155,7 +160,7 @@ func (st TagRuleServiceServer) create(ctx context.Context, req *api.TagRuleAddRe
 	q.SetKeep(req.GetKeep())
 	q.SetDateUpdated(st.now())
 	if req.HasDateCreated() {
-		q.SetDateCreated(req.GetDateCreated().AsTime())
+		q.SetDateCreated(written(req.GetDateCreated().AsTime()))
 	} else {
 		q.SetDateCreated(st.now())
 	}
@@ -163,7 +168,10 @@ func (st TagRuleServiceServer) create(ctx context.Context, req *api.TagRuleAddRe
 }
 
 func (s TagRuleServiceServer) Add(ctx context.Context, req *api.TagRuleAddRequest) (*api.TagRule, error) {
-	tx, err := ent1.JoinTx[*ent.Client, *ent.Tx](ctx, s.Db, s.Rec != nil)
+	if s.admission != nil {
+		ctx = request(ctx, req)
+	}
+	tx, err := join(ctx, s.Db, s.Rec != nil || s.admission != nil, s.admission != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -178,7 +186,7 @@ func (s TagRuleServiceServer) Add(ctx context.Context, req *api.TagRuleAddReques
 	}
 
 	var stored *ent.TagRule
-	if snapshotOptions(s.Rec, api.TagRuleService_Add_FullMethodName).Value {
+	if s.images(api.TagRuleService_Add_FullMethodName).Value {
 		q.Stored(&stored)
 	}
 
@@ -204,10 +212,11 @@ func (s TagRuleServiceServer) Add(ctx context.Context, req *api.TagRuleAddReques
 	if stored != nil {
 		value = s.image(stored.Proto())
 	}
-	if err := record(ctx, s.Rec, st.Db, Change{
-		By:    api.TagRuleService_Add_FullMethodName,
-		Key:   u.Id,
-		Value: value,
+	if err := record(ctx, s.Rec, s.admission, st.Db, Change{
+		Entity: "app.TagRule",
+		By:     api.TagRuleService_Add_FullMethodName,
+		Key:    u.Id,
+		Value:  value,
 	}); err != nil {
 		return nil, err
 	}
@@ -261,7 +270,9 @@ func (s TagRuleServiceServer) Get(ctx context.Context, req *api.TagRuleGetReques
 	}
 
 	q := s.Db.TagRule.Query().Where(p)
-	TagRuleSelectInit(q, req.GetSelect())
+	if err := TagRuleSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -274,74 +285,95 @@ func (s TagRuleServiceServer) Get(ctx context.Context, req *api.TagRuleGetReques
 }
 
 func selectTagRuleKey(q *ent.TagRuleQuery) {
-	q.Select(tagrule.FieldId)
+	q.Select(entTagRule.FieldId)
 }
 
 func TagRuleSelectedFields(m *api.TagRuleSelect) []string {
 	if m.GetAll() {
-		return tagrule.Columns
+		return entTagRule.Columns
 	}
 
-	vs := make([]string, 0, len(tagrule.Columns))
+	vs := make([]string, 0, len(entTagRule.Columns))
 	{
-		vs = append(vs, tagrule.FieldId)
+		vs = append(vs, entTagRule.FieldId)
 	}
 	if m.GetAlias() {
-		vs = append(vs, tagrule.FieldAlias)
+		vs = append(vs, entTagRule.FieldAlias)
 	}
 	if m.GetDesc() {
-		vs = append(vs, tagrule.FieldDesc)
+		vs = append(vs, entTagRule.FieldDesc)
 	}
 	if m.GetRepo() {
-		vs = append(vs, tagrule.FieldRepo)
+		vs = append(vs, entTagRule.FieldRepo)
 	}
 	if m.GetTag() {
-		vs = append(vs, tagrule.FieldTag)
+		vs = append(vs, entTagRule.FieldTag)
 	}
 	if m.GetKind() {
-		vs = append(vs, tagrule.FieldKind)
+		vs = append(vs, entTagRule.FieldKind)
 	}
 	if m.GetPattern() {
-		vs = append(vs, tagrule.FieldPattern)
+		vs = append(vs, entTagRule.FieldPattern)
 	}
 	if m.GetGroups() {
-		vs = append(vs, tagrule.FieldGroups)
+		vs = append(vs, entTagRule.FieldGroups)
 	}
 	if m.GetKeep() {
-		vs = append(vs, tagrule.FieldKeep)
+		vs = append(vs, entTagRule.FieldKeep)
 	}
 	if m.GetDateErased() {
-		vs = append(vs, tagrule.FieldDateErased)
+		vs = append(vs, entTagRule.FieldDateErased)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, tagrule.FieldDateUpdated)
+		vs = append(vs, entTagRule.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, tagrule.FieldDateCreated)
+		vs = append(vs, entTagRule.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func TagRuleSelect(q *ent.TagRuleQuery, m *api.TagRuleSelect) {
+// TagRuleSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func TagRuleSelect(ctx context.Context, scope Scope, q *ent.TagRuleQuery, m *api.TagRuleSelect) error {
 	if !m.GetAll() {
 		fields := TagRuleSelectedFields(m)
 		q.Select(fields...)
 	}
 	if m.HasTenant() {
+		p, err := TenantNarrow(ctx, scope, nil)
+		if err != nil {
+			return err
+		}
 		q.WithTenant(func(q *ent.TenantQuery) {
-			TenantSelect(q, m.GetTenant())
+			if p != nil {
+				q.Where(p)
+			}
+			err = TenantSelect(ctx, scope, q, m.GetTenant())
 		})
+		if err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
-func TagRuleSelectInit(q *ent.TagRuleQuery, m *api.TagRuleSelect) {
+// TagRuleSelectInit is [TagRuleSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func TagRuleSelectInit(ctx context.Context, scope Scope, q *ent.TagRuleQuery, m *api.TagRuleSelect) error {
 	if m != nil {
-		TagRuleSelect(q, m)
+		return TagRuleSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func (s TagRuleServiceServer) Patch(ctx context.Context, req *api.TagRulePatchRequest) (*api.TagRule, error) {
+	if s.admission != nil {
+		ctx = request(ctx, req)
+	}
 	doc, err := ormpatch.FromPatchRequest(tagRuleOrmEntity, req.ProtoReflect(), nil)
 	if err != nil {
 		if _, ok := status.FromError(err); ok {
@@ -388,14 +420,7 @@ func TagRuleGetKey(ctx context.Context, db *ent.Client, ref *api.TagRuleRef) (uu
 var tagRuleOrmEntity = ormpatch.MustEntityOf(api.File_app_tag_rule_proto, "TagRule")
 
 var tagRulePatchColumns = entpatch.Columns{
-	1: tagrule.FieldId, 2: tagrule.TenantColumn, 4: tagrule.FieldAlias, 6: tagrule.FieldDesc, 8: tagrule.FieldRepo, 9: tagrule.FieldTag, 10: tagrule.FieldKind, 11: tagrule.FieldPattern, 12: tagrule.FieldGroups, 16: tagrule.FieldKeep, 14: tagrule.FieldDateErased, 13: tagrule.FieldDateUpdated, 15: tagrule.FieldDateCreated}
-
-func (s TagRuleServiceServer) Apply(ctx context.Context, req *api.TagRuleApplyRequest) (*api.TagRule, error) {
-	if !req.HasPatch() {
-		return nil, status.Errorf(codes.InvalidArgument, "%s", ormpatch.ErrNoPatch)
-	}
-	return s.apply(ctx, req.GetRef(), req.GetPatch(), api.TagRuleService_Apply_FullMethodName)
-}
+	1: entTagRule.FieldId, 2: entTagRule.TenantColumn, 4: entTagRule.FieldAlias, 6: entTagRule.FieldDesc, 8: entTagRule.FieldRepo, 9: entTagRule.FieldTag, 10: entTagRule.FieldKind, 11: entTagRule.FieldPattern, 12: entTagRule.FieldGroups, 16: entTagRule.FieldKeep, 14: entTagRule.FieldDateErased, 13: entTagRule.FieldDateUpdated, 15: entTagRule.FieldDateCreated}
 
 func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, doc *patchpb.Patch, by string) (*api.TagRule, error) {
 	plan := &ormpatch.Plan{Entity: tagRuleOrmEntity}
@@ -408,6 +433,14 @@ func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, do
 			return nil, status.Errorf(codes.InvalidArgument, "%s", err)
 		}
 		plan = v
+		for i, u := range plan.Writes {
+			switch u.Prop.Number() {
+			case 14, 13, 15:
+				if op, ok := u.Op.(ormpatch.SetColumn); ok {
+					plan.Writes[i].Op = ormpatch.SetColumn{Value: writtenTimestamp(op.Value)}
+				}
+			}
+		}
 	}
 
 	pred, mod, err := entpatch.Build(plan, tagRulePatchColumns, s.Db.Dialect())
@@ -418,7 +451,7 @@ func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, do
 		return nil, status.Errorf(codes.Internal, "%s", err)
 	}
 
-	tx, err := ent1.JoinTx[*ent.Client, *ent.Tx](ctx, s.Db, true)
+	tx, err := join(ctx, s.Db, true, s.admission != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -433,13 +466,13 @@ func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, do
 	}
 	at := &api.TagRuleRef{}
 	at.SetId(k[:])
-	p, err := s.narrow(ctx, tagrule.IdEQ(k))
+	p, err := s.narrow(ctx, entTagRule.IdEQ(k))
 	if err != nil {
 		return nil, err
 	}
 
 	var previous *api.TagRule
-	images := snapshotOptions(s.Rec, by)
+	images := s.images(by)
 	if images.Previous && mod != nil {
 		u, err := st.snapshot(ctx, p, true)
 		if err != nil {
@@ -508,7 +541,8 @@ func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, do
 		if images.Value {
 			value = s.image(out)
 		}
-		if err := record(ctx, s.Rec, st.Db, Change{
+		if err := record(ctx, s.Rec, s.admission, st.Db, Change{
+			Entity:   "app.TagRule",
 			By:       by,
 			Key:      k,
 			Patch:    doc,
@@ -525,6 +559,9 @@ func (s TagRuleServiceServer) apply(ctx context.Context, ref *api.TagRuleRef, do
 }
 
 func (s TagRuleServiceServer) Erase(ctx context.Context, req *api.TagRuleRef) (*api.TagRuleEraseResponse, error) {
+	if s.admission != nil {
+		ctx = request(ctx, req)
+	}
 	p, err := TagRulePick(req)
 	if err != nil {
 		return nil, err
@@ -534,7 +571,7 @@ func (s TagRuleServiceServer) Erase(ctx context.Context, req *api.TagRuleRef) (*
 		return nil, err
 	}
 
-	tx, err := ent1.JoinTx[*ent.Client, *ent.Tx](ctx, s.Db, s.Rec != nil)
+	tx, err := join(ctx, s.Db, s.Rec != nil || s.admission != nil, s.admission != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -545,14 +582,14 @@ func (s TagRuleServiceServer) Erase(ctx context.Context, req *api.TagRuleRef) (*
 
 	var k any
 	var previous *api.TagRule
-	if s.Rec != nil {
-		images := snapshotOptions(s.Rec, api.TagRuleService_Erase_FullMethodName)
+	if s.Rec != nil || s.admission != nil {
+		images := s.images(api.TagRuleService_Erase_FullMethodName)
 		var v *ent.TagRule
 		var err error
 		if images.Previous {
 			v, err = st.snapshot(ctx, p, true)
 		} else {
-			v, err = st.Db.TagRule.Query().Where(p).Select(tagrule.FieldId).Only(ctx)
+			v, err = st.Db.TagRule.Query().Where(p).Select(entTagRule.FieldId).Only(ctx)
 		}
 		if err != nil {
 			if ent.IsNotFound(err) {
@@ -565,7 +602,7 @@ func (s TagRuleServiceServer) Erase(ctx context.Context, req *api.TagRuleRef) (*
 		if images.Previous {
 			previous = s.image(v.Proto())
 		}
-		p = tagrule.And(p, tagrule.IdEQ(v.Id))
+		p = entTagRule.And(p, entTagRule.IdEQ(v.Id))
 	}
 
 	tx.Writing()
@@ -577,7 +614,8 @@ func (s TagRuleServiceServer) Erase(ctx context.Context, req *api.TagRuleRef) (*
 		return nil, err
 	}
 	if n > 0 {
-		if err := record(ctx, s.Rec, st.Db, Change{
+		if err := record(ctx, s.Rec, s.admission, st.Db, Change{
+			Entity:   "app.TagRule",
 			By:       api.TagRuleService_Erase_FullMethodName,
 			Key:      k,
 			Previous: previous,
@@ -609,7 +647,7 @@ func TagRulePick(req *api.TagRuleRef) (predicate.TagRule, error) {
 		return nil, err
 	}
 
-	return tagrule.And(tagrule.DateErasedIsNil(), p), nil
+	return entTagRule.And(entTagRule.DateErasedIsNil(), p), nil
 }
 
 func pickTagRule(req *api.TagRuleRef) (predicate.TagRule, error) {
@@ -618,18 +656,18 @@ func pickTagRule(req *api.TagRuleRef) (predicate.TagRule, error) {
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return tagrule.IdEQ(v), nil
+			return entTagRule.IdEQ(v), nil
 		}
 	case api.TagRuleRef_Slug_case:
 		k := req.GetSlug()
 		ps := make([]predicate.TagRule, 0, 2)
-		ps = append(ps, tagrule.AliasEQ(k.GetAlias()))
+		ps = append(ps, entTagRule.AliasEQ(k.GetAlias()))
 		if p, err := TenantPick(k.GetTenant()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "slug.tenant: %s", err)
 		} else {
-			ps = append(ps, tagrule.HasTenantWith(p))
+			ps = append(ps, entTagRule.HasTenantWith(p))
 		}
-		return tagrule.And(ps...), nil
+		return entTagRule.And(ps...), nil
 	case api.TagRuleRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: TagRule")
 	default:

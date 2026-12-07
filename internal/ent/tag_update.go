@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/tag"
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -156,7 +156,7 @@ func (_u *TagUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *TagUpdate 
 }
 
 func (_u *TagUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(tag.Table, tag.Columns, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(enttag.Table, enttag.Columns, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -165,51 +165,51 @@ func (_u *TagUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Digest(); ok {
-		_spec.SetField(tag.FieldDigest, field.TypeString, value)
+		_spec.SetField(enttag.FieldDigest, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDigest); ok {
-		_spec.SetField(tag.FieldDigest, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDigest); ok {
+		_spec.SetField(enttag.FieldDigest, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.DateMoved(); ok {
-		_spec.SetField(tag.FieldDateMoved, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateMoved, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateMoved); ok {
-		_spec.SetField(tag.FieldDateMoved, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateMoved); ok {
+		_spec.SetField(enttag.FieldDateMoved, field.TypeTime, e)
 	}
 	if _u.mutation.DateMovedCleared() {
-		_spec.ClearField(tag.FieldDateMoved, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateMoved, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DatePulled(); ok {
-		_spec.SetField(tag.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDatePulled, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDatePulled); ok {
-		_spec.SetField(tag.FieldDatePulled, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDatePulled); ok {
+		_spec.SetField(enttag.FieldDatePulled, field.TypeTime, e)
 	}
 	if _u.mutation.DatePulledCleared() {
-		_spec.ClearField(tag.FieldDatePulled, field.TypeTime)
+		_spec.ClearField(enttag.FieldDatePulled, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateChecked(); ok {
-		_spec.SetField(tag.FieldDateChecked, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateChecked, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateChecked); ok {
-		_spec.SetField(tag.FieldDateChecked, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateChecked); ok {
+		_spec.SetField(enttag.FieldDateChecked, field.TypeTime, e)
 	}
 	if _u.mutation.DateCheckedCleared() {
-		_spec.ClearField(tag.FieldDateChecked, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateChecked, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(tag.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateUpdated); ok {
-		_spec.SetField(tag.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateUpdated); ok {
+		_spec.SetField(enttag.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(tag.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tag.Label}
+			err = &NotFoundError{enttag.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -368,7 +368,7 @@ func (_u *TagUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *TagUpda
 }
 
 func (_u *TagUpdateOne) sqlSave(ctx context.Context) (_node *Tag, err error) {
-	_spec := sqlgraph.NewUpdateSpec(tag.Table, tag.Columns, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(enttag.Table, enttag.Columns, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Tag.id" for update`)}
@@ -376,12 +376,12 @@ func (_u *TagUpdateOne) sqlSave(ctx context.Context) (_node *Tag, err error) {
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tag.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttag.FieldId)
 		for _, f := range fields {
-			if !tag.ValidColumn(f) {
+			if !enttag.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != tag.FieldId {
+			if f != enttag.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -394,46 +394,46 @@ func (_u *TagUpdateOne) sqlSave(ctx context.Context) (_node *Tag, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Digest(); ok {
-		_spec.SetField(tag.FieldDigest, field.TypeString, value)
+		_spec.SetField(enttag.FieldDigest, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDigest); ok {
-		_spec.SetField(tag.FieldDigest, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDigest); ok {
+		_spec.SetField(enttag.FieldDigest, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.DateMoved(); ok {
-		_spec.SetField(tag.FieldDateMoved, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateMoved, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateMoved); ok {
-		_spec.SetField(tag.FieldDateMoved, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateMoved); ok {
+		_spec.SetField(enttag.FieldDateMoved, field.TypeTime, e)
 	}
 	if _u.mutation.DateMovedCleared() {
-		_spec.ClearField(tag.FieldDateMoved, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateMoved, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DatePulled(); ok {
-		_spec.SetField(tag.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDatePulled, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDatePulled); ok {
-		_spec.SetField(tag.FieldDatePulled, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDatePulled); ok {
+		_spec.SetField(enttag.FieldDatePulled, field.TypeTime, e)
 	}
 	if _u.mutation.DatePulledCleared() {
-		_spec.ClearField(tag.FieldDatePulled, field.TypeTime)
+		_spec.ClearField(enttag.FieldDatePulled, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateChecked(); ok {
-		_spec.SetField(tag.FieldDateChecked, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateChecked, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateChecked); ok {
-		_spec.SetField(tag.FieldDateChecked, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateChecked); ok {
+		_spec.SetField(enttag.FieldDateChecked, field.TypeTime, e)
 	}
 	if _u.mutation.DateCheckedCleared() {
-		_spec.ClearField(tag.FieldDateChecked, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateChecked, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(tag.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tag.FieldDateUpdated); ok {
-		_spec.SetField(tag.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttag.FieldDateUpdated); ok {
+		_spec.SetField(enttag.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(tag.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(enttag.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &Tag{config: _u.config}
@@ -441,7 +441,7 @@ func (_u *TagUpdateOne) sqlSave(ctx context.Context) (_node *Tag, err error) {
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tag.Label}
+			err = &NotFoundError{enttag.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -8,7 +8,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/tag"
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -42,11 +42,11 @@ func (*Tag) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case tag.FieldName, tag.FieldRepo, tag.FieldDigest:
+		case enttag.FieldName, enttag.FieldRepo, enttag.FieldDigest:
 			values[i] = new(sql.NullString)
-		case tag.FieldDateMoved, tag.FieldDatePulled, tag.FieldDateChecked, tag.FieldDateUpdated, tag.FieldDateCreated:
+		case enttag.FieldDateMoved, enttag.FieldDatePulled, enttag.FieldDateChecked, enttag.FieldDateUpdated, enttag.FieldDateCreated:
 			values[i] = new(sql.NullTime)
-		case tag.FieldId:
+		case enttag.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -63,57 +63,57 @@ func (_m *Tag) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case tag.FieldId:
+		case enttag.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case tag.FieldName:
+		case enttag.FieldName:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field name", values[i])
 			} else if value.Valid {
 				_m.Name = value.String
 			}
-		case tag.FieldRepo:
+		case enttag.FieldRepo:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field repo", values[i])
 			} else if value.Valid {
 				_m.Repo = value.String
 			}
-		case tag.FieldDigest:
+		case enttag.FieldDigest:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field digest", values[i])
 			} else if value.Valid {
 				_m.Digest = value.String
 			}
-		case tag.FieldDateMoved:
+		case enttag.FieldDateMoved:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_moved", values[i])
 			} else if value.Valid {
 				_m.DateMoved = value.Time
 			}
-		case tag.FieldDatePulled:
+		case enttag.FieldDatePulled:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_pulled", values[i])
 			} else if value.Valid {
 				_m.DatePulled = new(time.Time)
 				*_m.DatePulled = value.Time
 			}
-		case tag.FieldDateChecked:
+		case enttag.FieldDateChecked:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_checked", values[i])
 			} else if value.Valid {
 				_m.DateChecked = new(time.Time)
 				*_m.DateChecked = value.Time
 			}
-		case tag.FieldDateUpdated:
+		case enttag.FieldDateUpdated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_updated", values[i])
 			} else if value.Valid {
 				_m.DateUpdated = value.Time
 			}
-		case tag.FieldDateCreated:
+		case enttag.FieldDateCreated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_created", values[i])
 			} else if value.Valid {

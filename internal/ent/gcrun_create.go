@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/gcrun"
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -232,11 +232,11 @@ func (_c *GcRunCreate) sqlSave(ctx context.Context) (*GcRun, error) {
 func (_c *GcRunCreate) createSpec() (*GcRun, *sqlgraph.CreateSpec) {
 	var (
 		_node = &GcRun{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(gcrun.Table, sqlgraph.NewFieldSpec(gcrun.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entgcrun.Table, sqlgraph.NewFieldSpec(entgcrun.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &GcRun{config: _c.config}
-		_spec.Returning = gcrun.Columns
+		_spec.Returning = entgcrun.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -251,59 +251,59 @@ func (_c *GcRunCreate) createSpec() (*GcRun, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Kind(); ok {
-		_spec.SetField(gcrun.FieldKind, field.TypeString, value)
+		_spec.SetField(entgcrun.FieldKind, field.TypeString, value)
 		_node.Kind = value
 	}
 	if value, ok := _c.mutation.Trigger(); ok {
-		_spec.SetField(gcrun.FieldTrigger, field.TypeString, value)
+		_spec.SetField(entgcrun.FieldTrigger, field.TypeString, value)
 		_node.Trigger = value
 	}
 	if value, ok := _c.mutation.State(); ok {
-		_spec.SetField(gcrun.FieldState, field.TypeString, value)
+		_spec.SetField(entgcrun.FieldState, field.TypeString, value)
 		_node.State = value
 	}
 	if value, ok := _c.mutation.Error(); ok {
-		_spec.SetField(gcrun.FieldError, field.TypeString, value)
+		_spec.SetField(entgcrun.FieldError, field.TypeString, value)
 		_node.Error = value
 	}
 	if value, ok := _c.mutation.Stages(); ok {
-		_spec.SetField(gcrun.FieldStages, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldStages, field.TypeInt64, value)
 		_node.Stages = value
 	}
 	if value, ok := _c.mutation.Tags(); ok {
-		_spec.SetField(gcrun.FieldTags, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldTags, field.TypeInt64, value)
 		_node.Tags = value
 	}
 	if value, ok := _c.mutation.Manifests(); ok {
-		_spec.SetField(gcrun.FieldManifests, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldManifests, field.TypeInt64, value)
 		_node.Manifests = value
 	}
 	if value, ok := _c.mutation.Repositories(); ok {
-		_spec.SetField(gcrun.FieldRepositories, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldRepositories, field.TypeInt64, value)
 		_node.Repositories = value
 	}
 	if value, ok := _c.mutation.Blobs(); ok {
-		_spec.SetField(gcrun.FieldBlobs, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldBlobs, field.TypeInt64, value)
 		_node.Blobs = value
 	}
 	if value, ok := _c.mutation.Bytes(); ok {
-		_spec.SetField(gcrun.FieldBytes, field.TypeInt64, value)
+		_spec.SetField(entgcrun.FieldBytes, field.TypeInt64, value)
 		_node.Bytes = value
 	}
 	if value, ok := _c.mutation.Missing(); ok {
-		_spec.SetField(gcrun.FieldMissing, field.TypeJson, value)
+		_spec.SetField(entgcrun.FieldMissing, field.TypeJson, value)
 		_node.Missing = value
 	}
 	if value, ok := _c.mutation.DateFinished(); ok {
-		_spec.SetField(gcrun.FieldDateFinished, field.TypeTime, value)
+		_spec.SetField(entgcrun.FieldDateFinished, field.TypeTime, value)
 		_node.DateFinished = &value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(gcrun.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entgcrun.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(gcrun.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(entgcrun.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

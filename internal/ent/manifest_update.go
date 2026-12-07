@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/lesomnus/cr/internal/ent/manifest"
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -114,7 +114,7 @@ func (_u *ManifestUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Manif
 }
 
 func (_u *ManifestUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(manifest.Table, manifest.Columns, sqlgraph.NewFieldSpec(manifest.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmanifest.Table, entmanifest.Columns, sqlgraph.NewFieldSpec(entmanifest.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -123,36 +123,36 @@ func (_u *ManifestUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Annotations(); ok {
-		_spec.SetField(manifest.FieldAnnotations, field.TypeJson, value)
+		_spec.SetField(entmanifest.FieldAnnotations, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldAnnotations); ok {
-		_spec.SetField(manifest.FieldAnnotations, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldAnnotations); ok {
+		_spec.SetField(entmanifest.FieldAnnotations, field.TypeJson, e)
 	}
 	if _u.mutation.AnnotationsCleared() {
-		_spec.ClearField(manifest.FieldAnnotations, field.TypeJson)
+		_spec.ClearField(entmanifest.FieldAnnotations, field.TypeJson)
 	}
 	if value, ok := _u.mutation.DatePulled(); ok {
-		_spec.SetField(manifest.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDatePulled, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldDatePulled); ok {
-		_spec.SetField(manifest.FieldDatePulled, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldDatePulled); ok {
+		_spec.SetField(entmanifest.FieldDatePulled, field.TypeTime, e)
 	}
 	if _u.mutation.DatePulledCleared() {
-		_spec.ClearField(manifest.FieldDatePulled, field.TypeTime)
+		_spec.ClearField(entmanifest.FieldDatePulled, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(manifest.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldDateUpdated); ok {
-		_spec.SetField(manifest.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldDateUpdated); ok {
+		_spec.SetField(entmanifest.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(manifest.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(entmanifest.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{manifest.Label}
+			err = &NotFoundError{entmanifest.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -269,7 +269,7 @@ func (_u *ManifestUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Ma
 }
 
 func (_u *ManifestUpdateOne) sqlSave(ctx context.Context) (_node *Manifest, err error) {
-	_spec := sqlgraph.NewUpdateSpec(manifest.Table, manifest.Columns, sqlgraph.NewFieldSpec(manifest.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmanifest.Table, entmanifest.Columns, sqlgraph.NewFieldSpec(entmanifest.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "Manifest.id" for update`)}
@@ -277,12 +277,12 @@ func (_u *ManifestUpdateOne) sqlSave(ctx context.Context) (_node *Manifest, err 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, manifest.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmanifest.FieldId)
 		for _, f := range fields {
-			if !manifest.ValidColumn(f) {
+			if !entmanifest.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != manifest.FieldId {
+			if f != entmanifest.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -295,31 +295,31 @@ func (_u *ManifestUpdateOne) sqlSave(ctx context.Context) (_node *Manifest, err 
 		}
 	}
 	if value, ok := _u.mutation.Annotations(); ok {
-		_spec.SetField(manifest.FieldAnnotations, field.TypeJson, value)
+		_spec.SetField(entmanifest.FieldAnnotations, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldAnnotations); ok {
-		_spec.SetField(manifest.FieldAnnotations, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldAnnotations); ok {
+		_spec.SetField(entmanifest.FieldAnnotations, field.TypeJson, e)
 	}
 	if _u.mutation.AnnotationsCleared() {
-		_spec.ClearField(manifest.FieldAnnotations, field.TypeJson)
+		_spec.ClearField(entmanifest.FieldAnnotations, field.TypeJson)
 	}
 	if value, ok := _u.mutation.DatePulled(); ok {
-		_spec.SetField(manifest.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDatePulled, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldDatePulled); ok {
-		_spec.SetField(manifest.FieldDatePulled, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldDatePulled); ok {
+		_spec.SetField(entmanifest.FieldDatePulled, field.TypeTime, e)
 	}
 	if _u.mutation.DatePulledCleared() {
-		_spec.ClearField(manifest.FieldDatePulled, field.TypeTime)
+		_spec.ClearField(entmanifest.FieldDatePulled, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(manifest.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(manifest.FieldDateUpdated); ok {
-		_spec.SetField(manifest.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entmanifest.FieldDateUpdated); ok {
+		_spec.SetField(entmanifest.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(manifest.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(entmanifest.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &Manifest{config: _u.config}
@@ -327,7 +327,7 @@ func (_u *ManifestUpdateOne) sqlSave(ctx context.Context) (_node *Manifest, err 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{manifest.Label}
+			err = &NotFoundError{entmanifest.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

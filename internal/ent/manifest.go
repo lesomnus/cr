@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/manifest"
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -47,15 +47,15 @@ func (*Manifest) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case manifest.FieldAnnotations:
+		case entmanifest.FieldAnnotations:
 			values[i] = new([]byte)
-		case manifest.FieldSize:
+		case entmanifest.FieldSize:
 			values[i] = new(sql.NullInt64)
-		case manifest.FieldRepo, manifest.FieldDigest, manifest.FieldMediaType, manifest.FieldArtifactType, manifest.FieldSubject:
+		case entmanifest.FieldRepo, entmanifest.FieldDigest, entmanifest.FieldMediaType, entmanifest.FieldArtifactType, entmanifest.FieldSubject:
 			values[i] = new(sql.NullString)
-		case manifest.FieldDatePulled, manifest.FieldDateUpdated, manifest.FieldDateCreated:
+		case entmanifest.FieldDatePulled, entmanifest.FieldDateUpdated, entmanifest.FieldDateCreated:
 			values[i] = new(sql.NullTime)
-		case manifest.FieldId:
+		case entmanifest.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -72,49 +72,49 @@ func (_m *Manifest) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case manifest.FieldId:
+		case entmanifest.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case manifest.FieldRepo:
+		case entmanifest.FieldRepo:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field repo", values[i])
 			} else if value.Valid {
 				_m.Repo = value.String
 			}
-		case manifest.FieldDigest:
+		case entmanifest.FieldDigest:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field digest", values[i])
 			} else if value.Valid {
 				_m.Digest = value.String
 			}
-		case manifest.FieldMediaType:
+		case entmanifest.FieldMediaType:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field media_type", values[i])
 			} else if value.Valid {
 				_m.MediaType = value.String
 			}
-		case manifest.FieldArtifactType:
+		case entmanifest.FieldArtifactType:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field artifact_type", values[i])
 			} else if value.Valid {
 				_m.ArtifactType = value.String
 			}
-		case manifest.FieldSubject:
+		case entmanifest.FieldSubject:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field subject", values[i])
 			} else if value.Valid {
 				_m.Subject = value.String
 			}
-		case manifest.FieldSize:
+		case entmanifest.FieldSize:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field size", values[i])
 			} else if value.Valid {
 				_m.Size = value.Int64
 			}
-		case manifest.FieldAnnotations:
+		case entmanifest.FieldAnnotations:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field annotations", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -122,20 +122,20 @@ func (_m *Manifest) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field annotations: %w", err)
 				}
 			}
-		case manifest.FieldDatePulled:
+		case entmanifest.FieldDatePulled:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_pulled", values[i])
 			} else if value.Valid {
 				_m.DatePulled = new(time.Time)
 				*_m.DatePulled = value.Time
 			}
-		case manifest.FieldDateUpdated:
+		case entmanifest.FieldDateUpdated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_updated", values[i])
 			} else if value.Valid {
 				_m.DateUpdated = value.Time
 			}
-		case manifest.FieldDateCreated:
+		case entmanifest.FieldDateCreated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_created", values[i])
 			} else if value.Valid {

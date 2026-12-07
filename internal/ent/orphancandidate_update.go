@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -88,7 +88,7 @@ func (_u *OrphanCandidateUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder))
 }
 
 func (_u *OrphanCandidateUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(orphancandidate.Table, orphancandidate.Columns, sqlgraph.NewFieldSpec(orphancandidate.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entorphancandidate.Table, entorphancandidate.Columns, sqlgraph.NewFieldSpec(entorphancandidate.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -97,18 +97,18 @@ func (_u *OrphanCandidateUpdate) sqlSave(ctx context.Context) (_node int, err er
 		}
 	}
 	if value, ok := _u.mutation.DateObserved(); ok {
-		_spec.SetField(orphancandidate.FieldDateObserved, field.TypeTime, value)
+		_spec.SetField(entorphancandidate.FieldDateObserved, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphancandidate.FieldDateObserved); ok {
-		_spec.SetField(orphancandidate.FieldDateObserved, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entorphancandidate.FieldDateObserved); ok {
+		_spec.SetField(entorphancandidate.FieldDateObserved, field.TypeTime, e)
 	}
 	if _u.mutation.DateObservedCleared() {
-		_spec.ClearField(orphancandidate.FieldDateObserved, field.TypeTime)
+		_spec.ClearField(entorphancandidate.FieldDateObserved, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{orphancandidate.Label}
+			err = &NotFoundError{entorphancandidate.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -199,7 +199,7 @@ func (_u *OrphanCandidateUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilde
 }
 
 func (_u *OrphanCandidateUpdateOne) sqlSave(ctx context.Context) (_node *OrphanCandidate, err error) {
-	_spec := sqlgraph.NewUpdateSpec(orphancandidate.Table, orphancandidate.Columns, sqlgraph.NewFieldSpec(orphancandidate.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entorphancandidate.Table, entorphancandidate.Columns, sqlgraph.NewFieldSpec(entorphancandidate.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "OrphanCandidate.id" for update`)}
@@ -207,12 +207,12 @@ func (_u *OrphanCandidateUpdateOne) sqlSave(ctx context.Context) (_node *OrphanC
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, orphancandidate.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entorphancandidate.FieldId)
 		for _, f := range fields {
-			if !orphancandidate.ValidColumn(f) {
+			if !entorphancandidate.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != orphancandidate.FieldId {
+			if f != entorphancandidate.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -225,13 +225,13 @@ func (_u *OrphanCandidateUpdateOne) sqlSave(ctx context.Context) (_node *OrphanC
 		}
 	}
 	if value, ok := _u.mutation.DateObserved(); ok {
-		_spec.SetField(orphancandidate.FieldDateObserved, field.TypeTime, value)
+		_spec.SetField(entorphancandidate.FieldDateObserved, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphancandidate.FieldDateObserved); ok {
-		_spec.SetField(orphancandidate.FieldDateObserved, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(entorphancandidate.FieldDateObserved); ok {
+		_spec.SetField(entorphancandidate.FieldDateObserved, field.TypeTime, e)
 	}
 	if _u.mutation.DateObservedCleared() {
-		_spec.ClearField(orphancandidate.FieldDateObserved, field.TypeTime)
+		_spec.ClearField(entorphancandidate.FieldDateObserved, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &OrphanCandidate{config: _u.config}
@@ -239,7 +239,7 @@ func (_u *OrphanCandidateUpdateOne) sqlSave(ctx context.Context) (_node *OrphanC
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{orphancandidate.Label}
+			err = &NotFoundError{entorphancandidate.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

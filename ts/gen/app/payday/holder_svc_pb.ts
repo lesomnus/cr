@@ -10,15 +10,14 @@ import type { TenantRef, TenantSelect } from "./tenant_svc_pb.js";
 import { file_app_payday_tenant_svc_g } from "./tenant_svc_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Patch } from "../../patch/patch_pb.js";
-import { file_patch_patch } from "../../patch/patch_pb.js";
+import { file_orm } from "../../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/payday/holder_svc.g.proto.
  */
 export const file_app_payday_holder_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("Ch1hcHAvcGF5ZGF5L2hvbGRlcl9zdmMuZy5wcm90bxIDYXBwIqcCChBIb2xkZXJBZGRSZXF1ZXN0EgoKAmlkGAEgASgMEh4KBnRlbmFudBgCIAEoCzIOLmFwcC5UZW5hbnRSZWYSFAoFYWxpYXMYBCABKAlCBaoBAggCEhMKBG5hbWUYBSABKAlCBaoBAggCEhMKBGRlc2MYBiABKAlCBaoBAggCEjEKBmxhYmVscxgHIAMoCzIhLmFwcC5Ib2xkZXJBZGRSZXF1ZXN0LkxhYmVsc0VudHJ5EjAKDGRhdGVfY3JlYXRlZBgPIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEwoLaWRwX3N1YmplY3QYCCABKAkaLQoLTGFiZWxzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJSChBIb2xkZXJHZXRSZXF1ZXN0EhsKA3JlZhgBIAEoCzIOLmFwcC5Ib2xkZXJSZWYSIQoGc2VsZWN0GAIgASgLMhEuYXBwLkhvbGRlclNlbGVjdCJdCglIb2xkZXJSZWYSDAoCaWQYASABKAxIABIkCgRzbHVnGAQgASgLMhQuYXBwLkhvbGRlclJlZkJ5U2x1Z0gAEhUKC2lkcF9zdWJqZWN0GAggASgJSABCBQoDa2V5IkAKD0hvbGRlclJlZkJ5U2x1ZxINCgVhbGlhcxgEIAEoCRIeCgZ0ZW5hbnQYAiABKAsyDi5hcHAuVGVuYW50UmVmIs8BCgxIb2xkZXJTZWxlY3QSCwoDYWxsGAEgASgIEiEKBnRlbmFudBgCIAEoCzIRLmFwcC5UZW5hbnRTZWxlY3QSDQoFYWxpYXMYBCABKAgSDAoEbmFtZRgFIAEoCBIMCgRkZXNjGAYgASgIEg4KBmxhYmVscxgHIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSEwoLZGF0ZV9lcmFzZWQYDiABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIEhMKC2lkcF9zdWJqZWN0GAggASgIIr0CChJIb2xkZXJQYXRjaFJlcXVlc3QSGwoDcmVmGAEgASgLMg4uYXBwLkhvbGRlclJlZhINCgVhbGlhcxgIIAEoCRIMCgRuYW1lGAogASgJEgwKBGRlc2MYDCABKAkSMwoGbGFiZWxzGA4gAygLMiMuYXBwLkhvbGRlclBhdGNoUmVxdWVzdC5MYWJlbHNFbnRyeRIwCgxkYXRlX3VwZGF0ZWQYGiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhoKEmRhdGVfdXBkYXRlZF9mb3JjZRgbIAEoCBITCgtpZHBfc3ViamVjdBgQIAEoCRIYChBpZHBfc3ViamVjdF9udWxsGBEgASgIGi0KC0xhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiTgoSSG9sZGVyQXBwbHlSZXF1ZXN0EhsKA3JlZhgBIAEoCzIOLmFwcC5Ib2xkZXJSZWYSGwoFcGF0Y2gYAiABKAsyDC5wYXRjaC5QYXRjaCIlChNIb2xkZXJFcmFzZVJlc3BvbnNlEg4KBmVyYXNlZBgBIAEoCCJ6ChFIb2xkZXJMaXN0UmVxdWVzdBIiCgdmaWx0ZXJzGAEgAygLMhEuYXBwLkhvbGRlckZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAIiRQoSSG9sZGVyTGlzdFJlc3BvbnNlEhoKBWl0ZW1zGAEgAygLMgsuYXBwLkhvbGRlchITCgRuZXh0GAIgASgJQgWqAQIIAiKpAQoMSG9sZGVyRmlsdGVyEhsKA3JlZhgBIAEoCzIOLmFwcC5Ib2xkZXJSZWYSHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZhItCgZsYWJlbHMYAyADKAsyHS5hcHAuSG9sZGVyRmlsdGVyLkxhYmVsc0VudHJ5Gi0KC0xhYmVsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEiVgoSSG9sZGVyV2F0Y2hSZXF1ZXN0EiIKB2ZpbHRlcnMYASADKAsyES5hcHAuSG9sZGVyRmlsdGVyEhwKDXNraXBfc25hcHNob3QYAiABKAhCBaoBAggCIjoKE0hvbGRlcldhdGNoUmVzcG9uc2USIwoFaXRlbXMYASADKAsyFC5hcHAuSG9sZGVyV2F0Y2hJdGVtIlAKD0hvbGRlcldhdGNoSXRlbRIKCgJpZBgBIAEoDBIaCgV2YWx1ZRgCIAEoCzILLmFwcC5Ib2xkZXISFQoGYWN0aW9uGAMgASgJQgWqAQIIAjLtAgoNSG9sZGVyU2VydmljZRIpCgNBZGQSFS5hcHAuSG9sZGVyQWRkUmVxdWVzdBoLLmFwcC5Ib2xkZXISKQoDR2V0EhUuYXBwLkhvbGRlckdldFJlcXVlc3QaCy5hcHAuSG9sZGVyEi0KBVBhdGNoEhcuYXBwLkhvbGRlclBhdGNoUmVxdWVzdBoLLmFwcC5Ib2xkZXISLQoFQXBwbHkSFy5hcHAuSG9sZGVyQXBwbHlSZXF1ZXN0GgsuYXBwLkhvbGRlchIxCgVFcmFzZRIOLmFwcC5Ib2xkZXJSZWYaGC5hcHAuSG9sZGVyRXJhc2VSZXNwb25zZRI3CgRMaXN0EhYuYXBwLkhvbGRlckxpc3RSZXF1ZXN0GhcuYXBwLkhvbGRlckxpc3RSZXNwb25zZRI8CgVXYXRjaBIXLmFwcC5Ib2xkZXJXYXRjaFJlcXVlc3QaGC5hcHAuSG9sZGVyV2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_payday_holder, file_app_payday_tenant_svc_g, file_google_protobuf_timestamp, file_patch_patch]);
+  fileDesc("Ch1hcHAvcGF5ZGF5L2hvbGRlcl9zdmMuZy5wcm90bxIDYXBwIq8CChBIb2xkZXJBZGRSZXF1ZXN0EhIKAmlkGAEgASgMQgbqghYCEEASHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZhIUCgVhbGlhcxgEIAEoCUIFqgECCAISEwoEbmFtZRgFIAEoCUIFqgECCAISEwoEZGVzYxgGIAEoCUIFqgECCAISMQoGbGFiZWxzGAcgAygLMiEuYXBwLkhvbGRlckFkZFJlcXVlc3QuTGFiZWxzRW50cnkSMAoMZGF0ZV9jcmVhdGVkGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgtpZHBfc3ViamVjdBgIIAEoCRotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIlIKEEhvbGRlckdldFJlcXVlc3QSGwoDcmVmGAEgASgLMg4uYXBwLkhvbGRlclJlZhIhCgZzZWxlY3QYAiABKAsyES5hcHAuSG9sZGVyU2VsZWN0ImUKCUhvbGRlclJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASJAoEc2x1ZxgEIAEoCzIULmFwcC5Ib2xkZXJSZWZCeVNsdWdIABIVCgtpZHBfc3ViamVjdBgIIAEoCUgAQgUKA2tleSJACg9Ib2xkZXJSZWZCeVNsdWcSDQoFYWxpYXMYBCABKAkSHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZiLPAQoMSG9sZGVyU2VsZWN0EgsKA2FsbBgBIAEoCBIhCgZ0ZW5hbnQYAiABKAsyES5hcHAuVGVuYW50U2VsZWN0Eg0KBWFsaWFzGAQgASgIEgwKBG5hbWUYBSABKAgSDAoEZGVzYxgGIAEoCBIOCgZsYWJlbHMYByABKAgSFAoMZGF0ZV91cGRhdGVkGA0gASgIEhMKC2RhdGVfZXJhc2VkGA4gASgIEhQKDGRhdGVfY3JlYXRlZBgPIAEoCBITCgtpZHBfc3ViamVjdBgIIAEoCCK9AgoSSG9sZGVyUGF0Y2hSZXF1ZXN0EhsKA3JlZhgBIAEoCzIOLmFwcC5Ib2xkZXJSZWYSDQoFYWxpYXMYCCABKAkSDAoEbmFtZRgKIAEoCRIMCgRkZXNjGAwgASgJEjMKBmxhYmVscxgOIAMoCzIjLmFwcC5Ib2xkZXJQYXRjaFJlcXVlc3QuTGFiZWxzRW50cnkSMAoMZGF0ZV91cGRhdGVkGBogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIaChJkYXRlX3VwZGF0ZWRfZm9yY2UYGyABKAgSEwoLaWRwX3N1YmplY3QYECABKAkSGAoQaWRwX3N1YmplY3RfbnVsbBgRIAEoCBotCgtMYWJlbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIiUKE0hvbGRlckVyYXNlUmVzcG9uc2USDgoGZXJhc2VkGAEgASgIIp0BChFIb2xkZXJMaXN0UmVxdWVzdBIiCgdmaWx0ZXJzGAEgAygLMhEuYXBwLkhvbGRlckZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISIQoGc2VsZWN0GAYgASgLMhEuYXBwLkhvbGRlclNlbGVjdCJFChJIb2xkZXJMaXN0UmVzcG9uc2USGgoFaXRlbXMYASADKAsyCy5hcHAuSG9sZGVyEhMKBG5leHQYAiABKAlCBaoBAggCIqkBCgxIb2xkZXJGaWx0ZXISGwoDcmVmGAEgASgLMg4uYXBwLkhvbGRlclJlZhIeCgZ0ZW5hbnQYAiABKAsyDi5hcHAuVGVuYW50UmVmEi0KBmxhYmVscxgDIAMoCzIdLmFwcC5Ib2xkZXJGaWx0ZXIuTGFiZWxzRW50cnkaLQoLTGFiZWxzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJWChJIb2xkZXJXYXRjaFJlcXVlc3QSIgoHZmlsdGVycxgBIAMoCzIRLmFwcC5Ib2xkZXJGaWx0ZXISHAoNc2tpcF9zbmFwc2hvdBgCIAEoCEIFqgECCAIiOgoTSG9sZGVyV2F0Y2hSZXNwb25zZRIjCgVpdGVtcxgBIAMoCzIULmFwcC5Ib2xkZXJXYXRjaEl0ZW0iUAoPSG9sZGVyV2F0Y2hJdGVtEgoKAmlkGAEgASgMEhoKBXZhbHVlGAIgASgLMgsuYXBwLkhvbGRlchIVCgZhY3Rpb24YAyABKAlCBaoBAggCMr4CCg1Ib2xkZXJTZXJ2aWNlEikKA0FkZBIVLmFwcC5Ib2xkZXJBZGRSZXF1ZXN0GgsuYXBwLkhvbGRlchIpCgNHZXQSFS5hcHAuSG9sZGVyR2V0UmVxdWVzdBoLLmFwcC5Ib2xkZXISLQoFUGF0Y2gSFy5hcHAuSG9sZGVyUGF0Y2hSZXF1ZXN0GgsuYXBwLkhvbGRlchIxCgVFcmFzZRIOLmFwcC5Ib2xkZXJSZWYaGC5hcHAuSG9sZGVyRXJhc2VSZXNwb25zZRI3CgRMaXN0EhYuYXBwLkhvbGRlckxpc3RSZXF1ZXN0GhcuYXBwLkhvbGRlckxpc3RSZXNwb25zZRI8CgVXYXRjaBIXLmFwcC5Ib2xkZXJXYXRjaFJlcXVlc3QaGC5hcHAuSG9sZGVyV2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_payday_holder, file_app_payday_tenant_svc_g, file_google_protobuf_timestamp, file_orm]);
 
 /**
  * @generated from message app.HolderAddRequest
@@ -290,28 +289,6 @@ export const HolderPatchRequestSchema: GenMessage<HolderPatchRequest> = /*@__PUR
   messageDesc(file_app_payday_holder_svc_g, 5);
 
 /**
- * @generated from message app.HolderApplyRequest
- */
-export type HolderApplyRequest = Message<"app.HolderApplyRequest"> & {
-  /**
-   * @generated from field: app.HolderRef ref = 1;
-   */
-  ref?: HolderRef | undefined;
-
-  /**
-   * @generated from field: patch.Patch patch = 2;
-   */
-  patch?: Patch | undefined;
-};
-
-/**
- * Describes the message app.HolderApplyRequest.
- * Use `create(HolderApplyRequestSchema)` to create a new message.
- */
-export const HolderApplyRequestSchema: GenMessage<HolderApplyRequest> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 6);
-
-/**
  * @generated from message app.HolderEraseResponse
  */
 export type HolderEraseResponse = Message<"app.HolderEraseResponse"> & {
@@ -332,7 +309,7 @@ export type HolderEraseResponse = Message<"app.HolderEraseResponse"> & {
  * Use `create(HolderEraseResponseSchema)` to create a new message.
  */
 export const HolderEraseResponseSchema: GenMessage<HolderEraseResponse> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 7);
+  messageDesc(file_app_payday_holder_svc_g, 6);
 
 /**
  * @generated from message app.HolderListRequest
@@ -374,6 +351,20 @@ export type HolderListRequest = Message<"app.HolderListRequest"> & {
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.HolderSelect select = 6;
+   */
+  select?: HolderSelect | undefined;
 };
 
 /**
@@ -381,7 +372,7 @@ export type HolderListRequest = Message<"app.HolderListRequest"> & {
  * Use `create(HolderListRequestSchema)` to create a new message.
  */
 export const HolderListRequestSchema: GenMessage<HolderListRequest> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 8);
+  messageDesc(file_app_payday_holder_svc_g, 7);
 
 /**
  * @generated from message app.HolderListResponse
@@ -411,7 +402,7 @@ export type HolderListResponse = Message<"app.HolderListResponse"> & {
  * Use `create(HolderListResponseSchema)` to create a new message.
  */
 export const HolderListResponseSchema: GenMessage<HolderListResponse> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 9);
+  messageDesc(file_app_payday_holder_svc_g, 8);
 
 /**
  * @generated from message app.HolderFilter
@@ -438,20 +429,22 @@ export type HolderFilter = Message<"app.HolderFilter"> & {
  * Use `create(HolderFilterSchema)` to create a new message.
  */
 export const HolderFilterSchema: GenMessage<HolderFilter> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 10);
+  messageDesc(file_app_payday_holder_svc_g, 9);
 
 /**
  * @generated from message app.HolderWatchRequest
  */
 export type HolderWatchRequest = Message<"app.HolderWatchRequest"> & {
   /**
-   * Which rows to watch, in the same words List takes them: what is watched is
-   * what that list would answer with, now and afterwards.
+   * Which rows to watch, each named by its filter's ref. A filter that names
+   * no row is refused, though List takes it: what a stream is about is the
+   * rows its filters name, resolved once when it opens, and not what a List
+   * of the same filters would answer later. The first message is that List's
+   * answer now.
    *
-   * Required, and bounded the way a List is -- for a heavier reason. A list
-   * runs its filters once; a watch runs them again for every write that touches
-   * the entity, for as long as the stream is open. A watch with no filters is
-   * the whole table, forever, which is the one shape that has no cap at all.
+   * Required, and bounded as a List's filters are. A watch with no filters
+   * would be the whole table, forever, which is the one shape that has no cap
+   * at all.
    *
    * @generated from field: repeated app.HolderFilter filters = 1;
    */
@@ -474,7 +467,7 @@ export type HolderWatchRequest = Message<"app.HolderWatchRequest"> & {
  * Use `create(HolderWatchRequestSchema)` to create a new message.
  */
 export const HolderWatchRequestSchema: GenMessage<HolderWatchRequest> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 11);
+  messageDesc(file_app_payday_holder_svc_g, 10);
 
 /**
  * @generated from message app.HolderWatchResponse
@@ -493,7 +486,7 @@ export type HolderWatchResponse = Message<"app.HolderWatchResponse"> & {
  * Use `create(HolderWatchResponseSchema)` to create a new message.
  */
 export const HolderWatchResponseSchema: GenMessage<HolderWatchResponse> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 12);
+  messageDesc(file_app_payday_holder_svc_g, 11);
 
 /**
  * @generated from message app.HolderWatchItem
@@ -508,7 +501,7 @@ export type HolderWatchItem = Message<"app.HolderWatchItem"> & {
 
   /**
    * The row as it is now, and **absent when it is no longer one this caller may
-   * see**: erased, or moved out of the filters this stream named.
+   * see** as a write to it left it: erased, or out of this caller's sight.
    *
    * Absence is the whole of how a removal is said. There is no flag for it, and
    * there is deliberately no way to tell those two apart -- a stream that
@@ -516,7 +509,8 @@ export type HolderWatchItem = Message<"app.HolderWatchItem"> & {
    * about rows that stopped being theirs, which is the thing the wall is for.
    *
    * It is only ever said about a row this stream has already carried. One that
-   * never matched is not news.
+   * never matched is not news. And only of a row a write touched: a row that
+   * left this caller's sight because what they may see changed is not said.
    *
    * @generated from field: app.Holder value = 2;
    */
@@ -540,7 +534,7 @@ export type HolderWatchItem = Message<"app.HolderWatchItem"> & {
  * Use `create(HolderWatchItemSchema)` to create a new message.
  */
 export const HolderWatchItemSchema: GenMessage<HolderWatchItem> = /*@__PURE__*/
-  messageDesc(file_app_payday_holder_svc_g, 13);
+  messageDesc(file_app_payday_holder_svc_g, 12);
 
 /**
  * @generated from service app.HolderService
@@ -577,16 +571,6 @@ export const HolderService: GenService<{
     output: typeof HolderSchema;
   },
   /**
-   * Apply applies a patch document to an existing Holder
-   *
-   * @generated from rpc app.HolderService.Apply
-   */
-  apply: {
-    methodKind: "unary";
-    input: typeof HolderApplyRequestSchema;
-    output: typeof HolderSchema;
-  },
-  /**
    * Erase deletes a Holder
    *
    * @generated from rpc app.HolderService.Erase
@@ -609,15 +593,23 @@ export const HolderService: GenService<{
   /**
    * Watch the Holders this caller may see, as they are now and as they change.
    *
-   * What arrives is **state and never a delta**, so a client converges rather
-   * than replays: it keeps what it was last told about a row and replaces it.
-   * An event it did not receive is one it does not need, since the next one
-   * about that row carries the whole of it.
+   * What arrives is **state and never a delta**: an item is the whole of a row
+   * as this caller's Get reads it when the item is sent, and a client replaces
+   * what it held of that row. An item is sent when a write touches a row the
+   * stream is about, so a row erased, or taken out of this caller's sight by a
+   * write, arrives with no value. A row that leaves this caller's sight with no
+   * write to it -- what they may see changed, not the row -- is not said, and a
+   * client goes on holding it for as long as the stream is open.
+   *
+   * A stream that cannot keep up is ended, and is not let skip: an open stream
+   * has missed nothing. One that ended has, and asking again is how it is put
+   * right, since the first message of the new one is everything that matches
+   * then; a row that stopped matching in between is in no message of either.
    *
    * The first message is everything that matches right now, so a client does
    * not have to List first and race the subscription. A row may arrive twice --
    * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless for the same reason.
+   * being read -- and that is harmless, since each is the whole row.
    *
    * @generated from rpc app.HolderService.Watch
    */

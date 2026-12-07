@@ -8,10 +8,13 @@ import (
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
-	tag "github.com/lesomnus/cr/internal/ent/tag"
 	entuuid "github.com/protobuf-orm/protoc-gen-orm-ent/runtime/entuuid"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+)
+
+import (
+	entTag "github.com/lesomnus/cr/internal/ent/tag"
 )
 
 type TagServiceServer struct {
@@ -24,11 +27,14 @@ type TagServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewTagServiceServer(db *ent.Client, opts ...Option) api.TagServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return TagServiceServer{Store: s.Store}
 }
@@ -60,7 +66,7 @@ func TagNarrow(ctx context.Context, scope Scope, p predicate.Tag) (predicate.Tag
 	case 1:
 		return ps[0], nil
 	default:
-		return tag.And(ps...), nil
+		return entTag.And(ps...), nil
 	}
 }
 
@@ -80,7 +86,9 @@ func (s TagServiceServer) Get(ctx context.Context, req *api.TagGetRequest) (*api
 	}
 
 	q := s.Db.Tag.Query().Where(p)
-	TagSelectInit(q, req.GetSelect())
+	if err := TagSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -93,57 +101,65 @@ func (s TagServiceServer) Get(ctx context.Context, req *api.TagGetRequest) (*api
 }
 
 func selectTagKey(q *ent.TagQuery) {
-	q.Select(tag.FieldId)
+	q.Select(entTag.FieldId)
 }
 
 func TagSelectedFields(m *api.TagSelect) []string {
 	if m.GetAll() {
-		return tag.Columns
+		return entTag.Columns
 	}
 
-	vs := make([]string, 0, len(tag.Columns))
+	vs := make([]string, 0, len(entTag.Columns))
 	{
-		vs = append(vs, tag.FieldId)
+		vs = append(vs, entTag.FieldId)
 	}
 	if m.GetName() {
-		vs = append(vs, tag.FieldName)
+		vs = append(vs, entTag.FieldName)
 	}
 	if m.GetRepo() {
-		vs = append(vs, tag.FieldRepo)
+		vs = append(vs, entTag.FieldRepo)
 	}
 	if m.GetDigest() {
-		vs = append(vs, tag.FieldDigest)
+		vs = append(vs, entTag.FieldDigest)
 	}
 	if m.GetDateMoved() {
-		vs = append(vs, tag.FieldDateMoved)
+		vs = append(vs, entTag.FieldDateMoved)
 	}
 	if m.GetDatePulled() {
-		vs = append(vs, tag.FieldDatePulled)
+		vs = append(vs, entTag.FieldDatePulled)
 	}
 	if m.GetDateChecked() {
-		vs = append(vs, tag.FieldDateChecked)
+		vs = append(vs, entTag.FieldDateChecked)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, tag.FieldDateUpdated)
+		vs = append(vs, entTag.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, tag.FieldDateCreated)
+		vs = append(vs, entTag.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func TagSelect(q *ent.TagQuery, m *api.TagSelect) {
+// TagSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func TagSelect(ctx context.Context, scope Scope, q *ent.TagQuery, m *api.TagSelect) error {
 	if !m.GetAll() {
 		fields := TagSelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func TagSelectInit(q *ent.TagQuery, m *api.TagSelect) {
+// TagSelectInit is [TagSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func TagSelectInit(ctx context.Context, scope Scope, q *ent.TagQuery, m *api.TagSelect) error {
 	if m != nil {
-		TagSelect(q, m)
+		return TagSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func TagPick(req *api.TagRef) (predicate.Tag, error) {
@@ -152,14 +168,14 @@ func TagPick(req *api.TagRef) (predicate.Tag, error) {
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return tag.IdEQ(v), nil
+			return entTag.IdEQ(v), nil
 		}
 	case api.TagRef_ByName_case:
 		k := req.GetByName()
 		ps := make([]predicate.Tag, 0, 2)
-		ps = append(ps, tag.RepoEQ(k.GetRepo()))
-		ps = append(ps, tag.NameEQ(k.GetName()))
-		return tag.And(ps...), nil
+		ps = append(ps, entTag.RepoEQ(k.GetRepo()))
+		ps = append(ps, entTag.NameEQ(k.GetName()))
+		return entTag.And(ps...), nil
 	case api.TagRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: Tag")
 	default:

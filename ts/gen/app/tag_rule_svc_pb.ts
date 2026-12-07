@@ -10,15 +10,14 @@ import type { TagRule, TagRuleSchema } from "./tag_rule_pb.js";
 import { file_app_tag_rule } from "./tag_rule_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Patch } from "../patch/patch_pb.js";
-import { file_patch_patch } from "../patch/patch_pb.js";
+import { file_orm } from "../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/tag_rule_svc.g.proto.
  */
 export const file_app_tag_rule_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChhhcHAvdGFnX3J1bGVfc3ZjLmcucHJvdG8SA2FwcCKXAgoRVGFnUnVsZUFkZFJlcXVlc3QSCgoCaWQYASABKAwSHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZhIUCgVhbGlhcxgEIAEoCUIFqgECCAISEwoEZGVzYxgGIAEoCUIFqgECCAISEwoEcmVwbxgIIAEoCUIFqgECCAISEgoDdGFnGAkgASgJQgWqAQIIAhITCgRraW5kGAogASgJQgWqAQIIAhIWCgdwYXR0ZXJuGAsgASgJQgWqAQIIAhIOCgZncm91cHMYDCADKAkSEwoEa2VlcBgQIAEoBUIFqgECCAISMAoMZGF0ZV9jcmVhdGVkGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJVChFUYWdSdWxlR2V0UmVxdWVzdBIcCgNyZWYYASABKAsyDy5hcHAuVGFnUnVsZVJlZhIiCgZzZWxlY3QYAiABKAsyEi5hcHAuVGFnUnVsZVNlbGVjdCJICgpUYWdSdWxlUmVmEgwKAmlkGAEgASgMSAASJQoEc2x1ZxgEIAEoCzIVLmFwcC5UYWdSdWxlUmVmQnlTbHVnSABCBQoDa2V5IkEKEFRhZ1J1bGVSZWZCeVNsdWcSDQoFYWxpYXMYBCABKAkSHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZiL1AQoNVGFnUnVsZVNlbGVjdBILCgNhbGwYASABKAgSIQoGdGVuYW50GAIgASgLMhEuYXBwLlRlbmFudFNlbGVjdBINCgVhbGlhcxgEIAEoCBIMCgRkZXNjGAYgASgIEgwKBHJlcG8YCCABKAgSCwoDdGFnGAkgASgIEgwKBGtpbmQYCiABKAgSDwoHcGF0dGVybhgLIAEoCBIOCgZncm91cHMYDCABKAgSDAoEa2VlcBgQIAEoCBITCgtkYXRlX2VyYXNlZBgOIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIvYBChNUYWdSdWxlUGF0Y2hSZXF1ZXN0EhwKA3JlZhgBIAEoCzIPLmFwcC5UYWdSdWxlUmVmEg0KBWFsaWFzGAggASgJEgwKBGRlc2MYDCABKAkSDAoEcmVwbxgQIAEoCRILCgN0YWcYEiABKAkSDAoEa2luZBgUIAEoCRIPCgdwYXR0ZXJuGBYgASgJEg4KBmdyb3VwcxgYIAMoCRIMCgRrZWVwGCAgASgFEjAKDGRhdGVfdXBkYXRlZBgaIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoSZGF0ZV91cGRhdGVkX2ZvcmNlGBsgASgIIlAKE1RhZ1J1bGVBcHBseVJlcXVlc3QSHAoDcmVmGAEgASgLMg8uYXBwLlRhZ1J1bGVSZWYSGwoFcGF0Y2gYAiABKAsyDC5wYXRjaC5QYXRjaCImChRUYWdSdWxlRXJhc2VSZXNwb25zZRIOCgZlcmFzZWQYASABKAgifAoSVGFnUnVsZUxpc3RSZXF1ZXN0EiMKB2ZpbHRlcnMYASADKAsyEi5hcHAuVGFnUnVsZUZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAIiRwoTVGFnUnVsZUxpc3RSZXNwb25zZRIbCgVpdGVtcxgBIAMoCzIMLmFwcC5UYWdSdWxlEhMKBG5leHQYAiABKAlCBaoBAggCIlsKDVRhZ1J1bGVGaWx0ZXISHAoDcmVmGAEgASgLMg8uYXBwLlRhZ1J1bGVSZWYSHgoGdGVuYW50GAIgASgLMg4uYXBwLlRlbmFudFJlZhIMCgRraW5kGAMgASgJIlgKE1RhZ1J1bGVXYXRjaFJlcXVlc3QSIwoHZmlsdGVycxgBIAMoCzISLmFwcC5UYWdSdWxlRmlsdGVyEhwKDXNraXBfc25hcHNob3QYAiABKAhCBaoBAggCIjwKFFRhZ1J1bGVXYXRjaFJlc3BvbnNlEiQKBWl0ZW1zGAEgAygLMhUuYXBwLlRhZ1J1bGVXYXRjaEl0ZW0iUgoQVGFnUnVsZVdhdGNoSXRlbRIKCgJpZBgBIAEoDBIbCgV2YWx1ZRgCIAEoCzIMLmFwcC5UYWdSdWxlEhUKBmFjdGlvbhgDIAEoCUIFqgECCAIy/AIKDlRhZ1J1bGVTZXJ2aWNlEisKA0FkZBIWLmFwcC5UYWdSdWxlQWRkUmVxdWVzdBoMLmFwcC5UYWdSdWxlEisKA0dldBIWLmFwcC5UYWdSdWxlR2V0UmVxdWVzdBoMLmFwcC5UYWdSdWxlEi8KBVBhdGNoEhguYXBwLlRhZ1J1bGVQYXRjaFJlcXVlc3QaDC5hcHAuVGFnUnVsZRIvCgVBcHBseRIYLmFwcC5UYWdSdWxlQXBwbHlSZXF1ZXN0GgwuYXBwLlRhZ1J1bGUSMwoFRXJhc2USDy5hcHAuVGFnUnVsZVJlZhoZLmFwcC5UYWdSdWxlRXJhc2VSZXNwb25zZRI5CgRMaXN0EhcuYXBwLlRhZ1J1bGVMaXN0UmVxdWVzdBoYLmFwcC5UYWdSdWxlTGlzdFJlc3BvbnNlEj4KBVdhdGNoEhguYXBwLlRhZ1J1bGVXYXRjaFJlcXVlc3QaGS5hcHAuVGFnUnVsZVdhdGNoUmVzcG9uc2UwAUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_payday_tenant_svc_g, file_app_tag_rule, file_google_protobuf_timestamp, file_patch_patch]);
+  fileDesc("ChhhcHAvdGFnX3J1bGVfc3ZjLmcucHJvdG8SA2FwcCKfAgoRVGFnUnVsZUFkZFJlcXVlc3QSEgoCaWQYASABKAxCBuqCFgIQQBIeCgZ0ZW5hbnQYAiABKAsyDi5hcHAuVGVuYW50UmVmEhQKBWFsaWFzGAQgASgJQgWqAQIIAhITCgRkZXNjGAYgASgJQgWqAQIIAhITCgRyZXBvGAggASgJQgWqAQIIAhISCgN0YWcYCSABKAlCBaoBAggCEhMKBGtpbmQYCiABKAlCBaoBAggCEhYKB3BhdHRlcm4YCyABKAlCBaoBAggCEg4KBmdyb3VwcxgMIAMoCRITCgRrZWVwGBAgASgFQgWqAQIIAhIwCgxkYXRlX2NyZWF0ZWQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIlUKEVRhZ1J1bGVHZXRSZXF1ZXN0EhwKA3JlZhgBIAEoCzIPLmFwcC5UYWdSdWxlUmVmEiIKBnNlbGVjdBgCIAEoCzISLmFwcC5UYWdSdWxlU2VsZWN0IlAKClRhZ1J1bGVSZWYSFAoCaWQYASABKAxCBuqCFgIQQEgAEiUKBHNsdWcYBCABKAsyFS5hcHAuVGFnUnVsZVJlZkJ5U2x1Z0gAQgUKA2tleSJBChBUYWdSdWxlUmVmQnlTbHVnEg0KBWFsaWFzGAQgASgJEh4KBnRlbmFudBgCIAEoCzIOLmFwcC5UZW5hbnRSZWYi9QEKDVRhZ1J1bGVTZWxlY3QSCwoDYWxsGAEgASgIEiEKBnRlbmFudBgCIAEoCzIRLmFwcC5UZW5hbnRTZWxlY3QSDQoFYWxpYXMYBCABKAgSDAoEZGVzYxgGIAEoCBIMCgRyZXBvGAggASgIEgsKA3RhZxgJIAEoCBIMCgRraW5kGAogASgIEg8KB3BhdHRlcm4YCyABKAgSDgoGZ3JvdXBzGAwgASgIEgwKBGtlZXAYECABKAgSEwoLZGF0ZV9lcmFzZWQYDiABKAgSFAoMZGF0ZV91cGRhdGVkGA0gASgIEhQKDGRhdGVfY3JlYXRlZBgPIAEoCCL2AQoTVGFnUnVsZVBhdGNoUmVxdWVzdBIcCgNyZWYYASABKAsyDy5hcHAuVGFnUnVsZVJlZhINCgVhbGlhcxgIIAEoCRIMCgRkZXNjGAwgASgJEgwKBHJlcG8YECABKAkSCwoDdGFnGBIgASgJEgwKBGtpbmQYFCABKAkSDwoHcGF0dGVybhgWIAEoCRIOCgZncm91cHMYGCADKAkSDAoEa2VlcBggIAEoBRIwCgxkYXRlX3VwZGF0ZWQYGiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhoKEmRhdGVfdXBkYXRlZF9mb3JjZRgbIAEoCCImChRUYWdSdWxlRXJhc2VSZXNwb25zZRIOCgZlcmFzZWQYASABKAgioAEKElRhZ1J1bGVMaXN0UmVxdWVzdBIjCgdmaWx0ZXJzGAEgAygLMhIuYXBwLlRhZ1J1bGVGaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCEiIKBnNlbGVjdBgGIAEoCzISLmFwcC5UYWdSdWxlU2VsZWN0IkcKE1RhZ1J1bGVMaXN0UmVzcG9uc2USGwoFaXRlbXMYASADKAsyDC5hcHAuVGFnUnVsZRITCgRuZXh0GAIgASgJQgWqAQIIAiJbCg1UYWdSdWxlRmlsdGVyEhwKA3JlZhgBIAEoCzIPLmFwcC5UYWdSdWxlUmVmEh4KBnRlbmFudBgCIAEoCzIOLmFwcC5UZW5hbnRSZWYSDAoEa2luZBgDIAEoCSJYChNUYWdSdWxlV2F0Y2hSZXF1ZXN0EiMKB2ZpbHRlcnMYASADKAsyEi5hcHAuVGFnUnVsZUZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI8ChRUYWdSdWxlV2F0Y2hSZXNwb25zZRIkCgVpdGVtcxgBIAMoCzIVLmFwcC5UYWdSdWxlV2F0Y2hJdGVtIlIKEFRhZ1J1bGVXYXRjaEl0ZW0SCgoCaWQYASABKAwSGwoFdmFsdWUYAiABKAsyDC5hcHAuVGFnUnVsZRIVCgZhY3Rpb24YAyABKAlCBaoBAggCMssCCg5UYWdSdWxlU2VydmljZRIrCgNBZGQSFi5hcHAuVGFnUnVsZUFkZFJlcXVlc3QaDC5hcHAuVGFnUnVsZRIrCgNHZXQSFi5hcHAuVGFnUnVsZUdldFJlcXVlc3QaDC5hcHAuVGFnUnVsZRIvCgVQYXRjaBIYLmFwcC5UYWdSdWxlUGF0Y2hSZXF1ZXN0GgwuYXBwLlRhZ1J1bGUSMwoFRXJhc2USDy5hcHAuVGFnUnVsZVJlZhoZLmFwcC5UYWdSdWxlRXJhc2VSZXNwb25zZRI5CgRMaXN0EhcuYXBwLlRhZ1J1bGVMaXN0UmVxdWVzdBoYLmFwcC5UYWdSdWxlTGlzdFJlc3BvbnNlEj4KBVdhdGNoEhguYXBwLlRhZ1J1bGVXYXRjaFJlcXVlc3QaGS5hcHAuVGFnUnVsZVdhdGNoUmVzcG9uc2UwAUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_payday_tenant_svc_g, file_app_tag_rule, file_google_protobuf_timestamp, file_orm]);
 
 /**
  * @generated from message app.TagRuleAddRequest
@@ -319,28 +318,6 @@ export const TagRulePatchRequestSchema: GenMessage<TagRulePatchRequest> = /*@__P
   messageDesc(file_app_tag_rule_svc_g, 5);
 
 /**
- * @generated from message app.TagRuleApplyRequest
- */
-export type TagRuleApplyRequest = Message<"app.TagRuleApplyRequest"> & {
-  /**
-   * @generated from field: app.TagRuleRef ref = 1;
-   */
-  ref?: TagRuleRef | undefined;
-
-  /**
-   * @generated from field: patch.Patch patch = 2;
-   */
-  patch?: Patch | undefined;
-};
-
-/**
- * Describes the message app.TagRuleApplyRequest.
- * Use `create(TagRuleApplyRequestSchema)` to create a new message.
- */
-export const TagRuleApplyRequestSchema: GenMessage<TagRuleApplyRequest> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 6);
-
-/**
  * @generated from message app.TagRuleEraseResponse
  */
 export type TagRuleEraseResponse = Message<"app.TagRuleEraseResponse"> & {
@@ -361,7 +338,7 @@ export type TagRuleEraseResponse = Message<"app.TagRuleEraseResponse"> & {
  * Use `create(TagRuleEraseResponseSchema)` to create a new message.
  */
 export const TagRuleEraseResponseSchema: GenMessage<TagRuleEraseResponse> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 7);
+  messageDesc(file_app_tag_rule_svc_g, 6);
 
 /**
  * @generated from message app.TagRuleListRequest
@@ -403,6 +380,20 @@ export type TagRuleListRequest = Message<"app.TagRuleListRequest"> & {
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.TagRuleSelect select = 6;
+   */
+  select?: TagRuleSelect | undefined;
 };
 
 /**
@@ -410,7 +401,7 @@ export type TagRuleListRequest = Message<"app.TagRuleListRequest"> & {
  * Use `create(TagRuleListRequestSchema)` to create a new message.
  */
 export const TagRuleListRequestSchema: GenMessage<TagRuleListRequest> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 8);
+  messageDesc(file_app_tag_rule_svc_g, 7);
 
 /**
  * @generated from message app.TagRuleListResponse
@@ -440,7 +431,7 @@ export type TagRuleListResponse = Message<"app.TagRuleListResponse"> & {
  * Use `create(TagRuleListResponseSchema)` to create a new message.
  */
 export const TagRuleListResponseSchema: GenMessage<TagRuleListResponse> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 9);
+  messageDesc(file_app_tag_rule_svc_g, 8);
 
 /**
  * @generated from message app.TagRuleFilter
@@ -467,20 +458,22 @@ export type TagRuleFilter = Message<"app.TagRuleFilter"> & {
  * Use `create(TagRuleFilterSchema)` to create a new message.
  */
 export const TagRuleFilterSchema: GenMessage<TagRuleFilter> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 10);
+  messageDesc(file_app_tag_rule_svc_g, 9);
 
 /**
  * @generated from message app.TagRuleWatchRequest
  */
 export type TagRuleWatchRequest = Message<"app.TagRuleWatchRequest"> & {
   /**
-   * Which rows to watch, in the same words List takes them: what is watched is
-   * what that list would answer with, now and afterwards.
+   * Which rows to watch, each named by its filter's ref. A filter that names
+   * no row is refused, though List takes it: what a stream is about is the
+   * rows its filters name, resolved once when it opens, and not what a List
+   * of the same filters would answer later. The first message is that List's
+   * answer now.
    *
-   * Required, and bounded the way a List is -- for a heavier reason. A list
-   * runs its filters once; a watch runs them again for every write that touches
-   * the entity, for as long as the stream is open. A watch with no filters is
-   * the whole table, forever, which is the one shape that has no cap at all.
+   * Required, and bounded as a List's filters are. A watch with no filters
+   * would be the whole table, forever, which is the one shape that has no cap
+   * at all.
    *
    * @generated from field: repeated app.TagRuleFilter filters = 1;
    */
@@ -503,7 +496,7 @@ export type TagRuleWatchRequest = Message<"app.TagRuleWatchRequest"> & {
  * Use `create(TagRuleWatchRequestSchema)` to create a new message.
  */
 export const TagRuleWatchRequestSchema: GenMessage<TagRuleWatchRequest> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 11);
+  messageDesc(file_app_tag_rule_svc_g, 10);
 
 /**
  * @generated from message app.TagRuleWatchResponse
@@ -522,7 +515,7 @@ export type TagRuleWatchResponse = Message<"app.TagRuleWatchResponse"> & {
  * Use `create(TagRuleWatchResponseSchema)` to create a new message.
  */
 export const TagRuleWatchResponseSchema: GenMessage<TagRuleWatchResponse> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 12);
+  messageDesc(file_app_tag_rule_svc_g, 11);
 
 /**
  * @generated from message app.TagRuleWatchItem
@@ -537,7 +530,7 @@ export type TagRuleWatchItem = Message<"app.TagRuleWatchItem"> & {
 
   /**
    * The row as it is now, and **absent when it is no longer one this caller may
-   * see**: erased, or moved out of the filters this stream named.
+   * see** as a write to it left it: erased, or out of this caller's sight.
    *
    * Absence is the whole of how a removal is said. There is no flag for it, and
    * there is deliberately no way to tell those two apart -- a stream that
@@ -545,7 +538,8 @@ export type TagRuleWatchItem = Message<"app.TagRuleWatchItem"> & {
    * about rows that stopped being theirs, which is the thing the wall is for.
    *
    * It is only ever said about a row this stream has already carried. One that
-   * never matched is not news.
+   * never matched is not news. And only of a row a write touched: a row that
+   * left this caller's sight because what they may see changed is not said.
    *
    * @generated from field: app.TagRule value = 2;
    */
@@ -569,7 +563,7 @@ export type TagRuleWatchItem = Message<"app.TagRuleWatchItem"> & {
  * Use `create(TagRuleWatchItemSchema)` to create a new message.
  */
 export const TagRuleWatchItemSchema: GenMessage<TagRuleWatchItem> = /*@__PURE__*/
-  messageDesc(file_app_tag_rule_svc_g, 13);
+  messageDesc(file_app_tag_rule_svc_g, 12);
 
 /**
  * @generated from service app.TagRuleService
@@ -606,16 +600,6 @@ export const TagRuleService: GenService<{
     output: typeof TagRuleSchema;
   },
   /**
-   * Apply applies a patch document to an existing TagRule
-   *
-   * @generated from rpc app.TagRuleService.Apply
-   */
-  apply: {
-    methodKind: "unary";
-    input: typeof TagRuleApplyRequestSchema;
-    output: typeof TagRuleSchema;
-  },
-  /**
    * Erase deletes a TagRule
    *
    * @generated from rpc app.TagRuleService.Erase
@@ -638,15 +622,23 @@ export const TagRuleService: GenService<{
   /**
    * Watch the TagRules this caller may see, as they are now and as they change.
    *
-   * What arrives is **state and never a delta**, so a client converges rather
-   * than replays: it keeps what it was last told about a row and replaces it.
-   * An event it did not receive is one it does not need, since the next one
-   * about that row carries the whole of it.
+   * What arrives is **state and never a delta**: an item is the whole of a row
+   * as this caller's Get reads it when the item is sent, and a client replaces
+   * what it held of that row. An item is sent when a write touches a row the
+   * stream is about, so a row erased, or taken out of this caller's sight by a
+   * write, arrives with no value. A row that leaves this caller's sight with no
+   * write to it -- what they may see changed, not the row -- is not said, and a
+   * client goes on holding it for as long as the stream is open.
+   *
+   * A stream that cannot keep up is ended, and is not let skip: an open stream
+   * has missed nothing. One that ended has, and asking again is how it is put
+   * right, since the first message of the new one is everything that matches
+   * then; a row that stopped matching in between is in no message of either.
    *
    * The first message is everything that matches right now, so a client does
    * not have to List first and race the subscription. A row may arrive twice --
    * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless for the same reason.
+   * being read -- and that is harmless, since each is the whole row.
    *
    * @generated from rpc app.TagRuleService.Watch
    */

@@ -7,6 +7,7 @@
 package api
 
 import (
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -740,6 +741,7 @@ type GcRunListRequest struct {
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *GcRunSelect           `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -799,6 +801,13 @@ func (x *GcRunListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *GcRunListRequest) GetSelect() *GcRunSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *GcRunListRequest) SetFilters(v []*GcRunFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -813,6 +822,21 @@ func (x *GcRunListRequest) SetAfter(v string) {
 
 func (x *GcRunListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *GcRunListRequest) SetSelect(v *GcRunSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *GcRunListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *GcRunListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type GcRunListRequest_builder struct {
@@ -835,6 +859,15 @@ type GcRunListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *GcRunSelect
 }
 
 func (b0 GcRunListRequest_builder) Build() *GcRunListRequest {
@@ -845,6 +878,7 @@ func (b0 GcRunListRequest_builder) Build() *GcRunListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -1091,13 +1125,15 @@ func (x *GcRunWatchRequest) SetSkipSnapshot(v bool) {
 type GcRunWatchRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Which rows to watch, in the same words List takes them: what is watched is
-	// what that list would answer with, now and afterwards.
+	// Which rows to watch, each named by its filter's ref. A filter that names
+	// no row is refused, though List takes it: what a stream is about is the
+	// rows its filters name, resolved once when it opens, and not what a List
+	// of the same filters would answer later. The first message is that List's
+	// answer now.
 	//
-	// Required, and bounded the way a List is -- for a heavier reason. A list
-	// runs its filters once; a watch runs them again for every write that touches
-	// the entity, for as long as the stream is open. A watch with no filters is
-	// the whole table, forever, which is the one shape that has no cap at all.
+	// Required, and bounded as a List's filters are. A watch with no filters
+	// would be the whole table, forever, which is the one shape that has no cap
+	// at all.
 	Filters []*GcRunFilter
 	// Skip what is there now and send only what changes from here.
 	//
@@ -1278,7 +1314,7 @@ type GcRunWatchItem_builder struct {
 	// Which row. Always said, since one that is gone still has to be named.
 	Id []byte
 	// The row as it is now, and **absent when it is no longer one this caller may
-	// see**: erased, or moved out of the filters this stream named.
+	// see** as a write to it left it: erased, or out of this caller's sight.
 	//
 	// Absence is the whole of how a removal is said. There is no flag for it, and
 	// there is deliberately no way to tell those two apart -- a stream that
@@ -1286,7 +1322,8 @@ type GcRunWatchItem_builder struct {
 	// about rows that stopped being theirs, which is the thing the wall is for.
 	//
 	// It is only ever said about a row this stream has already carried. One that
-	// never matched is not news.
+	// never matched is not news. And only of a row a write touched: a row that
+	// left this caller's sight because what they may see changed is not said.
 	Value *GcRun
 	// The RPC that changed it, by the name gRPC knows it by. It is what the
 	// caller of *that* RPC asked for and not the write it became, so an RPC
@@ -1314,12 +1351,12 @@ var File_app_gc_run_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_gc_run_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x16app/gc_run_svc.g.proto\x12\x03app\x1a\x10app/gc_run.proto\"\\\n" +
+	"\x16app/gc_run_svc.g.proto\x12\x03app\x1a\x10app/gc_run.proto\x1a\torm.proto\"\\\n" +
 	"\x0fGcRunGetRequest\x12\x1f\n" +
 	"\x03ref\x18\x01 \x01(\v2\r.app.GcRunRefR\x03ref\x12(\n" +
-	"\x06select\x18\x02 \x01(\v2\x10.app.GcRunSelectR\x06select\"#\n" +
-	"\bGcRunRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02idB\x05\n" +
+	"\x06select\x18\x02 \x01(\v2\x10.app.GcRunSelectR\x06select\"+\n" +
+	"\bGcRunRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02idB\x05\n" +
 	"\x03key\"\x98\x03\n" +
 	"\vGcRunSelect\x12\x10\n" +
 	"\x03all\x18\x01 \x01(\bR\x03all\x12\x12\n" +
@@ -1337,12 +1374,13 @@ const file_app_gc_run_svc_g_proto_rawDesc = "" +
 	"\amissing\x18\x15 \x01(\bR\amissing\x12#\n" +
 	"\rdate_finished\x18\x16 \x01(\bR\fdateFinished\x12!\n" +
 	"\fdate_updated\x18\r \x01(\bR\vdateUpdated\x12!\n" +
-	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\x97\x01\n" +
+	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xc1\x01\n" +
 	"\x10GcRunListRequest\x12*\n" +
 	"\afilters\x18\x01 \x03(\v2\x10.app.GcRunFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"P\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12(\n" +
+	"\x06select\x18\x06 \x01(\v2\x10.app.GcRunSelectR\x06select\"P\n" +
 	"\x11GcRunListResponse\x12 \n" +
 	"\x05items\x18\x01 \x03(\v2\n" +
 	".app.GcRunR\x05items\x12\x19\n" +
@@ -1383,22 +1421,23 @@ var file_app_gc_run_svc_g_proto_depIdxs = []int32{
 	1,  // 0: app.GcRunGetRequest.ref:type_name -> app.GcRunRef
 	2,  // 1: app.GcRunGetRequest.select:type_name -> app.GcRunSelect
 	5,  // 2: app.GcRunListRequest.filters:type_name -> app.GcRunFilter
-	9,  // 3: app.GcRunListResponse.items:type_name -> app.GcRun
-	1,  // 4: app.GcRunFilter.ref:type_name -> app.GcRunRef
-	5,  // 5: app.GcRunWatchRequest.filters:type_name -> app.GcRunFilter
-	8,  // 6: app.GcRunWatchResponse.items:type_name -> app.GcRunWatchItem
-	9,  // 7: app.GcRunWatchItem.value:type_name -> app.GcRun
-	0,  // 8: app.GcRunService.Get:input_type -> app.GcRunGetRequest
-	3,  // 9: app.GcRunService.List:input_type -> app.GcRunListRequest
-	6,  // 10: app.GcRunService.Watch:input_type -> app.GcRunWatchRequest
-	9,  // 11: app.GcRunService.Get:output_type -> app.GcRun
-	4,  // 12: app.GcRunService.List:output_type -> app.GcRunListResponse
-	7,  // 13: app.GcRunService.Watch:output_type -> app.GcRunWatchResponse
-	11, // [11:14] is the sub-list for method output_type
-	8,  // [8:11] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	2,  // 3: app.GcRunListRequest.select:type_name -> app.GcRunSelect
+	9,  // 4: app.GcRunListResponse.items:type_name -> app.GcRun
+	1,  // 5: app.GcRunFilter.ref:type_name -> app.GcRunRef
+	5,  // 6: app.GcRunWatchRequest.filters:type_name -> app.GcRunFilter
+	8,  // 7: app.GcRunWatchResponse.items:type_name -> app.GcRunWatchItem
+	9,  // 8: app.GcRunWatchItem.value:type_name -> app.GcRun
+	0,  // 9: app.GcRunService.Get:input_type -> app.GcRunGetRequest
+	3,  // 10: app.GcRunService.List:input_type -> app.GcRunListRequest
+	6,  // 11: app.GcRunService.Watch:input_type -> app.GcRunWatchRequest
+	9,  // 12: app.GcRunService.Get:output_type -> app.GcRun
+	4,  // 13: app.GcRunService.List:output_type -> app.GcRunListResponse
+	7,  // 14: app.GcRunService.Watch:output_type -> app.GcRunWatchResponse
+	12, // [12:15] is the sub-list for method output_type
+	9,  // [9:12] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_app_gc_run_svc_g_proto_init() }

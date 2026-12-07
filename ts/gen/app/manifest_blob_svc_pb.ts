@@ -6,13 +6,14 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { ManifestBlob, ManifestBlobSchema } from "./manifest_blob_pb.js";
 import { file_app_manifest_blob } from "./manifest_blob_pb.js";
+import { file_orm } from "../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/manifest_blob_svc.g.proto.
  */
 export const file_app_manifest_blob_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("Ch1hcHAvbWFuaWZlc3RfYmxvYl9zdmMuZy5wcm90bxIDYXBwImQKFk1hbmlmZXN0QmxvYkdldFJlcXVlc3QSIQoDcmVmGAEgASgLMhQuYXBwLk1hbmlmZXN0QmxvYlJlZhInCgZzZWxlY3QYAiABKAsyFy5hcHAuTWFuaWZlc3RCbG9iU2VsZWN0Il8KD01hbmlmZXN0QmxvYlJlZhIMCgJpZBgBIAEoDEgAEjcKC2J5X21hbmlmZXN0GAggASgLMiAuYXBwLk1hbmlmZXN0QmxvYlJlZkJ5QnlNYW5pZmVzdEgAQgUKA2tleSJLChtNYW5pZmVzdEJsb2JSZWZCeUJ5TWFuaWZlc3QSDAoEcmVwbxgIIAEoCRIQCghtYW5pZmVzdBgJIAEoCRIMCgRibG9iGAogASgJImUKEk1hbmlmZXN0QmxvYlNlbGVjdBILCgNhbGwYASABKAgSDAoEcmVwbxgIIAEoCBIQCghtYW5pZmVzdBgJIAEoCBIMCgRibG9iGAogASgIEhQKDGRhdGVfY3JlYXRlZBgPIAEoCCKGAQoXTWFuaWZlc3RCbG9iTGlzdFJlcXVlc3QSKAoHZmlsdGVycxgBIAMoCzIXLmFwcC5NYW5pZmVzdEJsb2JGaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCIlEKGE1hbmlmZXN0QmxvYkxpc3RSZXNwb25zZRIgCgVpdGVtcxgBIAMoCzIRLmFwcC5NYW5pZmVzdEJsb2ISEwoEbmV4dBgCIAEoCUIFqgECCAIiZQoSTWFuaWZlc3RCbG9iRmlsdGVyEiEKA3JlZhgBIAEoCzIULmFwcC5NYW5pZmVzdEJsb2JSZWYSDAoEcmVwbxgCIAEoCRIQCghtYW5pZmVzdBgDIAEoCRIMCgRibG9iGAQgASgJMpEBChNNYW5pZmVzdEJsb2JTZXJ2aWNlEjUKA0dldBIbLmFwcC5NYW5pZmVzdEJsb2JHZXRSZXF1ZXN0GhEuYXBwLk1hbmlmZXN0QmxvYhJDCgRMaXN0EhwuYXBwLk1hbmlmZXN0QmxvYkxpc3RSZXF1ZXN0Gh0uYXBwLk1hbmlmZXN0QmxvYkxpc3RSZXNwb25zZUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_manifest_blob]);
+  fileDesc("Ch1hcHAvbWFuaWZlc3RfYmxvYl9zdmMuZy5wcm90bxIDYXBwImQKFk1hbmlmZXN0QmxvYkdldFJlcXVlc3QSIQoDcmVmGAEgASgLMhQuYXBwLk1hbmlmZXN0QmxvYlJlZhInCgZzZWxlY3QYAiABKAsyFy5hcHAuTWFuaWZlc3RCbG9iU2VsZWN0ImcKD01hbmlmZXN0QmxvYlJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASNwoLYnlfbWFuaWZlc3QYCCABKAsyIC5hcHAuTWFuaWZlc3RCbG9iUmVmQnlCeU1hbmlmZXN0SABCBQoDa2V5IksKG01hbmlmZXN0QmxvYlJlZkJ5QnlNYW5pZmVzdBIMCgRyZXBvGAggASgJEhAKCG1hbmlmZXN0GAkgASgJEgwKBGJsb2IYCiABKAkiZQoSTWFuaWZlc3RCbG9iU2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEhAKCG1hbmlmZXN0GAkgASgIEgwKBGJsb2IYCiABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIq8BChdNYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBIoCgdmaWx0ZXJzGAEgAygLMhcuYXBwLk1hbmlmZXN0QmxvYkZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISJwoGc2VsZWN0GAYgASgLMhcuYXBwLk1hbmlmZXN0QmxvYlNlbGVjdCJRChhNYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2USIAoFaXRlbXMYASADKAsyES5hcHAuTWFuaWZlc3RCbG9iEhMKBG5leHQYAiABKAlCBaoBAggCImUKEk1hbmlmZXN0QmxvYkZpbHRlchIhCgNyZWYYASABKAsyFC5hcHAuTWFuaWZlc3RCbG9iUmVmEgwKBHJlcG8YAiABKAkSEAoIbWFuaWZlc3QYAyABKAkSDAoEYmxvYhgEIAEoCTKRAQoTTWFuaWZlc3RCbG9iU2VydmljZRI1CgNHZXQSGy5hcHAuTWFuaWZlc3RCbG9iR2V0UmVxdWVzdBoRLmFwcC5NYW5pZmVzdEJsb2ISQwoETGlzdBIcLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBodLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2VCHFoaZ2l0aHViLmNvbS9sZXNvbW51cy9jci9hcGliCGVkaXRpb25zcOgH", [file_app_manifest_blob, file_orm]);
 
 /**
  * @generated from message app.ManifestBlobGetRequest
@@ -169,6 +170,20 @@ export type ManifestBlobListRequest = Message<"app.ManifestBlobListRequest"> & {
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.ManifestBlobSelect select = 6;
+   */
+  select?: ManifestBlobSelect | undefined;
 };
 
 /**

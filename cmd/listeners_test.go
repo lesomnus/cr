@@ -19,8 +19,17 @@ import (
 	"time"
 
 	"github.com/lesomnus/payday/config"
+	"github.com/lesomnus/xli/cfg/ref"
 	"github.com/stretchr/testify/require"
 )
+
+// file is `${file:path}`, which is how a deployment names a certificate.
+func file(t *testing.T, path string) ref.String {
+	t.Helper()
+	var v ref.String
+	require.NoError(t, v.SetFile(path))
+	return v
+}
 
 // selfSigned writes a self-signed certificate and its key under dir, the
 // shape a robot pins: no CA, the certificate is the trust.
@@ -66,8 +75,8 @@ func TestListeners(t *testing.T) {
 	ls, err := listen(Config{Listeners: []ListenerConfig{
 		{Addr: "127.0.0.1:0"},
 		{Addr: "127.0.0.1:0", Tls: config.TlsConfig{
-			CertFile: srvCrt, KeyFile: srvKey,
-			ClientCAFile: engCrt, ClientCertOptional: true,
+			Cert: file(t, srvCrt), Key: file(t, srvKey),
+			ClientCA: file(t, engCrt), ClientCertOptional: true,
 		}},
 	}})
 	require.NoError(t, err)
@@ -140,6 +149,6 @@ func TestListenersRefuse(t *testing.T) {
 	_, err := listen(Config{Listeners: []ListenerConfig{{}}})
 	require.ErrorContains(t, err, "listeners[0].addr: not set")
 
-	_, err = listen(Config{Listeners: []ListenerConfig{{Addr: "127.0.0.1:0", Tls: config.TlsConfig{ClientCAFile: "/nowhere"}}}})
-	require.ErrorContains(t, err, "listeners[0].tls: both cert_file and key_file")
+	_, err = listen(Config{Listeners: []ListenerConfig{{Addr: "127.0.0.1:0", Tls: config.TlsConfig{ClientCA: file(t, "/nowhere")}}}})
+	require.ErrorContains(t, err, "listeners[0].tls: tls: both cert and key must be set")
 }

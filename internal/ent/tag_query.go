@@ -9,7 +9,7 @@ import (
 	"uuid"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/tag"
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -20,7 +20,7 @@ import (
 type TagQuery struct {
 	config
 	ctx        *QueryContext
-	order      []tag.OrderOption
+	order      []enttag.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Tag
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *TagQuery) Unique(unique bool) *TagQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TagQuery) Order(o ...tag.OrderOption) *TagQuery {
+func (_q *TagQuery) Order(o ...enttag.OrderOption) *TagQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *TagQuery) First(ctx context.Context) (*Tag, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tag.Label}
+		return nil, &NotFoundError{enttag.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *TagQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tag.Label}
+		err = &NotFoundError{enttag.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *TagQuery) Only(ctx context.Context) (*Tag, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tag.Label}
+		return nil, &NotFoundError{enttag.Label}
 	default:
-		return nil, &NotSingularError{tag.Label}
+		return nil, &NotSingularError{enttag.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *TagQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tag.Label}
+		err = &NotFoundError{enttag.Label}
 	default:
-		err = &NotSingularError{tag.Label}
+		err = &NotSingularError{enttag.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *TagQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tag.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttag.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *TagQuery) Clone() *TagQuery {
 	return &TagQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]tag.OrderOption{}, _q.order...),
+		order:      append([]enttag.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Tag{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *TagQuery) Clone() *TagQuery {
 //	}
 //
 //	client.Tag.Query().
-//		GroupBy(tag.FieldName).
+//		GroupBy(enttag.FieldName).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TagQuery) GroupBy(field string, fields ...string) *TagGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TagGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tag.Label
+	grbuild.label = enttag.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *TagQuery) GroupBy(field string, fields ...string) *TagGroupBy {
 //	}
 //
 //	client.Tag.Query().
-//		Select(tag.FieldName).
+//		Select(enttag.FieldName).
 //		Scan(ctx, &v)
 func (_q *TagQuery) Select(fields ...string) *TagSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TagSelect{TagQuery: _q}
-	sbuild.label = tag.Label
+	sbuild.label = enttag.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *TagQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tag.ValidColumn(f) {
+		if !enttag.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *TagQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tag.Table, tag.Columns, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(enttag.Table, enttag.Columns, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tag.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttag.FieldId)
 		for i := range fields {
-			if fields[i] != tag.FieldId {
+			if fields[i] != enttag.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *TagQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TagQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tag.Table)
+	t1 := builder.Table(enttag.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tag.Columns
+		columns = enttag.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

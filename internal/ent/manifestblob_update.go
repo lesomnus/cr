@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -67,7 +67,7 @@ func (_u *ManifestBlobUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *M
 }
 
 func (_u *ManifestBlobUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(manifestblob.Table, manifestblob.Columns, sqlgraph.NewFieldSpec(manifestblob.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmanifestblob.Table, entmanifestblob.Columns, sqlgraph.NewFieldSpec(entmanifestblob.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -76,12 +76,12 @@ func (_u *ManifestBlobUpdate) sqlSave(ctx context.Context) (_node int, err error
 		}
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(manifestblob.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(entmanifestblob.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{manifestblob.Label}
+			err = &NotFoundError{entmanifestblob.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -152,7 +152,7 @@ func (_u *ManifestBlobUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder))
 }
 
 func (_u *ManifestBlobUpdateOne) sqlSave(ctx context.Context) (_node *ManifestBlob, err error) {
-	_spec := sqlgraph.NewUpdateSpec(manifestblob.Table, manifestblob.Columns, sqlgraph.NewFieldSpec(manifestblob.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entmanifestblob.Table, entmanifestblob.Columns, sqlgraph.NewFieldSpec(entmanifestblob.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "ManifestBlob.id" for update`)}
@@ -160,12 +160,12 @@ func (_u *ManifestBlobUpdateOne) sqlSave(ctx context.Context) (_node *ManifestBl
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, manifestblob.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmanifestblob.FieldId)
 		for _, f := range fields {
-			if !manifestblob.ValidColumn(f) {
+			if !entmanifestblob.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != manifestblob.FieldId {
+			if f != entmanifestblob.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -178,7 +178,7 @@ func (_u *ManifestBlobUpdateOne) sqlSave(ctx context.Context) (_node *ManifestBl
 		}
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(manifestblob.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(entmanifestblob.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &ManifestBlob{config: _u.config}
@@ -186,7 +186,7 @@ func (_u *ManifestBlobUpdateOne) sqlSave(ctx context.Context) (_node *ManifestBl
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{manifestblob.Label}
+			err = &NotFoundError{entmanifestblob.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

@@ -6,10 +6,11 @@ import (
 	"context"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/repository"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entrepository "github.com/lesomnus/cr/internal/ent/repository"
 )
 
 // RepositoryDelete is the builder for deleting a Repository entity.
@@ -40,7 +41,7 @@ func (_d *RepositoryDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *RepositoryDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(repository.Table, sqlgraph.NewFieldSpec(repository.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entrepository.Table, sqlgraph.NewFieldSpec(entrepository.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -74,7 +75,7 @@ func (_d *RepositoryDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{repository.Label}
+		return &NotFoundError{entrepository.Label}
 	default:
 		return nil
 	}

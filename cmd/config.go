@@ -55,7 +55,7 @@ type ListenerConfig struct {
 	Addr string `yaml:"addr"`
 
 	// Tls is the listener's handshake; none is plain HTTP. With
-	// `client_ca_file`, a caller's certificate is verified against it, and
+	// `client_ca`, a caller's certificate is verified against it, and
 	// the policy's `mtls` provider vouches for whoever presented one. With
 	// `client_cert_optional` too, a caller without one is still served, as
 	// the anonymous caller.

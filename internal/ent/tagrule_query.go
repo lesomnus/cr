@@ -9,8 +9,8 @@ import (
 	"uuid"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/tagrule"
-	"github.com/lesomnus/cr/internal/ent/tenant"
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
+	enttenant "github.com/lesomnus/cr/internal/ent/tenant"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -21,7 +21,7 @@ import (
 type TagRuleQuery struct {
 	config
 	ctx        *QueryContext
-	order      []tagrule.OrderOption
+	order      []enttagrule.OrderOption
 	inters     []Interceptor
 	predicates []predicate.TagRule
 	withTenant *TenantQuery
@@ -57,7 +57,7 @@ func (_q *TagRuleQuery) Unique(unique bool) *TagRuleQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *TagRuleQuery) Order(o ...tagrule.OrderOption) *TagRuleQuery {
+func (_q *TagRuleQuery) Order(o ...enttagrule.OrderOption) *TagRuleQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -74,9 +74,9 @@ func (_q *TagRuleQuery) QueryTenant() *TenantQuery {
 			return nil, err
 		}
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tagrule.Table, tagrule.FieldId, selector),
-			sqlgraph.To(tenant.Table, tenant.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tagrule.TenantTable, tagrule.TenantColumn),
+			sqlgraph.From(enttagrule.Table, enttagrule.FieldId, selector),
+			sqlgraph.To(enttenant.Table, enttenant.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttagrule.TenantTable, enttagrule.TenantColumn),
 		)
 		fromU = sqlgraph.SetNeighbors(_q.driver.Dialect(), step)
 		return fromU, nil
@@ -92,7 +92,7 @@ func (_q *TagRuleQuery) First(ctx context.Context) (*TagRule, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{tagrule.Label}
+		return nil, &NotFoundError{enttagrule.Label}
 	}
 	return nodes[0], nil
 }
@@ -114,7 +114,7 @@ func (_q *TagRuleQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{tagrule.Label}
+		err = &NotFoundError{enttagrule.Label}
 		return
 	}
 	return ids[0], nil
@@ -141,9 +141,9 @@ func (_q *TagRuleQuery) Only(ctx context.Context) (*TagRule, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{tagrule.Label}
+		return nil, &NotFoundError{enttagrule.Label}
 	default:
-		return nil, &NotSingularError{tagrule.Label}
+		return nil, &NotSingularError{enttagrule.Label}
 	}
 }
 
@@ -168,9 +168,9 @@ func (_q *TagRuleQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{tagrule.Label}
+		err = &NotFoundError{enttagrule.Label}
 	default:
-		err = &NotSingularError{tagrule.Label}
+		err = &NotSingularError{enttagrule.Label}
 	}
 	return
 }
@@ -209,7 +209,7 @@ func (_q *TagRuleQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(tagrule.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(enttagrule.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -273,7 +273,7 @@ func (_q *TagRuleQuery) Clone() *TagRuleQuery {
 	return &TagRuleQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]tagrule.OrderOption{}, _q.order...),
+		order:      append([]enttagrule.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.TagRule{}, _q.predicates...),
 		withTenant: _q.withTenant.Clone(),
@@ -306,14 +306,14 @@ func (_q *TagRuleQuery) WithTenant(opts ...func(*TenantQuery)) *TagRuleQuery {
 //	}
 //
 //	client.TagRule.Query().
-//		GroupBy(tagrule.FieldAlias).
+//		GroupBy(enttagrule.FieldAlias).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *TagRuleQuery) GroupBy(field string, fields ...string) *TagRuleGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &TagRuleGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = tagrule.Label
+	grbuild.label = enttagrule.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -328,12 +328,12 @@ func (_q *TagRuleQuery) GroupBy(field string, fields ...string) *TagRuleGroupBy 
 //	}
 //
 //	client.TagRule.Query().
-//		Select(tagrule.FieldAlias).
+//		Select(enttagrule.FieldAlias).
 //		Scan(ctx, &v)
 func (_q *TagRuleQuery) Select(fields ...string) *TagRuleSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &TagRuleSelect{TagRuleQuery: _q}
-	sbuild.label = tagrule.Label
+	sbuild.label = enttagrule.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -355,7 +355,7 @@ func (_q *TagRuleQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !tagrule.ValidColumn(f) {
+		if !enttagrule.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -420,7 +420,7 @@ func (_q *TagRuleQuery) loadTenant(ctx context.Context, query *TenantQuery, node
 	if len(ids) == 0 {
 		return nil
 	}
-	query.Where(tenant.IdIn(ids...))
+	query.Where(enttenant.IdIn(ids...))
 	neighbors, err := query.All(ctx)
 	if err != nil {
 		return err
@@ -450,7 +450,7 @@ func (_q *TagRuleQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *TagRuleQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(tagrule.Table, tagrule.Columns, sqlgraph.NewFieldSpec(tagrule.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(enttagrule.Table, enttagrule.Columns, sqlgraph.NewFieldSpec(enttagrule.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -459,14 +459,14 @@ func (_q *TagRuleQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tagrule.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttagrule.FieldId)
 		for i := range fields {
-			if fields[i] != tagrule.FieldId {
+			if fields[i] != enttagrule.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
 		if _q.withTenant != nil {
-			_spec.Node.AddColumnOnce(tagrule.FieldTenantId)
+			_spec.Node.AddColumnOnce(enttagrule.FieldTenantId)
 		}
 	}
 	if ps := _q.predicates; len(ps) > 0 {
@@ -494,10 +494,10 @@ func (_q *TagRuleQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *TagRuleQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(tagrule.Table)
+	t1 := builder.Table(enttagrule.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = tagrule.Columns
+		columns = enttagrule.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -7,11 +7,14 @@ import (
 	context "context"
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
-	gcrun "github.com/lesomnus/cr/internal/ent/gcrun"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
 	entuuid "github.com/protobuf-orm/protoc-gen-orm-ent/runtime/entuuid"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+)
+
+import (
+	entGcRun "github.com/lesomnus/cr/internal/ent/gcrun"
 )
 
 type GcRunServiceServer struct {
@@ -24,11 +27,14 @@ type GcRunServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewGcRunServiceServer(db *ent.Client, opts ...Option) api.GcRunServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return GcRunServiceServer{Store: s.Store}
 }
@@ -60,7 +66,7 @@ func GcRunNarrow(ctx context.Context, scope Scope, p predicate.GcRun) (predicate
 	case 1:
 		return ps[0], nil
 	default:
-		return gcrun.And(ps...), nil
+		return entGcRun.And(ps...), nil
 	}
 }
 
@@ -80,7 +86,9 @@ func (s GcRunServiceServer) Get(ctx context.Context, req *api.GcRunGetRequest) (
 	}
 
 	q := s.Db.GcRun.Query().Where(p)
-	GcRunSelectInit(q, req.GetSelect())
+	if err := GcRunSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -93,75 +101,83 @@ func (s GcRunServiceServer) Get(ctx context.Context, req *api.GcRunGetRequest) (
 }
 
 func selectGcRunKey(q *ent.GcRunQuery) {
-	q.Select(gcrun.FieldId)
+	q.Select(entGcRun.FieldId)
 }
 
 func GcRunSelectedFields(m *api.GcRunSelect) []string {
 	if m.GetAll() {
-		return gcrun.Columns
+		return entGcRun.Columns
 	}
 
-	vs := make([]string, 0, len(gcrun.Columns))
+	vs := make([]string, 0, len(entGcRun.Columns))
 	{
-		vs = append(vs, gcrun.FieldId)
+		vs = append(vs, entGcRun.FieldId)
 	}
 	if m.GetKind() {
-		vs = append(vs, gcrun.FieldKind)
+		vs = append(vs, entGcRun.FieldKind)
 	}
 	if m.GetTrigger() {
-		vs = append(vs, gcrun.FieldTrigger)
+		vs = append(vs, entGcRun.FieldTrigger)
 	}
 	if m.GetState() {
-		vs = append(vs, gcrun.FieldState)
+		vs = append(vs, entGcRun.FieldState)
 	}
 	if m.GetError() {
-		vs = append(vs, gcrun.FieldError)
+		vs = append(vs, entGcRun.FieldError)
 	}
 	if m.GetStages() {
-		vs = append(vs, gcrun.FieldStages)
+		vs = append(vs, entGcRun.FieldStages)
 	}
 	if m.GetTags() {
-		vs = append(vs, gcrun.FieldTags)
+		vs = append(vs, entGcRun.FieldTags)
 	}
 	if m.GetManifests() {
-		vs = append(vs, gcrun.FieldManifests)
+		vs = append(vs, entGcRun.FieldManifests)
 	}
 	if m.GetRepositories() {
-		vs = append(vs, gcrun.FieldRepositories)
+		vs = append(vs, entGcRun.FieldRepositories)
 	}
 	if m.GetBlobs() {
-		vs = append(vs, gcrun.FieldBlobs)
+		vs = append(vs, entGcRun.FieldBlobs)
 	}
 	if m.GetBytes() {
-		vs = append(vs, gcrun.FieldBytes)
+		vs = append(vs, entGcRun.FieldBytes)
 	}
 	if m.GetMissing() {
-		vs = append(vs, gcrun.FieldMissing)
+		vs = append(vs, entGcRun.FieldMissing)
 	}
 	if m.GetDateFinished() {
-		vs = append(vs, gcrun.FieldDateFinished)
+		vs = append(vs, entGcRun.FieldDateFinished)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, gcrun.FieldDateUpdated)
+		vs = append(vs, entGcRun.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, gcrun.FieldDateCreated)
+		vs = append(vs, entGcRun.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func GcRunSelect(q *ent.GcRunQuery, m *api.GcRunSelect) {
+// GcRunSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func GcRunSelect(ctx context.Context, scope Scope, q *ent.GcRunQuery, m *api.GcRunSelect) error {
 	if !m.GetAll() {
 		fields := GcRunSelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func GcRunSelectInit(q *ent.GcRunQuery, m *api.GcRunSelect) {
+// GcRunSelectInit is [GcRunSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func GcRunSelectInit(ctx context.Context, scope Scope, q *ent.GcRunQuery, m *api.GcRunSelect) error {
 	if m != nil {
-		GcRunSelect(q, m)
+		return GcRunSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func GcRunPick(req *api.GcRunRef) (predicate.GcRun, error) {
@@ -170,7 +186,7 @@ func GcRunPick(req *api.GcRunRef) (predicate.GcRun, error) {
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return gcrun.IdEQ(v), nil
+			return entGcRun.IdEQ(v), nil
 		}
 	case api.GcRunRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: GcRun")

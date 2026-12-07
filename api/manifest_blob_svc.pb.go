@@ -7,6 +7,7 @@
 package api
 
 import (
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -628,6 +629,7 @@ type ManifestBlobListRequest struct {
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *ManifestBlobSelect    `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -687,6 +689,13 @@ func (x *ManifestBlobListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *ManifestBlobListRequest) GetSelect() *ManifestBlobSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *ManifestBlobListRequest) SetFilters(v []*ManifestBlobFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -701,6 +710,21 @@ func (x *ManifestBlobListRequest) SetAfter(v string) {
 
 func (x *ManifestBlobListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *ManifestBlobListRequest) SetSelect(v *ManifestBlobSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *ManifestBlobListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *ManifestBlobListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type ManifestBlobListRequest_builder struct {
@@ -723,6 +747,15 @@ type ManifestBlobListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *ManifestBlobSelect
 }
 
 func (b0 ManifestBlobListRequest_builder) Build() *ManifestBlobListRequest {
@@ -733,6 +766,7 @@ func (b0 ManifestBlobListRequest_builder) Build() *ManifestBlobListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -989,12 +1023,12 @@ var File_app_manifest_blob_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_manifest_blob_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x1dapp/manifest_blob_svc.g.proto\x12\x03app\x1a\x17app/manifest_blob.proto\"q\n" +
+	"\x1dapp/manifest_blob_svc.g.proto\x12\x03app\x1a\x17app/manifest_blob.proto\x1a\torm.proto\"q\n" +
 	"\x16ManifestBlobGetRequest\x12&\n" +
 	"\x03ref\x18\x01 \x01(\v2\x14.app.ManifestBlobRefR\x03ref\x12/\n" +
-	"\x06select\x18\x02 \x01(\v2\x17.app.ManifestBlobSelectR\x06select\"o\n" +
-	"\x0fManifestBlobRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x12C\n" +
+	"\x06select\x18\x02 \x01(\v2\x17.app.ManifestBlobSelectR\x06select\"w\n" +
+	"\x0fManifestBlobRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x12C\n" +
 	"\vby_manifest\x18\b \x01(\v2 .app.ManifestBlobRefByByManifestH\x00R\n" +
 	"byManifestB\x05\n" +
 	"\x03key\"a\n" +
@@ -1009,12 +1043,13 @@ const file_app_manifest_blob_svc_g_proto_rawDesc = "" +
 	"\bmanifest\x18\t \x01(\bR\bmanifest\x12\x12\n" +
 	"\x04blob\x18\n" +
 	" \x01(\bR\x04blob\x12!\n" +
-	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xa5\x01\n" +
+	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xd6\x01\n" +
 	"\x17ManifestBlobListRequest\x121\n" +
 	"\afilters\x18\x01 \x03(\v2\x17.app.ManifestBlobFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"^\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12/\n" +
+	"\x06select\x18\x06 \x01(\v2\x17.app.ManifestBlobSelectR\x06select\"^\n" +
 	"\x18ManifestBlobListResponse\x12'\n" +
 	"\x05items\x18\x01 \x03(\v2\x11.app.ManifestBlobR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"\x80\x01\n" +
@@ -1043,17 +1078,18 @@ var file_app_manifest_blob_svc_g_proto_depIdxs = []int32{
 	3, // 1: app.ManifestBlobGetRequest.select:type_name -> app.ManifestBlobSelect
 	2, // 2: app.ManifestBlobRef.by_manifest:type_name -> app.ManifestBlobRefByByManifest
 	6, // 3: app.ManifestBlobListRequest.filters:type_name -> app.ManifestBlobFilter
-	7, // 4: app.ManifestBlobListResponse.items:type_name -> app.ManifestBlob
-	1, // 5: app.ManifestBlobFilter.ref:type_name -> app.ManifestBlobRef
-	0, // 6: app.ManifestBlobService.Get:input_type -> app.ManifestBlobGetRequest
-	4, // 7: app.ManifestBlobService.List:input_type -> app.ManifestBlobListRequest
-	7, // 8: app.ManifestBlobService.Get:output_type -> app.ManifestBlob
-	5, // 9: app.ManifestBlobService.List:output_type -> app.ManifestBlobListResponse
-	8, // [8:10] is the sub-list for method output_type
-	6, // [6:8] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	3, // 4: app.ManifestBlobListRequest.select:type_name -> app.ManifestBlobSelect
+	7, // 5: app.ManifestBlobListResponse.items:type_name -> app.ManifestBlob
+	1, // 6: app.ManifestBlobFilter.ref:type_name -> app.ManifestBlobRef
+	0, // 7: app.ManifestBlobService.Get:input_type -> app.ManifestBlobGetRequest
+	4, // 8: app.ManifestBlobService.List:input_type -> app.ManifestBlobListRequest
+	7, // 9: app.ManifestBlobService.Get:output_type -> app.ManifestBlob
+	5, // 10: app.ManifestBlobService.List:output_type -> app.ManifestBlobListResponse
+	9, // [9:11] is the sub-list for method output_type
+	7, // [7:9] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_app_manifest_blob_svc_g_proto_init() }

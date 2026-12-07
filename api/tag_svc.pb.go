@@ -7,6 +7,7 @@
 package api
 
 import (
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -715,6 +716,7 @@ type TagListRequest struct {
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *TagSelect             `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -774,6 +776,13 @@ func (x *TagListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *TagListRequest) GetSelect() *TagSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *TagListRequest) SetFilters(v []*TagFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -788,6 +797,21 @@ func (x *TagListRequest) SetAfter(v string) {
 
 func (x *TagListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *TagListRequest) SetSelect(v *TagSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *TagListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *TagListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type TagListRequest_builder struct {
@@ -810,6 +834,15 @@ type TagListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *TagSelect
 }
 
 func (b0 TagListRequest_builder) Build() *TagListRequest {
@@ -820,6 +853,7 @@ func (b0 TagListRequest_builder) Build() *TagListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -1099,13 +1133,15 @@ func (x *TagWatchRequest) SetSkipSnapshot(v bool) {
 type TagWatchRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Which rows to watch, in the same words List takes them: what is watched is
-	// what that list would answer with, now and afterwards.
+	// Which rows to watch, each named by its filter's ref. A filter that names
+	// no row is refused, though List takes it: what a stream is about is the
+	// rows its filters name, resolved once when it opens, and not what a List
+	// of the same filters would answer later. The first message is that List's
+	// answer now.
 	//
-	// Required, and bounded the way a List is -- for a heavier reason. A list
-	// runs its filters once; a watch runs them again for every write that touches
-	// the entity, for as long as the stream is open. A watch with no filters is
-	// the whole table, forever, which is the one shape that has no cap at all.
+	// Required, and bounded as a List's filters are. A watch with no filters
+	// would be the whole table, forever, which is the one shape that has no cap
+	// at all.
 	Filters []*TagFilter
 	// Skip what is there now and send only what changes from here.
 	//
@@ -1286,7 +1322,7 @@ type TagWatchItem_builder struct {
 	// Which row. Always said, since one that is gone still has to be named.
 	Id []byte
 	// The row as it is now, and **absent when it is no longer one this caller may
-	// see**: erased, or moved out of the filters this stream named.
+	// see** as a write to it left it: erased, or out of this caller's sight.
 	//
 	// Absence is the whole of how a removal is said. There is no flag for it, and
 	// there is deliberately no way to tell those two apart -- a stream that
@@ -1294,7 +1330,8 @@ type TagWatchItem_builder struct {
 	// about rows that stopped being theirs, which is the thing the wall is for.
 	//
 	// It is only ever said about a row this stream has already carried. One that
-	// never matched is not news.
+	// never matched is not news. And only of a row a write touched: a row that
+	// left this caller's sight because what they may see changed is not said.
 	Value *Tag
 	// The RPC that changed it, by the name gRPC knows it by. It is what the
 	// caller of *that* RPC asked for and not the write it became, so an RPC
@@ -1322,12 +1359,12 @@ var File_app_tag_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_tag_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x13app/tag_svc.g.proto\x12\x03app\x1a\rapp/tag.proto\"V\n" +
+	"\x13app/tag_svc.g.proto\x12\x03app\x1a\rapp/tag.proto\x1a\torm.proto\"V\n" +
 	"\rTagGetRequest\x12\x1d\n" +
 	"\x03ref\x18\x01 \x01(\v2\v.app.TagRefR\x03ref\x12&\n" +
-	"\x06select\x18\x02 \x01(\v2\x0e.app.TagSelectR\x06select\"Q\n" +
-	"\x06TagRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x12.\n" +
+	"\x06select\x18\x02 \x01(\v2\x0e.app.TagSelectR\x06select\"Y\n" +
+	"\x06TagRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x12.\n" +
 	"\aby_name\x18\b \x01(\v2\x13.app.TagRefByByNameH\x00R\x06byNameB\x05\n" +
 	"\x03key\"8\n" +
 	"\x0eTagRefByByName\x12\x12\n" +
@@ -1345,12 +1382,13 @@ const file_app_tag_svc_g_proto_rawDesc = "" +
 	"datePulled\x12!\n" +
 	"\fdate_checked\x18\f \x01(\bR\vdateChecked\x12!\n" +
 	"\fdate_updated\x18\r \x01(\bR\vdateUpdated\x12!\n" +
-	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\x93\x01\n" +
+	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xbb\x01\n" +
 	"\x0eTagListRequest\x12(\n" +
 	"\afilters\x18\x01 \x03(\v2\x0e.app.TagFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"L\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12&\n" +
+	"\x06select\x18\x06 \x01(\v2\x0e.app.TagSelectR\x06select\"L\n" +
 	"\x0fTagListResponse\x12\x1e\n" +
 	"\x05items\x18\x01 \x03(\v2\b.app.TagR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"V\n" +
@@ -1392,22 +1430,23 @@ var file_app_tag_svc_g_proto_depIdxs = []int32{
 	3,  // 1: app.TagGetRequest.select:type_name -> app.TagSelect
 	2,  // 2: app.TagRef.by_name:type_name -> app.TagRefByByName
 	6,  // 3: app.TagListRequest.filters:type_name -> app.TagFilter
-	10, // 4: app.TagListResponse.items:type_name -> app.Tag
-	1,  // 5: app.TagFilter.ref:type_name -> app.TagRef
-	6,  // 6: app.TagWatchRequest.filters:type_name -> app.TagFilter
-	9,  // 7: app.TagWatchResponse.items:type_name -> app.TagWatchItem
-	10, // 8: app.TagWatchItem.value:type_name -> app.Tag
-	0,  // 9: app.TagService.Get:input_type -> app.TagGetRequest
-	4,  // 10: app.TagService.List:input_type -> app.TagListRequest
-	7,  // 11: app.TagService.Watch:input_type -> app.TagWatchRequest
-	10, // 12: app.TagService.Get:output_type -> app.Tag
-	5,  // 13: app.TagService.List:output_type -> app.TagListResponse
-	8,  // 14: app.TagService.Watch:output_type -> app.TagWatchResponse
-	12, // [12:15] is the sub-list for method output_type
-	9,  // [9:12] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	3,  // 4: app.TagListRequest.select:type_name -> app.TagSelect
+	10, // 5: app.TagListResponse.items:type_name -> app.Tag
+	1,  // 6: app.TagFilter.ref:type_name -> app.TagRef
+	6,  // 7: app.TagWatchRequest.filters:type_name -> app.TagFilter
+	9,  // 8: app.TagWatchResponse.items:type_name -> app.TagWatchItem
+	10, // 9: app.TagWatchItem.value:type_name -> app.Tag
+	0,  // 10: app.TagService.Get:input_type -> app.TagGetRequest
+	4,  // 11: app.TagService.List:input_type -> app.TagListRequest
+	7,  // 12: app.TagService.Watch:input_type -> app.TagWatchRequest
+	10, // 13: app.TagService.Get:output_type -> app.Tag
+	5,  // 14: app.TagService.List:output_type -> app.TagListResponse
+	8,  // 15: app.TagService.Watch:output_type -> app.TagWatchResponse
+	13, // [13:16] is the sub-list for method output_type
+	10, // [10:13] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_app_tag_svc_g_proto_init() }

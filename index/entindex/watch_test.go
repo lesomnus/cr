@@ -19,6 +19,8 @@ import (
 	"github.com/lesomnus/cr/server/pd"
 	"github.com/lesomnus/payday/config"
 	_ "github.com/lesomnus/payday/config/dbsqlite3"
+	"github.com/lesomnus/payday/frame"
+	"github.com/lesomnus/payday/pdid"
 	"github.com/lesomnus/payday/pdpb"
 	_ "github.com/lesomnus/payday/resource/resourcecel"
 	"github.com/lesomnus/payday/watch"
@@ -61,7 +63,11 @@ func newHarness(t *testing.T, scope bare.Scope, outbox bool, broker watch.Broker
 	guard := (config.ServerConfig{}).Guard(nil)
 	resources, err := pd.Resources(w, pd.ResourceProjector(rows, scope, guard))
 	require.NoError(t, err)
-	g := grpc.NewServer()
+	// A watch sends rows read as somebody, so the stream needs a caller: here
+	// one with the whole grant, as serve's authentication gives an operator.
+	g := grpc.NewServer(grpc.ChainStreamInterceptor(func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+		return handler(srv, called{ss})
+	}))
 	api.RegisterManifestServiceServer(g, s.Manifest())
 	pdpb.RegisterResourceServiceServer(g, resources)
 	l := bufconn.Listen(1 << 20)
@@ -76,6 +82,12 @@ func newHarness(t *testing.T, scope bare.Scope, outbox bool, broker watch.Broker
 		return time.Date(2026, 10, 14, 0, 0, 0, 0, time.UTC)
 	}))
 	return &harness{rows: rows, ix: ix, client: api.NewManifestServiceClient(conn), resources: pdpb.NewResourceServiceClient(conn), w: w}
+}
+
+type called struct{ grpc.ServerStream }
+
+func (s called) Context() context.Context {
+	return frame.Into(s.ServerStream.Context(), frame.New(pdid.New(1), pdid.New(1), frame.Whole()))
 }
 
 func record(name, artifactType string) index.Manifest {

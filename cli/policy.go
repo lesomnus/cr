@@ -296,11 +296,11 @@ func provider(name string, p cmd.ProviderConfig, oidcs map[oidcKey]*auth.OIDC) (
 		}
 		return auth.Provider{Name: name, Authenticator: o, Exchange: p.Exchange, When: p.When}, nil
 	case "mtls":
-		// Which certificates are good is the listener's `client_ca_file`; a
+		// Which certificates are good is the listener's `client_ca`; a
 		// field here would be a second place to say it, and disagree.
 		switch {
 		case p.Issuer != "", p.Audience != "", p.SubjectClaim != "":
-			return auth.Provider{}, errors.New("issuer, audience, subject_claim: an mtls provider is configured by the listener's tls.client_ca_file")
+			return auth.Provider{}, errors.New("issuer, audience, subject_claim: an mtls provider is configured by the listener's tls.client_ca")
 		case p.Exchange != 0:
 			return auth.Provider{}, errors.New("exchange: a certificate is not traded for a token")
 		}

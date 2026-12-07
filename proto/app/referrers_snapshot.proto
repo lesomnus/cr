@@ -50,7 +50,7 @@ message ReferrersSnapshot {
   // Written by the registry and read here: a row written through the API
   // would be a claim about the upstream nobody observed.
   option (orm.message) = {
-    rpc: {crud: true, add: {disabled: true}, patch: {disabled: true}, erase: {disabled: true}}
+    rpc: {get: {}}
     indexes: [
       {
         name: "page"

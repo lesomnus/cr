@@ -9,7 +9,7 @@ import (
 	"uuid"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/referrerssnapshot"
+	entreferrerssnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -20,7 +20,7 @@ import (
 type ReferrersSnapshotQuery struct {
 	config
 	ctx        *QueryContext
-	order      []referrerssnapshot.OrderOption
+	order      []entreferrerssnapshot.OrderOption
 	inters     []Interceptor
 	predicates []predicate.ReferrersSnapshot
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *ReferrersSnapshotQuery) Unique(unique bool) *ReferrersSnapshotQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ReferrersSnapshotQuery) Order(o ...referrerssnapshot.OrderOption) *ReferrersSnapshotQuery {
+func (_q *ReferrersSnapshotQuery) Order(o ...entreferrerssnapshot.OrderOption) *ReferrersSnapshotQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *ReferrersSnapshotQuery) First(ctx context.Context) (*ReferrersSnapshot
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{referrerssnapshot.Label}
+		return nil, &NotFoundError{entreferrerssnapshot.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *ReferrersSnapshotQuery) FirstId(ctx context.Context) (id uuid.UUID, er
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{referrerssnapshot.Label}
+		err = &NotFoundError{entreferrerssnapshot.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *ReferrersSnapshotQuery) Only(ctx context.Context) (*ReferrersSnapshot,
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{referrerssnapshot.Label}
+		return nil, &NotFoundError{entreferrerssnapshot.Label}
 	default:
-		return nil, &NotSingularError{referrerssnapshot.Label}
+		return nil, &NotSingularError{entreferrerssnapshot.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *ReferrersSnapshotQuery) OnlyId(ctx context.Context) (id uuid.UUID, err
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{referrerssnapshot.Label}
+		err = &NotFoundError{entreferrerssnapshot.Label}
 	default:
-		err = &NotSingularError{referrerssnapshot.Label}
+		err = &NotSingularError{entreferrerssnapshot.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *ReferrersSnapshotQuery) Ids(ctx context.Context) (ids []uuid.UUID, err
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(referrerssnapshot.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entreferrerssnapshot.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *ReferrersSnapshotQuery) Clone() *ReferrersSnapshotQuery {
 	return &ReferrersSnapshotQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]referrerssnapshot.OrderOption{}, _q.order...),
+		order:      append([]entreferrerssnapshot.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.ReferrersSnapshot{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *ReferrersSnapshotQuery) Clone() *ReferrersSnapshotQuery {
 //	}
 //
 //	client.ReferrersSnapshot.Query().
-//		GroupBy(referrerssnapshot.FieldRepo).
+//		GroupBy(entreferrerssnapshot.FieldRepo).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ReferrersSnapshotQuery) GroupBy(field string, fields ...string) *ReferrersSnapshotGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ReferrersSnapshotGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = referrerssnapshot.Label
+	grbuild.label = entreferrerssnapshot.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *ReferrersSnapshotQuery) GroupBy(field string, fields ...string) *Refer
 //	}
 //
 //	client.ReferrersSnapshot.Query().
-//		Select(referrerssnapshot.FieldRepo).
+//		Select(entreferrerssnapshot.FieldRepo).
 //		Scan(ctx, &v)
 func (_q *ReferrersSnapshotQuery) Select(fields ...string) *ReferrersSnapshotSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ReferrersSnapshotSelect{ReferrersSnapshotQuery: _q}
-	sbuild.label = referrerssnapshot.Label
+	sbuild.label = entreferrerssnapshot.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *ReferrersSnapshotQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !referrerssnapshot.ValidColumn(f) {
+		if !entreferrerssnapshot.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *ReferrersSnapshotQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ReferrersSnapshotQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(referrerssnapshot.Table, referrerssnapshot.Columns, sqlgraph.NewFieldSpec(referrerssnapshot.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entreferrerssnapshot.Table, entreferrerssnapshot.Columns, sqlgraph.NewFieldSpec(entreferrerssnapshot.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *ReferrersSnapshotQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, referrerssnapshot.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entreferrerssnapshot.FieldId)
 		for i := range fields {
-			if fields[i] != referrerssnapshot.FieldId {
+			if fields[i] != entreferrerssnapshot.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *ReferrersSnapshotQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ReferrersSnapshotQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(referrerssnapshot.Table)
+	t1 := builder.Table(entreferrerssnapshot.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = referrerssnapshot.Columns
+		columns = entreferrerssnapshot.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

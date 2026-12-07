@@ -49,7 +49,7 @@ message Manifest {
   // the API would not be in flob, or would leave flob holding what nothing
   // names.
   option (orm.message) = {
-    rpc: {crud: true, add: {disabled: true}, patch: {disabled: true}, erase: {disabled: true}}
+    rpc: {get: {}}
     indexes: [
       {
         name: "page"

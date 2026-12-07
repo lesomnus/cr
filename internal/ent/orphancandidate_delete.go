@@ -5,11 +5,12 @@ package ent
 import (
 	"context"
 
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
 )
 
 // OrphanCandidateDelete is the builder for deleting a OrphanCandidate entity.
@@ -40,7 +41,7 @@ func (_d *OrphanCandidateDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *OrphanCandidateDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(orphancandidate.Table, sqlgraph.NewFieldSpec(orphancandidate.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entorphancandidate.Table, sqlgraph.NewFieldSpec(entorphancandidate.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -74,7 +75,7 @@ func (_d *OrphanCandidateDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{orphancandidate.Label}
+		return &NotFoundError{entorphancandidate.Label}
 	default:
 		return nil
 	}

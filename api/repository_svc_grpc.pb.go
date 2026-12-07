@@ -21,7 +21,6 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	RepositoryService_Get_FullMethodName   = "/app.RepositoryService/Get"
 	RepositoryService_Patch_FullMethodName = "/app.RepositoryService/Patch"
-	RepositoryService_Apply_FullMethodName = "/app.RepositoryService/Apply"
 	RepositoryService_List_FullMethodName  = "/app.RepositoryService/List"
 	RepositoryService_Watch_FullMethodName = "/app.RepositoryService/Watch"
 )
@@ -34,21 +33,27 @@ type RepositoryServiceClient interface {
 	Get(ctx context.Context, in *RepositoryGetRequest, opts ...grpc.CallOption) (*Repository, error)
 	// Patch updates an existing Repository
 	Patch(ctx context.Context, in *RepositoryPatchRequest, opts ...grpc.CallOption) (*Repository, error)
-	// Apply applies a patch document to an existing Repository
-	Apply(ctx context.Context, in *RepositoryApplyRequest, opts ...grpc.CallOption) (*Repository, error)
 	// List reads Repositorys a page at a time.
 	List(ctx context.Context, in *RepositoryListRequest, opts ...grpc.CallOption) (*RepositoryListResponse, error)
 	// Watch the Repositorys this caller may see, as they are now and as they change.
 	//
-	// What arrives is **state and never a delta**, so a client converges rather
-	// than replays: it keeps what it was last told about a row and replaces it.
-	// An event it did not receive is one it does not need, since the next one
-	// about that row carries the whole of it.
+	// What arrives is **state and never a delta**: an item is the whole of a row
+	// as this caller's Get reads it when the item is sent, and a client replaces
+	// what it held of that row. An item is sent when a write touches a row the
+	// stream is about, so a row erased, or taken out of this caller's sight by a
+	// write, arrives with no value. A row that leaves this caller's sight with no
+	// write to it -- what they may see changed, not the row -- is not said, and a
+	// client goes on holding it for as long as the stream is open.
+	//
+	// A stream that cannot keep up is ended, and is not let skip: an open stream
+	// has missed nothing. One that ended has, and asking again is how it is put
+	// right, since the first message of the new one is everything that matches
+	// then; a row that stopped matching in between is in no message of either.
 	//
 	// The first message is everything that matches right now, so a client does
 	// not have to List first and race the subscription. A row may arrive twice --
 	// once in that first message and once as a change that happened while it was
-	// being read -- and that is harmless for the same reason.
+	// being read -- and that is harmless, since each is the whole row.
 	Watch(ctx context.Context, in *RepositoryWatchRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[RepositoryWatchResponse], error)
 }
 
@@ -74,16 +79,6 @@ func (c *repositoryServiceClient) Patch(ctx context.Context, in *RepositoryPatch
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Repository)
 	err := c.cc.Invoke(ctx, RepositoryService_Patch_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *repositoryServiceClient) Apply(ctx context.Context, in *RepositoryApplyRequest, opts ...grpc.CallOption) (*Repository, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Repository)
-	err := c.cc.Invoke(ctx, RepositoryService_Apply_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -127,21 +122,27 @@ type RepositoryServiceServer interface {
 	Get(context.Context, *RepositoryGetRequest) (*Repository, error)
 	// Patch updates an existing Repository
 	Patch(context.Context, *RepositoryPatchRequest) (*Repository, error)
-	// Apply applies a patch document to an existing Repository
-	Apply(context.Context, *RepositoryApplyRequest) (*Repository, error)
 	// List reads Repositorys a page at a time.
 	List(context.Context, *RepositoryListRequest) (*RepositoryListResponse, error)
 	// Watch the Repositorys this caller may see, as they are now and as they change.
 	//
-	// What arrives is **state and never a delta**, so a client converges rather
-	// than replays: it keeps what it was last told about a row and replaces it.
-	// An event it did not receive is one it does not need, since the next one
-	// about that row carries the whole of it.
+	// What arrives is **state and never a delta**: an item is the whole of a row
+	// as this caller's Get reads it when the item is sent, and a client replaces
+	// what it held of that row. An item is sent when a write touches a row the
+	// stream is about, so a row erased, or taken out of this caller's sight by a
+	// write, arrives with no value. A row that leaves this caller's sight with no
+	// write to it -- what they may see changed, not the row -- is not said, and a
+	// client goes on holding it for as long as the stream is open.
+	//
+	// A stream that cannot keep up is ended, and is not let skip: an open stream
+	// has missed nothing. One that ended has, and asking again is how it is put
+	// right, since the first message of the new one is everything that matches
+	// then; a row that stopped matching in between is in no message of either.
 	//
 	// The first message is everything that matches right now, so a client does
 	// not have to List first and race the subscription. A row may arrive twice --
 	// once in that first message and once as a change that happened while it was
-	// being read -- and that is harmless for the same reason.
+	// being read -- and that is harmless, since each is the whole row.
 	Watch(*RepositoryWatchRequest, grpc.ServerStreamingServer[RepositoryWatchResponse]) error
 	mustEmbedUnimplementedRepositoryServiceServer()
 }
@@ -158,9 +159,6 @@ func (UnimplementedRepositoryServiceServer) Get(context.Context, *RepositoryGetR
 }
 func (UnimplementedRepositoryServiceServer) Patch(context.Context, *RepositoryPatchRequest) (*Repository, error) {
 	return nil, status.Error(codes.Unimplemented, "method Patch not implemented")
-}
-func (UnimplementedRepositoryServiceServer) Apply(context.Context, *RepositoryApplyRequest) (*Repository, error) {
-	return nil, status.Error(codes.Unimplemented, "method Apply not implemented")
 }
 func (UnimplementedRepositoryServiceServer) List(context.Context, *RepositoryListRequest) (*RepositoryListResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method List not implemented")
@@ -225,24 +223,6 @@ func _RepositoryService_Patch_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _RepositoryService_Apply_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RepositoryApplyRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(RepositoryServiceServer).Apply(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: RepositoryService_Apply_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(RepositoryServiceServer).Apply(ctx, req.(*RepositoryApplyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _RepositoryService_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RepositoryListRequest)
 	if err := dec(in); err != nil {
@@ -286,10 +266,6 @@ var RepositoryService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Patch",
 			Handler:    _RepositoryService_Patch_Handler,
-		},
-		{
-			MethodName: "Apply",
-			Handler:    _RepositoryService_Apply_Handler,
 		},
 		{
 			MethodName: "List",

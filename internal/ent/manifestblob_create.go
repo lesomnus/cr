@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -137,11 +137,11 @@ func (_c *ManifestBlobCreate) sqlSave(ctx context.Context) (*ManifestBlob, error
 func (_c *ManifestBlobCreate) createSpec() (*ManifestBlob, *sqlgraph.CreateSpec) {
 	var (
 		_node = &ManifestBlob{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(manifestblob.Table, sqlgraph.NewFieldSpec(manifestblob.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entmanifestblob.Table, sqlgraph.NewFieldSpec(entmanifestblob.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &ManifestBlob{config: _c.config}
-		_spec.Returning = manifestblob.Columns
+		_spec.Returning = entmanifestblob.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -156,19 +156,19 @@ func (_c *ManifestBlobCreate) createSpec() (*ManifestBlob, *sqlgraph.CreateSpec)
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(manifestblob.FieldRepo, field.TypeString, value)
+		_spec.SetField(entmanifestblob.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Manifest(); ok {
-		_spec.SetField(manifestblob.FieldManifest, field.TypeString, value)
+		_spec.SetField(entmanifestblob.FieldManifest, field.TypeString, value)
 		_node.Manifest = value
 	}
 	if value, ok := _c.mutation.Blob(); ok {
-		_spec.SetField(manifestblob.FieldBlob, field.TypeString, value)
+		_spec.SetField(entmanifestblob.FieldBlob, field.TypeString, value)
 		_node.Blob = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(manifestblob.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(entmanifestblob.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

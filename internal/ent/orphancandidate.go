@@ -8,7 +8,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -32,11 +32,11 @@ func (*OrphanCandidate) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case orphancandidate.FieldRepo, orphancandidate.FieldSubject:
+		case entorphancandidate.FieldRepo, entorphancandidate.FieldSubject:
 			values[i] = new(sql.NullString)
-		case orphancandidate.FieldDateObserved:
+		case entorphancandidate.FieldDateObserved:
 			values[i] = new(sql.NullTime)
-		case orphancandidate.FieldId:
+		case entorphancandidate.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -53,25 +53,25 @@ func (_m *OrphanCandidate) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case orphancandidate.FieldId:
+		case entorphancandidate.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case orphancandidate.FieldRepo:
+		case entorphancandidate.FieldRepo:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field repo", values[i])
 			} else if value.Valid {
 				_m.Repo = value.String
 			}
-		case orphancandidate.FieldSubject:
+		case entorphancandidate.FieldSubject:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field subject", values[i])
 			} else if value.Valid {
 				_m.Subject = value.String
 			}
-		case orphancandidate.FieldDateObserved:
+		case entorphancandidate.FieldDateObserved:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_observed", values[i])
 			} else if value.Valid {

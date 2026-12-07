@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/gcrun"
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -55,15 +55,15 @@ func (*GcRun) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case gcrun.FieldMissing:
+		case entgcrun.FieldMissing:
 			values[i] = new([]byte)
-		case gcrun.FieldStages, gcrun.FieldTags, gcrun.FieldManifests, gcrun.FieldRepositories, gcrun.FieldBlobs, gcrun.FieldBytes:
+		case entgcrun.FieldStages, entgcrun.FieldTags, entgcrun.FieldManifests, entgcrun.FieldRepositories, entgcrun.FieldBlobs, entgcrun.FieldBytes:
 			values[i] = new(sql.NullInt64)
-		case gcrun.FieldKind, gcrun.FieldTrigger, gcrun.FieldState, gcrun.FieldError:
+		case entgcrun.FieldKind, entgcrun.FieldTrigger, entgcrun.FieldState, entgcrun.FieldError:
 			values[i] = new(sql.NullString)
-		case gcrun.FieldDateFinished, gcrun.FieldDateUpdated, gcrun.FieldDateCreated:
+		case entgcrun.FieldDateFinished, entgcrun.FieldDateUpdated, entgcrun.FieldDateCreated:
 			values[i] = new(sql.NullTime)
-		case gcrun.FieldId:
+		case entgcrun.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -80,73 +80,73 @@ func (_m *GcRun) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case gcrun.FieldId:
+		case entgcrun.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case gcrun.FieldKind:
+		case entgcrun.FieldKind:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field kind", values[i])
 			} else if value.Valid {
 				_m.Kind = value.String
 			}
-		case gcrun.FieldTrigger:
+		case entgcrun.FieldTrigger:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field trigger", values[i])
 			} else if value.Valid {
 				_m.Trigger = value.String
 			}
-		case gcrun.FieldState:
+		case entgcrun.FieldState:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field state", values[i])
 			} else if value.Valid {
 				_m.State = value.String
 			}
-		case gcrun.FieldError:
+		case entgcrun.FieldError:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field error", values[i])
 			} else if value.Valid {
 				_m.Error = value.String
 			}
-		case gcrun.FieldStages:
+		case entgcrun.FieldStages:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field stages", values[i])
 			} else if value.Valid {
 				_m.Stages = value.Int64
 			}
-		case gcrun.FieldTags:
+		case entgcrun.FieldTags:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field tags", values[i])
 			} else if value.Valid {
 				_m.Tags = value.Int64
 			}
-		case gcrun.FieldManifests:
+		case entgcrun.FieldManifests:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field manifests", values[i])
 			} else if value.Valid {
 				_m.Manifests = value.Int64
 			}
-		case gcrun.FieldRepositories:
+		case entgcrun.FieldRepositories:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field repositories", values[i])
 			} else if value.Valid {
 				_m.Repositories = value.Int64
 			}
-		case gcrun.FieldBlobs:
+		case entgcrun.FieldBlobs:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field blobs", values[i])
 			} else if value.Valid {
 				_m.Blobs = value.Int64
 			}
-		case gcrun.FieldBytes:
+		case entgcrun.FieldBytes:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field bytes", values[i])
 			} else if value.Valid {
 				_m.Bytes = value.Int64
 			}
-		case gcrun.FieldMissing:
+		case entgcrun.FieldMissing:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field missing", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -154,20 +154,20 @@ func (_m *GcRun) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field missing: %w", err)
 				}
 			}
-		case gcrun.FieldDateFinished:
+		case entgcrun.FieldDateFinished:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_finished", values[i])
 			} else if value.Valid {
 				_m.DateFinished = new(time.Time)
 				*_m.DateFinished = value.Time
 			}
-		case gcrun.FieldDateUpdated:
+		case entgcrun.FieldDateUpdated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_updated", values[i])
 			} else if value.Valid {
 				_m.DateUpdated = value.Time
 			}
-		case gcrun.FieldDateCreated:
+		case entgcrun.FieldDateCreated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_created", values[i])
 			} else if value.Valid {
