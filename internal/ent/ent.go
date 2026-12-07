@@ -9,26 +9,43 @@ import (
 	"reflect"
 	"sync"
 
-	"github.com/lesomnus/cr/internal/ent/access"
-	"github.com/lesomnus/cr/internal/ent/archived"
-	"github.com/lesomnus/cr/internal/ent/audit"
-	"github.com/lesomnus/cr/internal/ent/gcrun"
-	"github.com/lesomnus/cr/internal/ent/holder"
-	"github.com/lesomnus/cr/internal/ent/manifest"
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
-	"github.com/lesomnus/cr/internal/ent/outbox"
-	"github.com/lesomnus/cr/internal/ent/owed"
-	"github.com/lesomnus/cr/internal/ent/referrerssnapshot"
-	"github.com/lesomnus/cr/internal/ent/repository"
-	"github.com/lesomnus/cr/internal/ent/rowseal"
-	"github.com/lesomnus/cr/internal/ent/tag"
-	"github.com/lesomnus/cr/internal/ent/tagrule"
-	"github.com/lesomnus/cr/internal/ent/tenant"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
+
+	entaccess "github.com/lesomnus/cr/internal/ent/access"
+
+	entarchived "github.com/lesomnus/cr/internal/ent/archived"
+
+	entaudit "github.com/lesomnus/cr/internal/ent/audit"
+
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
+
+	entholder "github.com/lesomnus/cr/internal/ent/holder"
+
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
+
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
+
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
+
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
+
+	entoutbox "github.com/lesomnus/cr/internal/ent/outbox"
+
+	entowed "github.com/lesomnus/cr/internal/ent/owed"
+
+	entreferrerssnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
+
+	entrepository "github.com/lesomnus/cr/internal/ent/repository"
+
+	entrowseal "github.com/lesomnus/cr/internal/ent/rowseal"
+
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
+
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
+
+	enttenant "github.com/lesomnus/cr/internal/ent/tenant"
 )
 
 // ent aliases to avoid import conflicts in user's code.
@@ -89,23 +106,23 @@ var (
 func checkColumn(t, c string) error {
 	initCheck.Do(func() {
 		columnCheck = sql.NewColumnCheck(map[string]func(string) bool{
-			access.Table:            access.ValidColumn,
-			archived.Table:          archived.ValidColumn,
-			audit.Table:             audit.ValidColumn,
-			gcrun.Table:             gcrun.ValidColumn,
-			holder.Table:            holder.ValidColumn,
-			manifest.Table:          manifest.ValidColumn,
-			manifestblob.Table:      manifestblob.ValidColumn,
-			orphancandidate.Table:   orphancandidate.ValidColumn,
-			orphanscan.Table:        orphanscan.ValidColumn,
-			outbox.Table:            outbox.ValidColumn,
-			owed.Table:              owed.ValidColumn,
-			referrerssnapshot.Table: referrerssnapshot.ValidColumn,
-			repository.Table:        repository.ValidColumn,
-			rowseal.Table:           rowseal.ValidColumn,
-			tag.Table:               tag.ValidColumn,
-			tagrule.Table:           tagrule.ValidColumn,
-			tenant.Table:            tenant.ValidColumn,
+			entaccess.Table:            entaccess.ValidColumn,
+			entarchived.Table:          entarchived.ValidColumn,
+			entaudit.Table:             entaudit.ValidColumn,
+			entgcrun.Table:             entgcrun.ValidColumn,
+			entholder.Table:            entholder.ValidColumn,
+			entmanifest.Table:          entmanifest.ValidColumn,
+			entmanifestblob.Table:      entmanifestblob.ValidColumn,
+			entorphancandidate.Table:   entorphancandidate.ValidColumn,
+			entorphanscan.Table:        entorphanscan.ValidColumn,
+			entoutbox.Table:            entoutbox.ValidColumn,
+			entowed.Table:              entowed.ValidColumn,
+			entreferrerssnapshot.Table: entreferrerssnapshot.ValidColumn,
+			entrepository.Table:        entrepository.ValidColumn,
+			entrowseal.Table:           entrowseal.ValidColumn,
+			enttag.Table:               enttag.ValidColumn,
+			enttagrule.Table:           enttagrule.ValidColumn,
+			enttenant.Table:            enttenant.ValidColumn,
 		})
 	})
 	return columnCheck(t, c)

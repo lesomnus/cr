@@ -11,23 +11,23 @@ import (
 
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/access"
-	"github.com/lesomnus/cr/internal/ent/archived"
-	"github.com/lesomnus/cr/internal/ent/audit"
-	"github.com/lesomnus/cr/internal/ent/gcrun"
-	"github.com/lesomnus/cr/internal/ent/holder"
-	"github.com/lesomnus/cr/internal/ent/manifest"
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
-	"github.com/lesomnus/cr/internal/ent/outbox"
-	"github.com/lesomnus/cr/internal/ent/owed"
-	"github.com/lesomnus/cr/internal/ent/referrerssnapshot"
-	"github.com/lesomnus/cr/internal/ent/repository"
-	"github.com/lesomnus/cr/internal/ent/rowseal"
-	"github.com/lesomnus/cr/internal/ent/tag"
-	"github.com/lesomnus/cr/internal/ent/tagrule"
-	"github.com/lesomnus/cr/internal/ent/tenant"
+	entaccess "github.com/lesomnus/cr/internal/ent/access"
+	entarchived "github.com/lesomnus/cr/internal/ent/archived"
+	entaudit "github.com/lesomnus/cr/internal/ent/audit"
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
+	entholder "github.com/lesomnus/cr/internal/ent/holder"
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
+	entoutbox "github.com/lesomnus/cr/internal/ent/outbox"
+	entowed "github.com/lesomnus/cr/internal/ent/owed"
+	entreferrerssnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
+	entrepository "github.com/lesomnus/cr/internal/ent/repository"
+	entrowseal "github.com/lesomnus/cr/internal/ent/rowseal"
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
+	enttenant "github.com/lesomnus/cr/internal/ent/tenant"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -459,7 +459,7 @@ func (c *AccessClient) DeleteOne(_m *Access) *AccessDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *AccessClient) DeleteOneId(id uuid.UUID) *AccessDeleteOne {
-	builder := c.Delete().Where(access.Id(id))
+	builder := c.Delete().Where(entaccess.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &AccessDeleteOne{builder}
@@ -476,7 +476,7 @@ func (c *AccessClient) Query() *AccessQuery {
 
 // Get returns a Access entity by its id.
 func (c *AccessClient) Get(ctx context.Context, id uuid.UUID) (*Access, error) {
-	return c.Query().Where(access.Id(id)).Only(ctx)
+	return c.Query().Where(entaccess.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -592,7 +592,7 @@ func (c *ArchivedClient) DeleteOne(_m *Archived) *ArchivedDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ArchivedClient) DeleteOneId(id uuid.UUID) *ArchivedDeleteOne {
-	builder := c.Delete().Where(archived.Id(id))
+	builder := c.Delete().Where(entarchived.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ArchivedDeleteOne{builder}
@@ -609,7 +609,7 @@ func (c *ArchivedClient) Query() *ArchivedQuery {
 
 // Get returns a Archived entity by its id.
 func (c *ArchivedClient) Get(ctx context.Context, id uuid.UUID) (*Archived, error) {
-	return c.Query().Where(archived.Id(id)).Only(ctx)
+	return c.Query().Where(entarchived.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -725,7 +725,7 @@ func (c *AuditClient) DeleteOne(_m *Audit) *AuditDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *AuditClient) DeleteOneId(id uuid.UUID) *AuditDeleteOne {
-	builder := c.Delete().Where(audit.Id(id))
+	builder := c.Delete().Where(entaudit.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &AuditDeleteOne{builder}
@@ -742,7 +742,7 @@ func (c *AuditClient) Query() *AuditQuery {
 
 // Get returns a Audit entity by its id.
 func (c *AuditClient) Get(ctx context.Context, id uuid.UUID) (*Audit, error) {
-	return c.Query().Where(audit.Id(id)).Only(ctx)
+	return c.Query().Where(entaudit.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -858,7 +858,7 @@ func (c *GcRunClient) DeleteOne(_m *GcRun) *GcRunDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *GcRunClient) DeleteOneId(id uuid.UUID) *GcRunDeleteOne {
-	builder := c.Delete().Where(gcrun.Id(id))
+	builder := c.Delete().Where(entgcrun.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &GcRunDeleteOne{builder}
@@ -875,7 +875,7 @@ func (c *GcRunClient) Query() *GcRunQuery {
 
 // Get returns a GcRun entity by its id.
 func (c *GcRunClient) Get(ctx context.Context, id uuid.UUID) (*GcRun, error) {
-	return c.Query().Where(gcrun.Id(id)).Only(ctx)
+	return c.Query().Where(entgcrun.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -991,7 +991,7 @@ func (c *HolderClient) DeleteOne(_m *Holder) *HolderDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *HolderClient) DeleteOneId(id uuid.UUID) *HolderDeleteOne {
-	builder := c.Delete().Where(holder.Id(id))
+	builder := c.Delete().Where(entholder.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &HolderDeleteOne{builder}
@@ -1008,7 +1008,7 @@ func (c *HolderClient) Query() *HolderQuery {
 
 // Get returns a Holder entity by its id.
 func (c *HolderClient) Get(ctx context.Context, id uuid.UUID) (*Holder, error) {
-	return c.Query().Where(holder.Id(id)).Only(ctx)
+	return c.Query().Where(entholder.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1026,9 +1026,9 @@ func (c *HolderClient) QueryTenant(_m *Holder) *TenantQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(holder.Table, holder.FieldId, id),
-			sqlgraph.To(tenant.Table, tenant.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, holder.TenantTable, holder.TenantColumn),
+			sqlgraph.From(entholder.Table, entholder.FieldId, id),
+			sqlgraph.To(enttenant.Table, enttenant.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, entholder.TenantTable, entholder.TenantColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -1140,7 +1140,7 @@ func (c *ManifestClient) DeleteOne(_m *Manifest) *ManifestDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ManifestClient) DeleteOneId(id uuid.UUID) *ManifestDeleteOne {
-	builder := c.Delete().Where(manifest.Id(id))
+	builder := c.Delete().Where(entmanifest.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ManifestDeleteOne{builder}
@@ -1157,7 +1157,7 @@ func (c *ManifestClient) Query() *ManifestQuery {
 
 // Get returns a Manifest entity by its id.
 func (c *ManifestClient) Get(ctx context.Context, id uuid.UUID) (*Manifest, error) {
-	return c.Query().Where(manifest.Id(id)).Only(ctx)
+	return c.Query().Where(entmanifest.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1273,7 +1273,7 @@ func (c *ManifestBlobClient) DeleteOne(_m *ManifestBlob) *ManifestBlobDeleteOne 
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ManifestBlobClient) DeleteOneId(id uuid.UUID) *ManifestBlobDeleteOne {
-	builder := c.Delete().Where(manifestblob.Id(id))
+	builder := c.Delete().Where(entmanifestblob.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ManifestBlobDeleteOne{builder}
@@ -1290,7 +1290,7 @@ func (c *ManifestBlobClient) Query() *ManifestBlobQuery {
 
 // Get returns a ManifestBlob entity by its id.
 func (c *ManifestBlobClient) Get(ctx context.Context, id uuid.UUID) (*ManifestBlob, error) {
-	return c.Query().Where(manifestblob.Id(id)).Only(ctx)
+	return c.Query().Where(entmanifestblob.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1406,7 +1406,7 @@ func (c *OrphanCandidateClient) DeleteOne(_m *OrphanCandidate) *OrphanCandidateD
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *OrphanCandidateClient) DeleteOneId(id uuid.UUID) *OrphanCandidateDeleteOne {
-	builder := c.Delete().Where(orphancandidate.Id(id))
+	builder := c.Delete().Where(entorphancandidate.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &OrphanCandidateDeleteOne{builder}
@@ -1423,7 +1423,7 @@ func (c *OrphanCandidateClient) Query() *OrphanCandidateQuery {
 
 // Get returns a OrphanCandidate entity by its id.
 func (c *OrphanCandidateClient) Get(ctx context.Context, id uuid.UUID) (*OrphanCandidate, error) {
-	return c.Query().Where(orphancandidate.Id(id)).Only(ctx)
+	return c.Query().Where(entorphancandidate.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1539,7 +1539,7 @@ func (c *OrphanScanClient) DeleteOne(_m *OrphanScan) *OrphanScanDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *OrphanScanClient) DeleteOneId(id uuid.UUID) *OrphanScanDeleteOne {
-	builder := c.Delete().Where(orphanscan.Id(id))
+	builder := c.Delete().Where(entorphanscan.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &OrphanScanDeleteOne{builder}
@@ -1556,7 +1556,7 @@ func (c *OrphanScanClient) Query() *OrphanScanQuery {
 
 // Get returns a OrphanScan entity by its id.
 func (c *OrphanScanClient) Get(ctx context.Context, id uuid.UUID) (*OrphanScan, error) {
-	return c.Query().Where(orphanscan.Id(id)).Only(ctx)
+	return c.Query().Where(entorphanscan.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1672,7 +1672,7 @@ func (c *OutboxClient) DeleteOne(_m *Outbox) *OutboxDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *OutboxClient) DeleteOneId(id uuid.UUID) *OutboxDeleteOne {
-	builder := c.Delete().Where(outbox.Id(id))
+	builder := c.Delete().Where(entoutbox.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &OutboxDeleteOne{builder}
@@ -1689,7 +1689,7 @@ func (c *OutboxClient) Query() *OutboxQuery {
 
 // Get returns a Outbox entity by its id.
 func (c *OutboxClient) Get(ctx context.Context, id uuid.UUID) (*Outbox, error) {
-	return c.Query().Where(outbox.Id(id)).Only(ctx)
+	return c.Query().Where(entoutbox.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1805,7 +1805,7 @@ func (c *OwedClient) DeleteOne(_m *Owed) *OwedDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *OwedClient) DeleteOneId(id uuid.UUID) *OwedDeleteOne {
-	builder := c.Delete().Where(owed.Id(id))
+	builder := c.Delete().Where(entowed.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &OwedDeleteOne{builder}
@@ -1822,7 +1822,7 @@ func (c *OwedClient) Query() *OwedQuery {
 
 // Get returns a Owed entity by its id.
 func (c *OwedClient) Get(ctx context.Context, id uuid.UUID) (*Owed, error) {
-	return c.Query().Where(owed.Id(id)).Only(ctx)
+	return c.Query().Where(entowed.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -1938,7 +1938,7 @@ func (c *ReferrersSnapshotClient) DeleteOne(_m *ReferrersSnapshot) *ReferrersSna
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *ReferrersSnapshotClient) DeleteOneId(id uuid.UUID) *ReferrersSnapshotDeleteOne {
-	builder := c.Delete().Where(referrerssnapshot.Id(id))
+	builder := c.Delete().Where(entreferrerssnapshot.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &ReferrersSnapshotDeleteOne{builder}
@@ -1955,7 +1955,7 @@ func (c *ReferrersSnapshotClient) Query() *ReferrersSnapshotQuery {
 
 // Get returns a ReferrersSnapshot entity by its id.
 func (c *ReferrersSnapshotClient) Get(ctx context.Context, id uuid.UUID) (*ReferrersSnapshot, error) {
-	return c.Query().Where(referrerssnapshot.Id(id)).Only(ctx)
+	return c.Query().Where(entreferrerssnapshot.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2071,7 +2071,7 @@ func (c *RepositoryClient) DeleteOne(_m *Repository) *RepositoryDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *RepositoryClient) DeleteOneId(id uuid.UUID) *RepositoryDeleteOne {
-	builder := c.Delete().Where(repository.Id(id))
+	builder := c.Delete().Where(entrepository.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &RepositoryDeleteOne{builder}
@@ -2088,7 +2088,7 @@ func (c *RepositoryClient) Query() *RepositoryQuery {
 
 // Get returns a Repository entity by its id.
 func (c *RepositoryClient) Get(ctx context.Context, id uuid.UUID) (*Repository, error) {
-	return c.Query().Where(repository.Id(id)).Only(ctx)
+	return c.Query().Where(entrepository.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2204,7 +2204,7 @@ func (c *RowSealClient) DeleteOne(_m *RowSeal) *RowSealDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *RowSealClient) DeleteOneId(id uuid.UUID) *RowSealDeleteOne {
-	builder := c.Delete().Where(rowseal.Id(id))
+	builder := c.Delete().Where(entrowseal.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &RowSealDeleteOne{builder}
@@ -2221,7 +2221,7 @@ func (c *RowSealClient) Query() *RowSealQuery {
 
 // Get returns a RowSeal entity by its id.
 func (c *RowSealClient) Get(ctx context.Context, id uuid.UUID) (*RowSeal, error) {
-	return c.Query().Where(rowseal.Id(id)).Only(ctx)
+	return c.Query().Where(entrowseal.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2337,7 +2337,7 @@ func (c *TagClient) DeleteOne(_m *Tag) *TagDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TagClient) DeleteOneId(id uuid.UUID) *TagDeleteOne {
-	builder := c.Delete().Where(tag.Id(id))
+	builder := c.Delete().Where(enttag.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TagDeleteOne{builder}
@@ -2354,7 +2354,7 @@ func (c *TagClient) Query() *TagQuery {
 
 // Get returns a Tag entity by its id.
 func (c *TagClient) Get(ctx context.Context, id uuid.UUID) (*Tag, error) {
-	return c.Query().Where(tag.Id(id)).Only(ctx)
+	return c.Query().Where(enttag.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2470,7 +2470,7 @@ func (c *TagRuleClient) DeleteOne(_m *TagRule) *TagRuleDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TagRuleClient) DeleteOneId(id uuid.UUID) *TagRuleDeleteOne {
-	builder := c.Delete().Where(tagrule.Id(id))
+	builder := c.Delete().Where(enttagrule.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TagRuleDeleteOne{builder}
@@ -2487,7 +2487,7 @@ func (c *TagRuleClient) Query() *TagRuleQuery {
 
 // Get returns a TagRule entity by its id.
 func (c *TagRuleClient) Get(ctx context.Context, id uuid.UUID) (*TagRule, error) {
-	return c.Query().Where(tagrule.Id(id)).Only(ctx)
+	return c.Query().Where(enttagrule.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
@@ -2505,9 +2505,9 @@ func (c *TagRuleClient) QueryTenant(_m *TagRule) *TenantQuery {
 	query.path = func(context.Context) (fromV *sql.Selector, _ error) {
 		id := _m.Id
 		step := sqlgraph.NewStep(
-			sqlgraph.From(tagrule.Table, tagrule.FieldId, id),
-			sqlgraph.To(tenant.Table, tenant.FieldId),
-			sqlgraph.Edge(sqlgraph.M2O, false, tagrule.TenantTable, tagrule.TenantColumn),
+			sqlgraph.From(enttagrule.Table, enttagrule.FieldId, id),
+			sqlgraph.To(enttenant.Table, enttenant.FieldId),
+			sqlgraph.Edge(sqlgraph.M2O, false, enttagrule.TenantTable, enttagrule.TenantColumn),
 		)
 		fromV = sqlgraph.Neighbors(_m.driver.Dialect(), step)
 		return fromV, nil
@@ -2619,7 +2619,7 @@ func (c *TenantClient) DeleteOne(_m *Tenant) *TenantDeleteOne {
 
 // DeleteOneId returns a builder for deleting the given entity by its id.
 func (c *TenantClient) DeleteOneId(id uuid.UUID) *TenantDeleteOne {
-	builder := c.Delete().Where(tenant.Id(id))
+	builder := c.Delete().Where(enttenant.Id(id))
 	builder.mutation.id = &id
 	builder.mutation.SetOp(OpDeleteOne)
 	return &TenantDeleteOne{builder}
@@ -2636,7 +2636,7 @@ func (c *TenantClient) Query() *TenantQuery {
 
 // Get returns a Tenant entity by its id.
 func (c *TenantClient) Get(ctx context.Context, id uuid.UUID) (*Tenant, error) {
-	return c.Query().Where(tenant.Id(id)).Only(ctx)
+	return c.Query().Where(enttenant.Id(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.

@@ -9,8 +9,8 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/tagrule"
-	"github.com/lesomnus/cr/internal/ent/tenant"
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
+	enttenant "github.com/lesomnus/cr/internal/ent/tenant"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -65,7 +65,7 @@ func (e TagRuleEdges) TenantOrErr() (*Tenant, error) {
 	if e.Tenant != nil {
 		return e.Tenant, nil
 	} else if e.loadedTypes[0] {
-		return nil, &NotFoundError{label: tenant.Label}
+		return nil, &NotFoundError{label: enttenant.Label}
 	}
 	return nil, &NotLoadedError{edge: "tenant"}
 }
@@ -75,15 +75,15 @@ func (*TagRule) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case tagrule.FieldGroups:
+		case enttagrule.FieldGroups:
 			values[i] = new([]byte)
-		case tagrule.FieldKeep:
+		case enttagrule.FieldKeep:
 			values[i] = new(sql.NullInt64)
-		case tagrule.FieldAlias, tagrule.FieldDesc, tagrule.FieldRepo, tagrule.FieldTag, tagrule.FieldKind, tagrule.FieldPattern:
+		case enttagrule.FieldAlias, enttagrule.FieldDesc, enttagrule.FieldRepo, enttagrule.FieldTag, enttagrule.FieldKind, enttagrule.FieldPattern:
 			values[i] = new(sql.NullString)
-		case tagrule.FieldDateErased, tagrule.FieldDateUpdated, tagrule.FieldDateCreated:
+		case enttagrule.FieldDateErased, enttagrule.FieldDateUpdated, enttagrule.FieldDateCreated:
 			values[i] = new(sql.NullTime)
-		case tagrule.FieldId, tagrule.FieldTenantId:
+		case enttagrule.FieldId, enttagrule.FieldTenantId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -100,49 +100,49 @@ func (_m *TagRule) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case tagrule.FieldId:
+		case enttagrule.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case tagrule.FieldAlias:
+		case enttagrule.FieldAlias:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field alias", values[i])
 			} else if value.Valid {
 				_m.Alias = value.String
 			}
-		case tagrule.FieldDesc:
+		case enttagrule.FieldDesc:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field desc", values[i])
 			} else if value.Valid {
 				_m.Desc = value.String
 			}
-		case tagrule.FieldRepo:
+		case enttagrule.FieldRepo:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field repo", values[i])
 			} else if value.Valid {
 				_m.Repo = value.String
 			}
-		case tagrule.FieldTag:
+		case enttagrule.FieldTag:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field tag", values[i])
 			} else if value.Valid {
 				_m.Tag = value.String
 			}
-		case tagrule.FieldKind:
+		case enttagrule.FieldKind:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field kind", values[i])
 			} else if value.Valid {
 				_m.Kind = value.String
 			}
-		case tagrule.FieldPattern:
+		case enttagrule.FieldPattern:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field pattern", values[i])
 			} else if value.Valid {
 				_m.Pattern = value.String
 			}
-		case tagrule.FieldGroups:
+		case enttagrule.FieldGroups:
 			if value, ok := values[i].(*[]byte); !ok {
 				return fmt.Errorf("unexpected type %T for field groups", values[i])
 			} else if value != nil && len(*value) > 0 {
@@ -150,32 +150,32 @@ func (_m *TagRule) assignValues(columns []string, values []any) error {
 					return fmt.Errorf("unmarshal field groups: %w", err)
 				}
 			}
-		case tagrule.FieldKeep:
+		case enttagrule.FieldKeep:
 			if value, ok := values[i].(*sql.NullInt64); !ok {
 				return fmt.Errorf("unexpected type %T for field keep", values[i])
 			} else if value.Valid {
 				_m.Keep = int32(value.Int64)
 			}
-		case tagrule.FieldDateErased:
+		case enttagrule.FieldDateErased:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_erased", values[i])
 			} else if value.Valid {
 				_m.DateErased = new(time.Time)
 				*_m.DateErased = value.Time
 			}
-		case tagrule.FieldDateUpdated:
+		case enttagrule.FieldDateUpdated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_updated", values[i])
 			} else if value.Valid {
 				_m.DateUpdated = value.Time
 			}
-		case tagrule.FieldDateCreated:
+		case enttagrule.FieldDateCreated:
 			if value, ok := values[i].(*sql.NullTime); !ok {
 				return fmt.Errorf("unexpected type %T for field date_created", values[i])
 			} else if value.Valid {
 				_m.DateCreated = value.Time
 			}
-		case tagrule.FieldTenantId:
+		case enttagrule.FieldTenantId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field tenant_id", values[i])
 			} else if value != nil {

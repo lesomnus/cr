@@ -7,9 +7,12 @@ import (
 	context "context"
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
-	orphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
-	orphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
+)
+
+import (
+	entOrphanCandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entOrphanScan "github.com/lesomnus/cr/internal/ent/orphanscan"
 )
 
 type OrphanCandidateServiceServer struct {
@@ -22,11 +25,14 @@ type OrphanCandidateServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewOrphanCandidateServiceServer(db *ent.Client, opts ...Option) api.OrphanCandidateServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return OrphanCandidateServiceServer{Store: s.Store}
 }
@@ -58,7 +64,7 @@ func OrphanCandidateNarrow(ctx context.Context, scope Scope, p predicate.OrphanC
 	case 1:
 		return ps[0], nil
 	default:
-		return orphancandidate.And(ps...), nil
+		return entOrphanCandidate.And(ps...), nil
 	}
 }
 
@@ -77,11 +83,14 @@ type OrphanScanServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewOrphanScanServiceServer(db *ent.Client, opts ...Option) api.OrphanScanServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return OrphanScanServiceServer{Store: s.Store}
 }
@@ -113,7 +122,7 @@ func OrphanScanNarrow(ctx context.Context, scope Scope, p predicate.OrphanScan) 
 	case 1:
 		return ps[0], nil
 	default:
-		return orphanscan.And(ps...), nil
+		return entOrphanScan.And(ps...), nil
 	}
 }
 

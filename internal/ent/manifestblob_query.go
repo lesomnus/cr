@@ -8,7 +8,7 @@ import (
 	"math"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -20,7 +20,7 @@ import (
 type ManifestBlobQuery struct {
 	config
 	ctx        *QueryContext
-	order      []manifestblob.OrderOption
+	order      []entmanifestblob.OrderOption
 	inters     []Interceptor
 	predicates []predicate.ManifestBlob
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *ManifestBlobQuery) Unique(unique bool) *ManifestBlobQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ManifestBlobQuery) Order(o ...manifestblob.OrderOption) *ManifestBlobQuery {
+func (_q *ManifestBlobQuery) Order(o ...entmanifestblob.OrderOption) *ManifestBlobQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *ManifestBlobQuery) First(ctx context.Context) (*ManifestBlob, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{manifestblob.Label}
+		return nil, &NotFoundError{entmanifestblob.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *ManifestBlobQuery) FirstId(ctx context.Context) (id uuid.UUID, err err
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{manifestblob.Label}
+		err = &NotFoundError{entmanifestblob.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *ManifestBlobQuery) Only(ctx context.Context) (*ManifestBlob, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{manifestblob.Label}
+		return nil, &NotFoundError{entmanifestblob.Label}
 	default:
-		return nil, &NotSingularError{manifestblob.Label}
+		return nil, &NotSingularError{entmanifestblob.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *ManifestBlobQuery) OnlyId(ctx context.Context) (id uuid.UUID, err erro
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{manifestblob.Label}
+		err = &NotFoundError{entmanifestblob.Label}
 	default:
-		err = &NotSingularError{manifestblob.Label}
+		err = &NotSingularError{entmanifestblob.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *ManifestBlobQuery) Ids(ctx context.Context) (ids []uuid.UUID, err erro
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(manifestblob.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entmanifestblob.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *ManifestBlobQuery) Clone() *ManifestBlobQuery {
 	return &ManifestBlobQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]manifestblob.OrderOption{}, _q.order...),
+		order:      append([]entmanifestblob.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.ManifestBlob{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *ManifestBlobQuery) Clone() *ManifestBlobQuery {
 //	}
 //
 //	client.ManifestBlob.Query().
-//		GroupBy(manifestblob.FieldRepo).
+//		GroupBy(entmanifestblob.FieldRepo).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ManifestBlobQuery) GroupBy(field string, fields ...string) *ManifestBlobGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ManifestBlobGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = manifestblob.Label
+	grbuild.label = entmanifestblob.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *ManifestBlobQuery) GroupBy(field string, fields ...string) *ManifestBl
 //	}
 //
 //	client.ManifestBlob.Query().
-//		Select(manifestblob.FieldRepo).
+//		Select(entmanifestblob.FieldRepo).
 //		Scan(ctx, &v)
 func (_q *ManifestBlobQuery) Select(fields ...string) *ManifestBlobSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ManifestBlobSelect{ManifestBlobQuery: _q}
-	sbuild.label = manifestblob.Label
+	sbuild.label = entmanifestblob.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *ManifestBlobQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !manifestblob.ValidColumn(f) {
+		if !entmanifestblob.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *ManifestBlobQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ManifestBlobQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(manifestblob.Table, manifestblob.Columns, sqlgraph.NewFieldSpec(manifestblob.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entmanifestblob.Table, entmanifestblob.Columns, sqlgraph.NewFieldSpec(entmanifestblob.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *ManifestBlobQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, manifestblob.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmanifestblob.FieldId)
 		for i := range fields {
-			if fields[i] != manifestblob.FieldId {
+			if fields[i] != entmanifestblob.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *ManifestBlobQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ManifestBlobQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(manifestblob.Table)
+	t1 := builder.Table(entmanifestblob.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = manifestblob.Columns
+		columns = entmanifestblob.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

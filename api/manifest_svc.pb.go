@@ -7,6 +7,7 @@
 package api
 
 import (
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -775,6 +776,7 @@ type ManifestListRequest struct {
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *ManifestSelect        `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -834,6 +836,13 @@ func (x *ManifestListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *ManifestListRequest) GetSelect() *ManifestSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *ManifestListRequest) SetFilters(v []*ManifestFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -848,6 +857,21 @@ func (x *ManifestListRequest) SetAfter(v string) {
 
 func (x *ManifestListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *ManifestListRequest) SetSelect(v *ManifestSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *ManifestListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *ManifestListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type ManifestListRequest_builder struct {
@@ -870,6 +894,15 @@ type ManifestListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *ManifestSelect
 }
 
 func (b0 ManifestListRequest_builder) Build() *ManifestListRequest {
@@ -880,6 +913,7 @@ func (b0 ManifestListRequest_builder) Build() *ManifestListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -1225,13 +1259,15 @@ func (x *ManifestWatchRequest) SetSkipSnapshot(v bool) {
 type ManifestWatchRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Which rows to watch, in the same words List takes them: what is watched is
-	// what that list would answer with, now and afterwards.
+	// Which rows to watch, each named by its filter's ref. A filter that names
+	// no row is refused, though List takes it: what a stream is about is the
+	// rows its filters name, resolved once when it opens, and not what a List
+	// of the same filters would answer later. The first message is that List's
+	// answer now.
 	//
-	// Required, and bounded the way a List is -- for a heavier reason. A list
-	// runs its filters once; a watch runs them again for every write that touches
-	// the entity, for as long as the stream is open. A watch with no filters is
-	// the whole table, forever, which is the one shape that has no cap at all.
+	// Required, and bounded as a List's filters are. A watch with no filters
+	// would be the whole table, forever, which is the one shape that has no cap
+	// at all.
 	Filters []*ManifestFilter
 	// Skip what is there now and send only what changes from here.
 	//
@@ -1412,7 +1448,7 @@ type ManifestWatchItem_builder struct {
 	// Which row. Always said, since one that is gone still has to be named.
 	Id []byte
 	// The row as it is now, and **absent when it is no longer one this caller may
-	// see**: erased, or moved out of the filters this stream named.
+	// see** as a write to it left it: erased, or out of this caller's sight.
 	//
 	// Absence is the whole of how a removal is said. There is no flag for it, and
 	// there is deliberately no way to tell those two apart -- a stream that
@@ -1420,7 +1456,8 @@ type ManifestWatchItem_builder struct {
 	// about rows that stopped being theirs, which is the thing the wall is for.
 	//
 	// It is only ever said about a row this stream has already carried. One that
-	// never matched is not news.
+	// never matched is not news. And only of a row a write touched: a row that
+	// left this caller's sight because what they may see changed is not said.
 	Value *Manifest
 	// The RPC that changed it, by the name gRPC knows it by. It is what the
 	// caller of *that* RPC asked for and not the write it became, so an RPC
@@ -1448,12 +1485,12 @@ var File_app_manifest_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_manifest_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x18app/manifest_svc.g.proto\x12\x03app\x1a\x12app/manifest.proto\"e\n" +
+	"\x18app/manifest_svc.g.proto\x12\x03app\x1a\x12app/manifest.proto\x1a\torm.proto\"e\n" +
 	"\x12ManifestGetRequest\x12\"\n" +
 	"\x03ref\x18\x01 \x01(\v2\x10.app.ManifestRefR\x03ref\x12+\n" +
-	"\x06select\x18\x02 \x01(\v2\x13.app.ManifestSelectR\x06select\"a\n" +
-	"\vManifestRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x129\n" +
+	"\x06select\x18\x02 \x01(\v2\x13.app.ManifestSelectR\x06select\"i\n" +
+	"\vManifestRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x129\n" +
 	"\tby_digest\x18\b \x01(\v2\x1a.app.ManifestRefByByDigestH\x00R\bbyDigestB\x05\n" +
 	"\x03key\"C\n" +
 	"\x15ManifestRefByByDigest\x12\x12\n" +
@@ -1473,12 +1510,13 @@ const file_app_manifest_svc_g_proto_rawDesc = "" +
 	"\vdate_pulled\x18\x12 \x01(\bR\n" +
 	"datePulled\x12!\n" +
 	"\fdate_updated\x18\r \x01(\bR\vdateUpdated\x12!\n" +
-	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\x9d\x01\n" +
+	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xca\x01\n" +
 	"\x13ManifestListRequest\x12-\n" +
 	"\afilters\x18\x01 \x03(\v2\x13.app.ManifestFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"V\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12+\n" +
+	"\x06select\x18\x06 \x01(\v2\x13.app.ManifestSelectR\x06select\"V\n" +
 	"\x14ManifestListResponse\x12#\n" +
 	"\x05items\x18\x01 \x03(\v2\r.app.ManifestR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"\x9f\x01\n" +
@@ -1521,22 +1559,23 @@ var file_app_manifest_svc_g_proto_depIdxs = []int32{
 	3,  // 1: app.ManifestGetRequest.select:type_name -> app.ManifestSelect
 	2,  // 2: app.ManifestRef.by_digest:type_name -> app.ManifestRefByByDigest
 	6,  // 3: app.ManifestListRequest.filters:type_name -> app.ManifestFilter
-	10, // 4: app.ManifestListResponse.items:type_name -> app.Manifest
-	1,  // 5: app.ManifestFilter.ref:type_name -> app.ManifestRef
-	6,  // 6: app.ManifestWatchRequest.filters:type_name -> app.ManifestFilter
-	9,  // 7: app.ManifestWatchResponse.items:type_name -> app.ManifestWatchItem
-	10, // 8: app.ManifestWatchItem.value:type_name -> app.Manifest
-	0,  // 9: app.ManifestService.Get:input_type -> app.ManifestGetRequest
-	4,  // 10: app.ManifestService.List:input_type -> app.ManifestListRequest
-	7,  // 11: app.ManifestService.Watch:input_type -> app.ManifestWatchRequest
-	10, // 12: app.ManifestService.Get:output_type -> app.Manifest
-	5,  // 13: app.ManifestService.List:output_type -> app.ManifestListResponse
-	8,  // 14: app.ManifestService.Watch:output_type -> app.ManifestWatchResponse
-	12, // [12:15] is the sub-list for method output_type
-	9,  // [9:12] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	3,  // 4: app.ManifestListRequest.select:type_name -> app.ManifestSelect
+	10, // 5: app.ManifestListResponse.items:type_name -> app.Manifest
+	1,  // 6: app.ManifestFilter.ref:type_name -> app.ManifestRef
+	6,  // 7: app.ManifestWatchRequest.filters:type_name -> app.ManifestFilter
+	9,  // 8: app.ManifestWatchResponse.items:type_name -> app.ManifestWatchItem
+	10, // 9: app.ManifestWatchItem.value:type_name -> app.Manifest
+	0,  // 10: app.ManifestService.Get:input_type -> app.ManifestGetRequest
+	4,  // 11: app.ManifestService.List:input_type -> app.ManifestListRequest
+	7,  // 12: app.ManifestService.Watch:input_type -> app.ManifestWatchRequest
+	10, // 13: app.ManifestService.Get:output_type -> app.Manifest
+	5,  // 14: app.ManifestService.List:output_type -> app.ManifestListResponse
+	8,  // 15: app.ManifestService.Watch:output_type -> app.ManifestWatchResponse
+	13, // [13:16] is the sub-list for method output_type
+	10, // [10:13] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_app_manifest_svc_g_proto_init() }

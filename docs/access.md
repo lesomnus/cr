@@ -247,7 +247,7 @@ providers:
 ```
 
 `mtls` vouches for the client certificate a caller's connection verified, on a
-listener with `tls.client_ca_file` (see
+listener with `tls.client_ca` (see
 [operating.md](operating.md#listeners)). Which certificates are good is the
 listener's to say, before there is a request; this names whoever presented
 one. So it has nothing to configure, and a policy has one of it or none.
@@ -280,7 +280,7 @@ matches:
 for this, `cn` is enough; with a bundle of self-signed certificates the bundle
 is the pin. A request with an `Authorization` header is who the header says,
 certificate or not, and a certificate on a listener without
-`client_ca_file` is never asked for. A runtime that is challenged asks
+`client_ca` is never asked for. A runtime that is challenged asks
 `/token` without a password; the token it gets is for its certificate.
 
 ### A password: `secret`

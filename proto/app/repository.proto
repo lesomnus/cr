@@ -40,7 +40,7 @@ message Repository {
   // the API would not be in flob, or would leave flob holding what nothing
   // names.
   option (orm.message) = {
-    rpc: {crud: true, add: {disabled: true}, erase: {disabled: true}}
+    rpc: {get: {}, patch: {}}
     indexes: [
       {
         name: "page"

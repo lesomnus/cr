@@ -8,7 +8,7 @@ import (
 	"math"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -20,7 +20,7 @@ import (
 type OrphanCandidateQuery struct {
 	config
 	ctx        *QueryContext
-	order      []orphancandidate.OrderOption
+	order      []entorphancandidate.OrderOption
 	inters     []Interceptor
 	predicates []predicate.OrphanCandidate
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *OrphanCandidateQuery) Unique(unique bool) *OrphanCandidateQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *OrphanCandidateQuery) Order(o ...orphancandidate.OrderOption) *OrphanCandidateQuery {
+func (_q *OrphanCandidateQuery) Order(o ...entorphancandidate.OrderOption) *OrphanCandidateQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *OrphanCandidateQuery) First(ctx context.Context) (*OrphanCandidate, er
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{orphancandidate.Label}
+		return nil, &NotFoundError{entorphancandidate.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *OrphanCandidateQuery) FirstId(ctx context.Context) (id uuid.UUID, err 
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{orphancandidate.Label}
+		err = &NotFoundError{entorphancandidate.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *OrphanCandidateQuery) Only(ctx context.Context) (*OrphanCandidate, err
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{orphancandidate.Label}
+		return nil, &NotFoundError{entorphancandidate.Label}
 	default:
-		return nil, &NotSingularError{orphancandidate.Label}
+		return nil, &NotSingularError{entorphancandidate.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *OrphanCandidateQuery) OnlyId(ctx context.Context) (id uuid.UUID, err e
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{orphancandidate.Label}
+		err = &NotFoundError{entorphancandidate.Label}
 	default:
-		err = &NotSingularError{orphancandidate.Label}
+		err = &NotSingularError{entorphancandidate.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *OrphanCandidateQuery) Ids(ctx context.Context) (ids []uuid.UUID, err e
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(orphancandidate.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entorphancandidate.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *OrphanCandidateQuery) Clone() *OrphanCandidateQuery {
 	return &OrphanCandidateQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]orphancandidate.OrderOption{}, _q.order...),
+		order:      append([]entorphancandidate.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.OrphanCandidate{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *OrphanCandidateQuery) Clone() *OrphanCandidateQuery {
 //	}
 //
 //	client.OrphanCandidate.Query().
-//		GroupBy(orphancandidate.FieldRepo).
+//		GroupBy(entorphancandidate.FieldRepo).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *OrphanCandidateQuery) GroupBy(field string, fields ...string) *OrphanCandidateGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &OrphanCandidateGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = orphancandidate.Label
+	grbuild.label = entorphancandidate.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *OrphanCandidateQuery) GroupBy(field string, fields ...string) *OrphanC
 //	}
 //
 //	client.OrphanCandidate.Query().
-//		Select(orphancandidate.FieldRepo).
+//		Select(entorphancandidate.FieldRepo).
 //		Scan(ctx, &v)
 func (_q *OrphanCandidateQuery) Select(fields ...string) *OrphanCandidateSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &OrphanCandidateSelect{OrphanCandidateQuery: _q}
-	sbuild.label = orphancandidate.Label
+	sbuild.label = entorphancandidate.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *OrphanCandidateQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !orphancandidate.ValidColumn(f) {
+		if !entorphancandidate.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *OrphanCandidateQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *OrphanCandidateQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(orphancandidate.Table, orphancandidate.Columns, sqlgraph.NewFieldSpec(orphancandidate.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entorphancandidate.Table, entorphancandidate.Columns, sqlgraph.NewFieldSpec(entorphancandidate.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *OrphanCandidateQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, orphancandidate.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entorphancandidate.FieldId)
 		for i := range fields {
-			if fields[i] != orphancandidate.FieldId {
+			if fields[i] != entorphancandidate.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *OrphanCandidateQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *OrphanCandidateQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(orphancandidate.Table)
+	t1 := builder.Table(entorphancandidate.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = orphancandidate.Columns
+		columns = entorphancandidate.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

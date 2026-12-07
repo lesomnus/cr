@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/repository"
+	entrepository "github.com/lesomnus/cr/internal/ent/repository"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -140,11 +140,11 @@ func (_c *RepositoryCreate) sqlSave(ctx context.Context) (*Repository, error) {
 func (_c *RepositoryCreate) createSpec() (*Repository, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Repository{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(repository.Table, sqlgraph.NewFieldSpec(repository.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entrepository.Table, sqlgraph.NewFieldSpec(entrepository.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &Repository{config: _c.config}
-		_spec.Returning = repository.Columns
+		_spec.Returning = entrepository.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -159,19 +159,19 @@ func (_c *RepositoryCreate) createSpec() (*Repository, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(repository.FieldName, field.TypeString, value)
+		_spec.SetField(entrepository.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Desc(); ok {
-		_spec.SetField(repository.FieldDesc, field.TypeString, value)
+		_spec.SetField(entrepository.FieldDesc, field.TypeString, value)
 		_node.Desc = value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(repository.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entrepository.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(repository.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(entrepository.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

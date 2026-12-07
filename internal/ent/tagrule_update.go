@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/lesomnus/cr/internal/ent/predicate"
-	"github.com/lesomnus/cr/internal/ent/tagrule"
+	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/dialect/sql/sqljson"
@@ -237,7 +237,7 @@ func (_u *TagRuleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(tagrule.Table, tagrule.Columns, sqlgraph.NewFieldSpec(tagrule.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(enttagrule.Table, enttagrule.Columns, sqlgraph.NewFieldSpec(enttagrule.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -246,86 +246,86 @@ func (_u *TagRuleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		}
 	}
 	if value, ok := _u.mutation.Alias(); ok {
-		_spec.SetField(tagrule.FieldAlias, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldAlias, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldAlias); ok {
-		_spec.SetField(tagrule.FieldAlias, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldAlias); ok {
+		_spec.SetField(enttagrule.FieldAlias, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Desc(); ok {
-		_spec.SetField(tagrule.FieldDesc, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldDesc, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDesc); ok {
-		_spec.SetField(tagrule.FieldDesc, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDesc); ok {
+		_spec.SetField(enttagrule.FieldDesc, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Repo(); ok {
-		_spec.SetField(tagrule.FieldRepo, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldRepo, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldRepo); ok {
-		_spec.SetField(tagrule.FieldRepo, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldRepo); ok {
+		_spec.SetField(enttagrule.FieldRepo, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Tag(); ok {
-		_spec.SetField(tagrule.FieldTag, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldTag, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldTag); ok {
-		_spec.SetField(tagrule.FieldTag, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldTag); ok {
+		_spec.SetField(enttagrule.FieldTag, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Kind(); ok {
-		_spec.SetField(tagrule.FieldKind, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldKind, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldKind); ok {
-		_spec.SetField(tagrule.FieldKind, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldKind); ok {
+		_spec.SetField(enttagrule.FieldKind, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Pattern(); ok {
-		_spec.SetField(tagrule.FieldPattern, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldPattern, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldPattern); ok {
-		_spec.SetField(tagrule.FieldPattern, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldPattern); ok {
+		_spec.SetField(enttagrule.FieldPattern, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Groups(); ok {
-		_spec.SetField(tagrule.FieldGroups, field.TypeJson, value)
+		_spec.SetField(enttagrule.FieldGroups, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldGroups); ok {
-		_spec.SetField(tagrule.FieldGroups, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldGroups); ok {
+		_spec.SetField(enttagrule.FieldGroups, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedGroups(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, tagrule.FieldGroups, value)
+			sqljson.Append(u, enttagrule.FieldGroups, value)
 		})
 	}
 	if _u.mutation.GroupsCleared() {
-		_spec.ClearField(tagrule.FieldGroups, field.TypeJson)
+		_spec.ClearField(enttagrule.FieldGroups, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Keep(); ok {
-		_spec.SetField(tagrule.FieldKeep, field.TypeInt32, value)
+		_spec.SetField(enttagrule.FieldKeep, field.TypeInt32, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldKeep); ok {
-		_spec.SetField(tagrule.FieldKeep, field.TypeInt32, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldKeep); ok {
+		_spec.SetField(enttagrule.FieldKeep, field.TypeInt32, e)
 	}
 	if value, ok := _u.mutation.AddedKeep(); ok {
-		_spec.AddField(tagrule.FieldKeep, field.TypeInt32, value)
+		_spec.AddField(enttagrule.FieldKeep, field.TypeInt32, value)
 	}
 	if value, ok := _u.mutation.DateErased(); ok {
-		_spec.SetField(tagrule.FieldDateErased, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateErased, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDateErased); ok {
-		_spec.SetField(tagrule.FieldDateErased, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDateErased); ok {
+		_spec.SetField(enttagrule.FieldDateErased, field.TypeTime, e)
 	}
 	if _u.mutation.DateErasedCleared() {
-		_spec.ClearField(tagrule.FieldDateErased, field.TypeTime)
+		_spec.ClearField(enttagrule.FieldDateErased, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(tagrule.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDateUpdated); ok {
-		_spec.SetField(tagrule.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDateUpdated); ok {
+		_spec.SetField(enttagrule.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(tagrule.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(enttagrule.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tagrule.Label}
+			err = &NotFoundError{enttagrule.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -564,7 +564,7 @@ func (_u *TagRuleUpdateOne) sqlSave(ctx context.Context) (_node *TagRule, err er
 	if err := _u.check(); err != nil {
 		return _node, err
 	}
-	_spec := sqlgraph.NewUpdateSpec(tagrule.Table, tagrule.Columns, sqlgraph.NewFieldSpec(tagrule.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(enttagrule.Table, enttagrule.Columns, sqlgraph.NewFieldSpec(enttagrule.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "TagRule.id" for update`)}
@@ -572,12 +572,12 @@ func (_u *TagRuleUpdateOne) sqlSave(ctx context.Context) (_node *TagRule, err er
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, tagrule.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, enttagrule.FieldId)
 		for _, f := range fields {
-			if !tagrule.ValidColumn(f) {
+			if !enttagrule.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != tagrule.FieldId {
+			if f != enttagrule.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -590,81 +590,81 @@ func (_u *TagRuleUpdateOne) sqlSave(ctx context.Context) (_node *TagRule, err er
 		}
 	}
 	if value, ok := _u.mutation.Alias(); ok {
-		_spec.SetField(tagrule.FieldAlias, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldAlias, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldAlias); ok {
-		_spec.SetField(tagrule.FieldAlias, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldAlias); ok {
+		_spec.SetField(enttagrule.FieldAlias, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Desc(); ok {
-		_spec.SetField(tagrule.FieldDesc, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldDesc, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDesc); ok {
-		_spec.SetField(tagrule.FieldDesc, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDesc); ok {
+		_spec.SetField(enttagrule.FieldDesc, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Repo(); ok {
-		_spec.SetField(tagrule.FieldRepo, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldRepo, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldRepo); ok {
-		_spec.SetField(tagrule.FieldRepo, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldRepo); ok {
+		_spec.SetField(enttagrule.FieldRepo, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Tag(); ok {
-		_spec.SetField(tagrule.FieldTag, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldTag, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldTag); ok {
-		_spec.SetField(tagrule.FieldTag, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldTag); ok {
+		_spec.SetField(enttagrule.FieldTag, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Kind(); ok {
-		_spec.SetField(tagrule.FieldKind, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldKind, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldKind); ok {
-		_spec.SetField(tagrule.FieldKind, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldKind); ok {
+		_spec.SetField(enttagrule.FieldKind, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Pattern(); ok {
-		_spec.SetField(tagrule.FieldPattern, field.TypeString, value)
+		_spec.SetField(enttagrule.FieldPattern, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldPattern); ok {
-		_spec.SetField(tagrule.FieldPattern, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldPattern); ok {
+		_spec.SetField(enttagrule.FieldPattern, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Groups(); ok {
-		_spec.SetField(tagrule.FieldGroups, field.TypeJson, value)
+		_spec.SetField(enttagrule.FieldGroups, field.TypeJson, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldGroups); ok {
-		_spec.SetField(tagrule.FieldGroups, field.TypeJson, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldGroups); ok {
+		_spec.SetField(enttagrule.FieldGroups, field.TypeJson, e)
 	}
 	if value, ok := _u.mutation.AppendedGroups(); ok {
 		_spec.AddModifier(func(u *sql.UpdateBuilder) {
-			sqljson.Append(u, tagrule.FieldGroups, value)
+			sqljson.Append(u, enttagrule.FieldGroups, value)
 		})
 	}
 	if _u.mutation.GroupsCleared() {
-		_spec.ClearField(tagrule.FieldGroups, field.TypeJson)
+		_spec.ClearField(enttagrule.FieldGroups, field.TypeJson)
 	}
 	if value, ok := _u.mutation.Keep(); ok {
-		_spec.SetField(tagrule.FieldKeep, field.TypeInt32, value)
+		_spec.SetField(enttagrule.FieldKeep, field.TypeInt32, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldKeep); ok {
-		_spec.SetField(tagrule.FieldKeep, field.TypeInt32, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldKeep); ok {
+		_spec.SetField(enttagrule.FieldKeep, field.TypeInt32, e)
 	}
 	if value, ok := _u.mutation.AddedKeep(); ok {
-		_spec.AddField(tagrule.FieldKeep, field.TypeInt32, value)
+		_spec.AddField(enttagrule.FieldKeep, field.TypeInt32, value)
 	}
 	if value, ok := _u.mutation.DateErased(); ok {
-		_spec.SetField(tagrule.FieldDateErased, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateErased, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDateErased); ok {
-		_spec.SetField(tagrule.FieldDateErased, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDateErased); ok {
+		_spec.SetField(enttagrule.FieldDateErased, field.TypeTime, e)
 	}
 	if _u.mutation.DateErasedCleared() {
-		_spec.ClearField(tagrule.FieldDateErased, field.TypeTime)
+		_spec.ClearField(enttagrule.FieldDateErased, field.TypeTime)
 	}
 	if value, ok := _u.mutation.DateUpdated(); ok {
-		_spec.SetField(tagrule.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttagrule.FieldDateUpdated, field.TypeTime, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(tagrule.FieldDateUpdated); ok {
-		_spec.SetField(tagrule.FieldDateUpdated, field.TypeTime, e)
+	if e, ok := _u.mutation.FieldExpr(enttagrule.FieldDateUpdated); ok {
+		_spec.SetField(enttagrule.FieldDateUpdated, field.TypeTime, e)
 	}
 	if _u.mutation.DateCreatedCleared() {
-		_spec.ClearField(tagrule.FieldDateCreated, field.TypeTime)
+		_spec.ClearField(enttagrule.FieldDateCreated, field.TypeTime)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &TagRule{config: _u.config}
@@ -672,7 +672,7 @@ func (_u *TagRuleUpdateOne) sqlSave(ctx context.Context) (_node *TagRule, err er
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{tagrule.Label}
+			err = &NotFoundError{enttagrule.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

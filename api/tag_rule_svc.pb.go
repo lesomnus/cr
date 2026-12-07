@@ -7,7 +7,7 @@
 package api
 
 import (
-	patchpb "github.com/lesomnus/protobuf-patch/patchpb"
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -1437,99 +1437,6 @@ func (b0 TagRulePatchRequest_builder) Build() *TagRulePatchRequest {
 	return m0
 }
 
-type TagRuleApplyRequest struct {
-	state            protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Ref   *TagRuleRef            `protobuf:"bytes,1,opt,name=ref"`
-	xxx_hidden_Patch *patchpb.Patch         `protobuf:"bytes,2,opt,name=patch"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *TagRuleApplyRequest) Reset() {
-	*x = TagRuleApplyRequest{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TagRuleApplyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TagRuleApplyRequest) ProtoMessage() {}
-
-func (x *TagRuleApplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *TagRuleApplyRequest) GetRef() *TagRuleRef {
-	if x != nil {
-		return x.xxx_hidden_Ref
-	}
-	return nil
-}
-
-func (x *TagRuleApplyRequest) GetPatch() *patchpb.Patch {
-	if x != nil {
-		return x.xxx_hidden_Patch
-	}
-	return nil
-}
-
-func (x *TagRuleApplyRequest) SetRef(v *TagRuleRef) {
-	x.xxx_hidden_Ref = v
-}
-
-func (x *TagRuleApplyRequest) SetPatch(v *patchpb.Patch) {
-	x.xxx_hidden_Patch = v
-}
-
-func (x *TagRuleApplyRequest) HasRef() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_Ref != nil
-}
-
-func (x *TagRuleApplyRequest) HasPatch() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_Patch != nil
-}
-
-func (x *TagRuleApplyRequest) ClearRef() {
-	x.xxx_hidden_Ref = nil
-}
-
-func (x *TagRuleApplyRequest) ClearPatch() {
-	x.xxx_hidden_Patch = nil
-}
-
-type TagRuleApplyRequest_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	Ref   *TagRuleRef
-	Patch *patchpb.Patch
-}
-
-func (b0 TagRuleApplyRequest_builder) Build() *TagRuleApplyRequest {
-	m0 := &TagRuleApplyRequest{}
-	b, x := &b0, m0
-	_, _ = b, x
-	x.xxx_hidden_Ref = b.Ref
-	x.xxx_hidden_Patch = b.Patch
-	return m0
-}
-
 type TagRuleEraseResponse struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Erased      bool                   `protobuf:"varint,1,opt,name=erased"`
@@ -1541,7 +1448,7 @@ type TagRuleEraseResponse struct {
 
 func (x *TagRuleEraseResponse) Reset() {
 	*x = TagRuleEraseResponse{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[7]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1553,7 +1460,7 @@ func (x *TagRuleEraseResponse) String() string {
 func (*TagRuleEraseResponse) ProtoMessage() {}
 
 func (x *TagRuleEraseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[7]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1616,13 +1523,14 @@ type TagRuleListRequest struct {
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *TagRuleSelect         `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *TagRuleListRequest) Reset() {
 	*x = TagRuleListRequest{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[8]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1634,7 +1542,7 @@ func (x *TagRuleListRequest) String() string {
 func (*TagRuleListRequest) ProtoMessage() {}
 
 func (x *TagRuleListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[8]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1675,6 +1583,13 @@ func (x *TagRuleListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *TagRuleListRequest) GetSelect() *TagRuleSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *TagRuleListRequest) SetFilters(v []*TagRuleFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -1689,6 +1604,21 @@ func (x *TagRuleListRequest) SetAfter(v string) {
 
 func (x *TagRuleListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *TagRuleListRequest) SetSelect(v *TagRuleSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *TagRuleListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *TagRuleListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type TagRuleListRequest_builder struct {
@@ -1711,6 +1641,15 @@ type TagRuleListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *TagRuleSelect
 }
 
 func (b0 TagRuleListRequest_builder) Build() *TagRuleListRequest {
@@ -1721,6 +1660,7 @@ func (b0 TagRuleListRequest_builder) Build() *TagRuleListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -1734,7 +1674,7 @@ type TagRuleListResponse struct {
 
 func (x *TagRuleListResponse) Reset() {
 	*x = TagRuleListResponse{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[9]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1746,7 +1686,7 @@ func (x *TagRuleListResponse) String() string {
 func (*TagRuleListResponse) ProtoMessage() {}
 
 func (x *TagRuleListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[9]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1817,7 +1757,7 @@ type TagRuleFilter struct {
 
 func (x *TagRuleFilter) Reset() {
 	*x = TagRuleFilter{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[10]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1829,7 +1769,7 @@ func (x *TagRuleFilter) String() string {
 func (*TagRuleFilter) ProtoMessage() {}
 
 func (x *TagRuleFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[10]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +1882,7 @@ type TagRuleWatchRequest struct {
 
 func (x *TagRuleWatchRequest) Reset() {
 	*x = TagRuleWatchRequest{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[11]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1954,7 +1894,7 @@ func (x *TagRuleWatchRequest) String() string {
 func (*TagRuleWatchRequest) ProtoMessage() {}
 
 func (x *TagRuleWatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[11]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1992,13 +1932,15 @@ func (x *TagRuleWatchRequest) SetSkipSnapshot(v bool) {
 type TagRuleWatchRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Which rows to watch, in the same words List takes them: what is watched is
-	// what that list would answer with, now and afterwards.
+	// Which rows to watch, each named by its filter's ref. A filter that names
+	// no row is refused, though List takes it: what a stream is about is the
+	// rows its filters name, resolved once when it opens, and not what a List
+	// of the same filters would answer later. The first message is that List's
+	// answer now.
 	//
-	// Required, and bounded the way a List is -- for a heavier reason. A list
-	// runs its filters once; a watch runs them again for every write that touches
-	// the entity, for as long as the stream is open. A watch with no filters is
-	// the whole table, forever, which is the one shape that has no cap at all.
+	// Required, and bounded as a List's filters are. A watch with no filters
+	// would be the whole table, forever, which is the one shape that has no cap
+	// at all.
 	Filters []*TagRuleFilter
 	// Skip what is there now and send only what changes from here.
 	//
@@ -2026,7 +1968,7 @@ type TagRuleWatchResponse struct {
 
 func (x *TagRuleWatchResponse) Reset() {
 	*x = TagRuleWatchResponse{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[12]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2038,7 +1980,7 @@ func (x *TagRuleWatchResponse) String() string {
 func (*TagRuleWatchResponse) ProtoMessage() {}
 
 func (x *TagRuleWatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[12]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2090,7 +2032,7 @@ type TagRuleWatchItem struct {
 
 func (x *TagRuleWatchItem) Reset() {
 	*x = TagRuleWatchItem{}
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[13]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2102,7 +2044,7 @@ func (x *TagRuleWatchItem) String() string {
 func (*TagRuleWatchItem) ProtoMessage() {}
 
 func (x *TagRuleWatchItem) ProtoReflect() protoreflect.Message {
-	mi := &file_app_tag_rule_svc_g_proto_msgTypes[13]
+	mi := &file_app_tag_rule_svc_g_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2179,7 +2121,7 @@ type TagRuleWatchItem_builder struct {
 	// Which row. Always said, since one that is gone still has to be named.
 	Id []byte
 	// The row as it is now, and **absent when it is no longer one this caller may
-	// see**: erased, or moved out of the filters this stream named.
+	// see** as a write to it left it: erased, or out of this caller's sight.
 	//
 	// Absence is the whole of how a removal is said. There is no flag for it, and
 	// there is deliberately no way to tell those two apart -- a stream that
@@ -2187,7 +2129,8 @@ type TagRuleWatchItem_builder struct {
 	// about rows that stopped being theirs, which is the thing the wall is for.
 	//
 	// It is only ever said about a row this stream has already carried. One that
-	// never matched is not news.
+	// never matched is not news. And only of a row a write touched: a row that
+	// left this caller's sight because what they may see changed is not said.
 	Value *TagRule
 	// The RPC that changed it, by the name gRPC knows it by. It is what the
 	// caller of *that* RPC asked for and not the write it became, so an RPC
@@ -2215,9 +2158,9 @@ var File_app_tag_rule_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_tag_rule_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x18app/tag_rule_svc.g.proto\x12\x03app\x1a\x1dapp/payday/tenant_svc.g.proto\x1a\x12app/tag_rule.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x11patch/patch.proto\"\xe5\x02\n" +
-	"\x11TagRuleAddRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\fR\x02id\x12&\n" +
+	"\x18app/tag_rule_svc.g.proto\x12\x03app\x1a\x1dapp/payday/tenant_svc.g.proto\x1a\x12app/tag_rule.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\torm.proto\"\xed\x02\n" +
+	"\x11TagRuleAddRequest\x12\x16\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@R\x02id\x12&\n" +
 	"\x06tenant\x18\x02 \x01(\v2\x0e.app.TenantRefR\x06tenant\x12\x1b\n" +
 	"\x05alias\x18\x04 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05alias\x12\x19\n" +
 	"\x04desc\x18\x06 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04desc\x12\x19\n" +
@@ -2231,10 +2174,10 @@ const file_app_tag_rule_svc_g_proto_rawDesc = "" +
 	"\fdate_created\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\vdateCreated\"b\n" +
 	"\x11TagRuleGetRequest\x12!\n" +
 	"\x03ref\x18\x01 \x01(\v2\x0f.app.TagRuleRefR\x03ref\x12*\n" +
-	"\x06select\x18\x02 \x01(\v2\x12.app.TagRuleSelectR\x06select\"R\n" +
+	"\x06select\x18\x02 \x01(\v2\x12.app.TagRuleSelectR\x06select\"Z\n" +
 	"\n" +
-	"TagRuleRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x12+\n" +
+	"TagRuleRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x12+\n" +
 	"\x04slug\x18\x04 \x01(\v2\x15.app.TagRuleRefBySlugH\x00R\x04slugB\x05\n" +
 	"\x03key\"P\n" +
 	"\x10TagRuleRefBySlug\x12\x14\n" +
@@ -2267,17 +2210,15 @@ const file_app_tag_rule_svc_g_proto_rawDesc = "" +
 	"\x06groups\x18\x18 \x03(\tR\x06groups\x12\x12\n" +
 	"\x04keep\x18  \x01(\x05R\x04keep\x12=\n" +
 	"\fdate_updated\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\vdateUpdated\x12,\n" +
-	"\x12date_updated_force\x18\x1b \x01(\bR\x10dateUpdatedForce\"\\\n" +
-	"\x13TagRuleApplyRequest\x12!\n" +
-	"\x03ref\x18\x01 \x01(\v2\x0f.app.TagRuleRefR\x03ref\x12\"\n" +
-	"\x05patch\x18\x02 \x01(\v2\f.patch.PatchR\x05patch\".\n" +
+	"\x12date_updated_force\x18\x1b \x01(\bR\x10dateUpdatedForce\".\n" +
 	"\x14TagRuleEraseResponse\x12\x16\n" +
-	"\x06erased\x18\x01 \x01(\bR\x06erased\"\x9b\x01\n" +
+	"\x06erased\x18\x01 \x01(\bR\x06erased\"\xc7\x01\n" +
 	"\x12TagRuleListRequest\x12,\n" +
 	"\afilters\x18\x01 \x03(\v2\x12.app.TagRuleFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"T\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12*\n" +
+	"\x06select\x18\x06 \x01(\v2\x12.app.TagRuleSelectR\x06select\"T\n" +
 	"\x13TagRuleListResponse\x12\"\n" +
 	"\x05items\x18\x01 \x03(\v2\f.app.TagRuleR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"n\n" +
@@ -2293,17 +2234,16 @@ const file_app_tag_rule_svc_g_proto_rawDesc = "" +
 	"\x10TagRuleWatchItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\fR\x02id\x12\"\n" +
 	"\x05value\x18\x02 \x01(\v2\f.app.TagRuleR\x05value\x12\x1d\n" +
-	"\x06action\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06action2\xfc\x02\n" +
+	"\x06action\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06action2\xcb\x02\n" +
 	"\x0eTagRuleService\x12+\n" +
 	"\x03Add\x12\x16.app.TagRuleAddRequest\x1a\f.app.TagRule\x12+\n" +
 	"\x03Get\x12\x16.app.TagRuleGetRequest\x1a\f.app.TagRule\x12/\n" +
-	"\x05Patch\x12\x18.app.TagRulePatchRequest\x1a\f.app.TagRule\x12/\n" +
-	"\x05Apply\x12\x18.app.TagRuleApplyRequest\x1a\f.app.TagRule\x123\n" +
+	"\x05Patch\x12\x18.app.TagRulePatchRequest\x1a\f.app.TagRule\x123\n" +
 	"\x05Erase\x12\x0f.app.TagRuleRef\x1a\x19.app.TagRuleEraseResponse\x129\n" +
 	"\x04List\x12\x17.app.TagRuleListRequest\x1a\x18.app.TagRuleListResponse\x12>\n" +
 	"\x05Watch\x12\x18.app.TagRuleWatchRequest\x1a\x19.app.TagRuleWatchResponse0\x01B\x1cZ\x1agithub.com/lesomnus/cr/apib\beditionsp\xe8\a"
 
-var file_app_tag_rule_svc_g_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_app_tag_rule_svc_g_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_app_tag_rule_svc_g_proto_goTypes = []any{
 	(*TagRuleAddRequest)(nil),     // 0: app.TagRuleAddRequest
 	(*TagRuleGetRequest)(nil),     // 1: app.TagRuleGetRequest
@@ -2311,58 +2251,53 @@ var file_app_tag_rule_svc_g_proto_goTypes = []any{
 	(*TagRuleRefBySlug)(nil),      // 3: app.TagRuleRefBySlug
 	(*TagRuleSelect)(nil),         // 4: app.TagRuleSelect
 	(*TagRulePatchRequest)(nil),   // 5: app.TagRulePatchRequest
-	(*TagRuleApplyRequest)(nil),   // 6: app.TagRuleApplyRequest
-	(*TagRuleEraseResponse)(nil),  // 7: app.TagRuleEraseResponse
-	(*TagRuleListRequest)(nil),    // 8: app.TagRuleListRequest
-	(*TagRuleListResponse)(nil),   // 9: app.TagRuleListResponse
-	(*TagRuleFilter)(nil),         // 10: app.TagRuleFilter
-	(*TagRuleWatchRequest)(nil),   // 11: app.TagRuleWatchRequest
-	(*TagRuleWatchResponse)(nil),  // 12: app.TagRuleWatchResponse
-	(*TagRuleWatchItem)(nil),      // 13: app.TagRuleWatchItem
-	(*TenantRef)(nil),             // 14: app.TenantRef
-	(*timestamppb.Timestamp)(nil), // 15: google.protobuf.Timestamp
-	(*TenantSelect)(nil),          // 16: app.TenantSelect
-	(*patchpb.Patch)(nil),         // 17: patch.Patch
-	(*TagRule)(nil),               // 18: app.TagRule
+	(*TagRuleEraseResponse)(nil),  // 6: app.TagRuleEraseResponse
+	(*TagRuleListRequest)(nil),    // 7: app.TagRuleListRequest
+	(*TagRuleListResponse)(nil),   // 8: app.TagRuleListResponse
+	(*TagRuleFilter)(nil),         // 9: app.TagRuleFilter
+	(*TagRuleWatchRequest)(nil),   // 10: app.TagRuleWatchRequest
+	(*TagRuleWatchResponse)(nil),  // 11: app.TagRuleWatchResponse
+	(*TagRuleWatchItem)(nil),      // 12: app.TagRuleWatchItem
+	(*TenantRef)(nil),             // 13: app.TenantRef
+	(*timestamppb.Timestamp)(nil), // 14: google.protobuf.Timestamp
+	(*TenantSelect)(nil),          // 15: app.TenantSelect
+	(*TagRule)(nil),               // 16: app.TagRule
 }
 var file_app_tag_rule_svc_g_proto_depIdxs = []int32{
-	14, // 0: app.TagRuleAddRequest.tenant:type_name -> app.TenantRef
-	15, // 1: app.TagRuleAddRequest.date_created:type_name -> google.protobuf.Timestamp
+	13, // 0: app.TagRuleAddRequest.tenant:type_name -> app.TenantRef
+	14, // 1: app.TagRuleAddRequest.date_created:type_name -> google.protobuf.Timestamp
 	2,  // 2: app.TagRuleGetRequest.ref:type_name -> app.TagRuleRef
 	4,  // 3: app.TagRuleGetRequest.select:type_name -> app.TagRuleSelect
 	3,  // 4: app.TagRuleRef.slug:type_name -> app.TagRuleRefBySlug
-	14, // 5: app.TagRuleRefBySlug.tenant:type_name -> app.TenantRef
-	16, // 6: app.TagRuleSelect.tenant:type_name -> app.TenantSelect
+	13, // 5: app.TagRuleRefBySlug.tenant:type_name -> app.TenantRef
+	15, // 6: app.TagRuleSelect.tenant:type_name -> app.TenantSelect
 	2,  // 7: app.TagRulePatchRequest.ref:type_name -> app.TagRuleRef
-	15, // 8: app.TagRulePatchRequest.date_updated:type_name -> google.protobuf.Timestamp
-	2,  // 9: app.TagRuleApplyRequest.ref:type_name -> app.TagRuleRef
-	17, // 10: app.TagRuleApplyRequest.patch:type_name -> patch.Patch
-	10, // 11: app.TagRuleListRequest.filters:type_name -> app.TagRuleFilter
-	18, // 12: app.TagRuleListResponse.items:type_name -> app.TagRule
-	2,  // 13: app.TagRuleFilter.ref:type_name -> app.TagRuleRef
-	14, // 14: app.TagRuleFilter.tenant:type_name -> app.TenantRef
-	10, // 15: app.TagRuleWatchRequest.filters:type_name -> app.TagRuleFilter
-	13, // 16: app.TagRuleWatchResponse.items:type_name -> app.TagRuleWatchItem
-	18, // 17: app.TagRuleWatchItem.value:type_name -> app.TagRule
-	0,  // 18: app.TagRuleService.Add:input_type -> app.TagRuleAddRequest
-	1,  // 19: app.TagRuleService.Get:input_type -> app.TagRuleGetRequest
-	5,  // 20: app.TagRuleService.Patch:input_type -> app.TagRulePatchRequest
-	6,  // 21: app.TagRuleService.Apply:input_type -> app.TagRuleApplyRequest
-	2,  // 22: app.TagRuleService.Erase:input_type -> app.TagRuleRef
-	8,  // 23: app.TagRuleService.List:input_type -> app.TagRuleListRequest
-	11, // 24: app.TagRuleService.Watch:input_type -> app.TagRuleWatchRequest
-	18, // 25: app.TagRuleService.Add:output_type -> app.TagRule
-	18, // 26: app.TagRuleService.Get:output_type -> app.TagRule
-	18, // 27: app.TagRuleService.Patch:output_type -> app.TagRule
-	18, // 28: app.TagRuleService.Apply:output_type -> app.TagRule
-	7,  // 29: app.TagRuleService.Erase:output_type -> app.TagRuleEraseResponse
-	9,  // 30: app.TagRuleService.List:output_type -> app.TagRuleListResponse
-	12, // 31: app.TagRuleService.Watch:output_type -> app.TagRuleWatchResponse
-	25, // [25:32] is the sub-list for method output_type
-	18, // [18:25] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	14, // 8: app.TagRulePatchRequest.date_updated:type_name -> google.protobuf.Timestamp
+	9,  // 9: app.TagRuleListRequest.filters:type_name -> app.TagRuleFilter
+	4,  // 10: app.TagRuleListRequest.select:type_name -> app.TagRuleSelect
+	16, // 11: app.TagRuleListResponse.items:type_name -> app.TagRule
+	2,  // 12: app.TagRuleFilter.ref:type_name -> app.TagRuleRef
+	13, // 13: app.TagRuleFilter.tenant:type_name -> app.TenantRef
+	9,  // 14: app.TagRuleWatchRequest.filters:type_name -> app.TagRuleFilter
+	12, // 15: app.TagRuleWatchResponse.items:type_name -> app.TagRuleWatchItem
+	16, // 16: app.TagRuleWatchItem.value:type_name -> app.TagRule
+	0,  // 17: app.TagRuleService.Add:input_type -> app.TagRuleAddRequest
+	1,  // 18: app.TagRuleService.Get:input_type -> app.TagRuleGetRequest
+	5,  // 19: app.TagRuleService.Patch:input_type -> app.TagRulePatchRequest
+	2,  // 20: app.TagRuleService.Erase:input_type -> app.TagRuleRef
+	7,  // 21: app.TagRuleService.List:input_type -> app.TagRuleListRequest
+	10, // 22: app.TagRuleService.Watch:input_type -> app.TagRuleWatchRequest
+	16, // 23: app.TagRuleService.Add:output_type -> app.TagRule
+	16, // 24: app.TagRuleService.Get:output_type -> app.TagRule
+	16, // 25: app.TagRuleService.Patch:output_type -> app.TagRule
+	6,  // 26: app.TagRuleService.Erase:output_type -> app.TagRuleEraseResponse
+	8,  // 27: app.TagRuleService.List:output_type -> app.TagRuleListResponse
+	11, // 28: app.TagRuleService.Watch:output_type -> app.TagRuleWatchResponse
+	23, // [23:29] is the sub-list for method output_type
+	17, // [17:23] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_app_tag_rule_svc_g_proto_init() }
@@ -2382,7 +2317,7 @@ func file_app_tag_rule_svc_g_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_tag_rule_svc_g_proto_rawDesc), len(file_app_tag_rule_svc_g_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

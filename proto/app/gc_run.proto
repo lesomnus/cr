@@ -53,7 +53,7 @@ message GcRun {
 
   // Written by the collector and read here.
   option (orm.message) = {
-    rpc: {crud: true, add: {disabled: true}, patch: {disabled: true}, erase: {disabled: true}}
+    rpc: {get: {}}
     indexes: [
       {
         name: "page"

@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -125,11 +125,11 @@ func (_c *OrphanScanCreate) sqlSave(ctx context.Context) (*OrphanScan, error) {
 func (_c *OrphanScanCreate) createSpec() (*OrphanScan, *sqlgraph.CreateSpec) {
 	var (
 		_node = &OrphanScan{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(orphanscan.Table, sqlgraph.NewFieldSpec(orphanscan.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entorphanscan.Table, sqlgraph.NewFieldSpec(entorphanscan.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &OrphanScan{config: _c.config}
-		_spec.Returning = orphanscan.Columns
+		_spec.Returning = entorphanscan.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -144,15 +144,15 @@ func (_c *OrphanScanCreate) createSpec() (*OrphanScan, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(orphanscan.FieldRepo, field.TypeString, value)
+		_spec.SetField(entorphanscan.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Cursor(); ok {
-		_spec.SetField(orphanscan.FieldCursor, field.TypeString, value)
+		_spec.SetField(entorphanscan.FieldCursor, field.TypeString, value)
 		_node.Cursor = value
 	}
 	if value, ok := _c.mutation.Complete(); ok {
-		_spec.SetField(orphanscan.FieldComplete, field.TypeBool, value)
+		_spec.SetField(entorphanscan.FieldComplete, field.TypeBool, value)
 		_node.Complete = value
 	}
 	return _node, _spec

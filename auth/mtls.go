@@ -13,7 +13,7 @@ import (
 // # The listener verified it; this names it
 //
 // Which certificates are good is the TLS handshake's to say, against the
-// listener's `client_ca_file`, before a request exists: a certificate that
+// listener's `client_ca`, before a request exists: a certificate that
 // does not verify is a connection that was never made. What is left by the
 // time a request reaches the guard is a certificate that verified, and the
 // question of who that is -- which is what a provider answers, and what a

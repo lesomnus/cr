@@ -5,11 +5,12 @@ package ent
 import (
 	"context"
 
-	"github.com/lesomnus/cr/internal/ent/gcrun"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
 )
 
 // GcRunDelete is the builder for deleting a GcRun entity.
@@ -40,7 +41,7 @@ func (_d *GcRunDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *GcRunDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(gcrun.Table, sqlgraph.NewFieldSpec(gcrun.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entgcrun.Table, sqlgraph.NewFieldSpec(entgcrun.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -74,7 +75,7 @@ func (_d *GcRunDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{gcrun.Label}
+		return &NotFoundError{entgcrun.Label}
 	default:
 		return nil
 	}

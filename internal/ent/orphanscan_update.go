@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -95,7 +95,7 @@ func (_u *OrphanScanUpdate) Modify(modifiers ...func(u *sql.UpdateBuilder)) *Orp
 }
 
 func (_u *OrphanScanUpdate) sqlSave(ctx context.Context) (_node int, err error) {
-	_spec := sqlgraph.NewUpdateSpec(orphanscan.Table, orphanscan.Columns, sqlgraph.NewFieldSpec(orphanscan.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entorphanscan.Table, entorphanscan.Columns, sqlgraph.NewFieldSpec(entorphanscan.FieldId, field.TypeUuid))
 	if ps := _u.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -104,21 +104,21 @@ func (_u *OrphanScanUpdate) sqlSave(ctx context.Context) (_node int, err error) 
 		}
 	}
 	if value, ok := _u.mutation.Cursor(); ok {
-		_spec.SetField(orphanscan.FieldCursor, field.TypeString, value)
+		_spec.SetField(entorphanscan.FieldCursor, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphanscan.FieldCursor); ok {
-		_spec.SetField(orphanscan.FieldCursor, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entorphanscan.FieldCursor); ok {
+		_spec.SetField(entorphanscan.FieldCursor, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Complete(); ok {
-		_spec.SetField(orphanscan.FieldComplete, field.TypeBool, value)
+		_spec.SetField(entorphanscan.FieldComplete, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphanscan.FieldComplete); ok {
-		_spec.SetField(orphanscan.FieldComplete, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entorphanscan.FieldComplete); ok {
+		_spec.SetField(entorphanscan.FieldComplete, field.TypeBool, e)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{orphanscan.Label}
+			err = &NotFoundError{entorphanscan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}
@@ -217,7 +217,7 @@ func (_u *OrphanScanUpdateOne) Modify(modifiers ...func(u *sql.UpdateBuilder)) *
 }
 
 func (_u *OrphanScanUpdateOne) sqlSave(ctx context.Context) (_node *OrphanScan, err error) {
-	_spec := sqlgraph.NewUpdateSpec(orphanscan.Table, orphanscan.Columns, sqlgraph.NewFieldSpec(orphanscan.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewUpdateSpec(entorphanscan.Table, entorphanscan.Columns, sqlgraph.NewFieldSpec(entorphanscan.FieldId, field.TypeUuid))
 	id, ok := _u.mutation.Id()
 	if !ok {
 		return nil, &ValidationError{Name: "id", err: errors.New(`ent: missing "OrphanScan.id" for update`)}
@@ -225,12 +225,12 @@ func (_u *OrphanScanUpdateOne) sqlSave(ctx context.Context) (_node *OrphanScan, 
 	_spec.Node.Id.Value = id
 	if fields := _u.fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, orphanscan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entorphanscan.FieldId)
 		for _, f := range fields {
-			if !orphanscan.ValidColumn(f) {
+			if !entorphanscan.ValidColumn(f) {
 				return nil, &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 			}
-			if f != orphanscan.FieldId {
+			if f != entorphanscan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, f)
 			}
 		}
@@ -243,16 +243,16 @@ func (_u *OrphanScanUpdateOne) sqlSave(ctx context.Context) (_node *OrphanScan, 
 		}
 	}
 	if value, ok := _u.mutation.Cursor(); ok {
-		_spec.SetField(orphanscan.FieldCursor, field.TypeString, value)
+		_spec.SetField(entorphanscan.FieldCursor, field.TypeString, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphanscan.FieldCursor); ok {
-		_spec.SetField(orphanscan.FieldCursor, field.TypeString, e)
+	if e, ok := _u.mutation.FieldExpr(entorphanscan.FieldCursor); ok {
+		_spec.SetField(entorphanscan.FieldCursor, field.TypeString, e)
 	}
 	if value, ok := _u.mutation.Complete(); ok {
-		_spec.SetField(orphanscan.FieldComplete, field.TypeBool, value)
+		_spec.SetField(entorphanscan.FieldComplete, field.TypeBool, value)
 	}
-	if e, ok := _u.mutation.FieldExpr(orphanscan.FieldComplete); ok {
-		_spec.SetField(orphanscan.FieldComplete, field.TypeBool, e)
+	if e, ok := _u.mutation.FieldExpr(entorphanscan.FieldComplete); ok {
+		_spec.SetField(entorphanscan.FieldComplete, field.TypeBool, e)
 	}
 	_spec.AddModifiers(_u.modifiers...)
 	_node = &OrphanScan{config: _u.config}
@@ -260,7 +260,7 @@ func (_u *OrphanScanUpdateOne) sqlSave(ctx context.Context) (_node *OrphanScan, 
 	_spec.ScanValues = _node.scanValues
 	if err = sqlgraph.UpdateNode(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
-			err = &NotFoundError{orphanscan.Label}
+			err = &NotFoundError{entorphanscan.Label}
 		} else if sqlgraph.IsConstraintError(err) {
 			err = &ConstraintError{msg: err.Error(), wrap: err}
 		}

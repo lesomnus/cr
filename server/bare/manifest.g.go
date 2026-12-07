@@ -7,11 +7,14 @@ import (
 	context "context"
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
-	manifest "github.com/lesomnus/cr/internal/ent/manifest"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
 	entuuid "github.com/protobuf-orm/protoc-gen-orm-ent/runtime/entuuid"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+)
+
+import (
+	entManifest "github.com/lesomnus/cr/internal/ent/manifest"
 )
 
 type ManifestServiceServer struct {
@@ -24,11 +27,14 @@ type ManifestServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewManifestServiceServer(db *ent.Client, opts ...Option) api.ManifestServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return ManifestServiceServer{Store: s.Store}
 }
@@ -60,7 +66,7 @@ func ManifestNarrow(ctx context.Context, scope Scope, p predicate.Manifest) (pre
 	case 1:
 		return ps[0], nil
 	default:
-		return manifest.And(ps...), nil
+		return entManifest.And(ps...), nil
 	}
 }
 
@@ -80,7 +86,9 @@ func (s ManifestServiceServer) Get(ctx context.Context, req *api.ManifestGetRequ
 	}
 
 	q := s.Db.Manifest.Query().Where(p)
-	ManifestSelectInit(q, req.GetSelect())
+	if err := ManifestSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -93,63 +101,71 @@ func (s ManifestServiceServer) Get(ctx context.Context, req *api.ManifestGetRequ
 }
 
 func selectManifestKey(q *ent.ManifestQuery) {
-	q.Select(manifest.FieldId)
+	q.Select(entManifest.FieldId)
 }
 
 func ManifestSelectedFields(m *api.ManifestSelect) []string {
 	if m.GetAll() {
-		return manifest.Columns
+		return entManifest.Columns
 	}
 
-	vs := make([]string, 0, len(manifest.Columns))
+	vs := make([]string, 0, len(entManifest.Columns))
 	{
-		vs = append(vs, manifest.FieldId)
+		vs = append(vs, entManifest.FieldId)
 	}
 	if m.GetRepo() {
-		vs = append(vs, manifest.FieldRepo)
+		vs = append(vs, entManifest.FieldRepo)
 	}
 	if m.GetDigest() {
-		vs = append(vs, manifest.FieldDigest)
+		vs = append(vs, entManifest.FieldDigest)
 	}
 	if m.GetMediaType() {
-		vs = append(vs, manifest.FieldMediaType)
+		vs = append(vs, entManifest.FieldMediaType)
 	}
 	if m.GetArtifactType() {
-		vs = append(vs, manifest.FieldArtifactType)
+		vs = append(vs, entManifest.FieldArtifactType)
 	}
 	if m.GetSubject() {
-		vs = append(vs, manifest.FieldSubject)
+		vs = append(vs, entManifest.FieldSubject)
 	}
 	if m.GetSize() {
-		vs = append(vs, manifest.FieldSize)
+		vs = append(vs, entManifest.FieldSize)
 	}
 	if m.GetAnnotations() {
-		vs = append(vs, manifest.FieldAnnotations)
+		vs = append(vs, entManifest.FieldAnnotations)
 	}
 	if m.GetDatePulled() {
-		vs = append(vs, manifest.FieldDatePulled)
+		vs = append(vs, entManifest.FieldDatePulled)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, manifest.FieldDateUpdated)
+		vs = append(vs, entManifest.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, manifest.FieldDateCreated)
+		vs = append(vs, entManifest.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func ManifestSelect(q *ent.ManifestQuery, m *api.ManifestSelect) {
+// ManifestSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func ManifestSelect(ctx context.Context, scope Scope, q *ent.ManifestQuery, m *api.ManifestSelect) error {
 	if !m.GetAll() {
 		fields := ManifestSelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func ManifestSelectInit(q *ent.ManifestQuery, m *api.ManifestSelect) {
+// ManifestSelectInit is [ManifestSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func ManifestSelectInit(ctx context.Context, scope Scope, q *ent.ManifestQuery, m *api.ManifestSelect) error {
 	if m != nil {
-		ManifestSelect(q, m)
+		return ManifestSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func ManifestPick(req *api.ManifestRef) (predicate.Manifest, error) {
@@ -158,14 +174,14 @@ func ManifestPick(req *api.ManifestRef) (predicate.Manifest, error) {
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return manifest.IdEQ(v), nil
+			return entManifest.IdEQ(v), nil
 		}
 	case api.ManifestRef_ByDigest_case:
 		k := req.GetByDigest()
 		ps := make([]predicate.Manifest, 0, 2)
-		ps = append(ps, manifest.RepoEQ(k.GetRepo()))
-		ps = append(ps, manifest.DigestEQ(k.GetDigest()))
-		return manifest.And(ps...), nil
+		ps = append(ps, entManifest.RepoEQ(k.GetRepo()))
+		ps = append(ps, entManifest.DigestEQ(k.GetDigest()))
+		return entManifest.And(ps...), nil
 	case api.ManifestRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: Manifest")
 	default:

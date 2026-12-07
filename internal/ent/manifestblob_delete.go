@@ -5,11 +5,12 @@ package ent
 import (
 	"context"
 
-	"github.com/lesomnus/cr/internal/ent/manifestblob"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
+
+	entmanifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
 )
 
 // ManifestBlobDelete is the builder for deleting a ManifestBlob entity.
@@ -40,7 +41,7 @@ func (_d *ManifestBlobDelete) ExecX(ctx context.Context) int {
 }
 
 func (_d *ManifestBlobDelete) sqlExec(ctx context.Context) (int, error) {
-	_spec := sqlgraph.NewDeleteSpec(manifestblob.Table, sqlgraph.NewFieldSpec(manifestblob.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewDeleteSpec(entmanifestblob.Table, sqlgraph.NewFieldSpec(entmanifestblob.FieldId, field.TypeUuid))
 	if ps := _d.mutation.Predicates(); len(ps) > 0 {
 		_spec.Predicate = func(selector *sql.Selector) {
 			for i := range ps {
@@ -74,7 +75,7 @@ func (_d *ManifestBlobDeleteOne) Exec(ctx context.Context) error {
 	case err != nil:
 		return err
 	case n == 0:
-		return &NotFoundError{manifestblob.Label}
+		return &NotFoundError{entmanifestblob.Label}
 	default:
 		return nil
 	}

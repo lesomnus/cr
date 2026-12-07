@@ -8,7 +8,7 @@ import (
 	"math"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -20,7 +20,7 @@ import (
 type OrphanScanQuery struct {
 	config
 	ctx        *QueryContext
-	order      []orphanscan.OrderOption
+	order      []entorphanscan.OrderOption
 	inters     []Interceptor
 	predicates []predicate.OrphanScan
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *OrphanScanQuery) Unique(unique bool) *OrphanScanQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *OrphanScanQuery) Order(o ...orphanscan.OrderOption) *OrphanScanQuery {
+func (_q *OrphanScanQuery) Order(o ...entorphanscan.OrderOption) *OrphanScanQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *OrphanScanQuery) First(ctx context.Context) (*OrphanScan, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{orphanscan.Label}
+		return nil, &NotFoundError{entorphanscan.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *OrphanScanQuery) FirstId(ctx context.Context) (id uuid.UUID, err error
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{orphanscan.Label}
+		err = &NotFoundError{entorphanscan.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *OrphanScanQuery) Only(ctx context.Context) (*OrphanScan, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{orphanscan.Label}
+		return nil, &NotFoundError{entorphanscan.Label}
 	default:
-		return nil, &NotSingularError{orphanscan.Label}
+		return nil, &NotSingularError{entorphanscan.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *OrphanScanQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error)
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{orphanscan.Label}
+		err = &NotFoundError{entorphanscan.Label}
 	default:
-		err = &NotSingularError{orphanscan.Label}
+		err = &NotSingularError{entorphanscan.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *OrphanScanQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error)
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(orphanscan.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entorphanscan.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *OrphanScanQuery) Clone() *OrphanScanQuery {
 	return &OrphanScanQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]orphanscan.OrderOption{}, _q.order...),
+		order:      append([]entorphanscan.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.OrphanScan{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *OrphanScanQuery) Clone() *OrphanScanQuery {
 //	}
 //
 //	client.OrphanScan.Query().
-//		GroupBy(orphanscan.FieldRepo).
+//		GroupBy(entorphanscan.FieldRepo).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *OrphanScanQuery) GroupBy(field string, fields ...string) *OrphanScanGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &OrphanScanGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = orphanscan.Label
+	grbuild.label = entorphanscan.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *OrphanScanQuery) GroupBy(field string, fields ...string) *OrphanScanGr
 //	}
 //
 //	client.OrphanScan.Query().
-//		Select(orphanscan.FieldRepo).
+//		Select(entorphanscan.FieldRepo).
 //		Scan(ctx, &v)
 func (_q *OrphanScanQuery) Select(fields ...string) *OrphanScanSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &OrphanScanSelect{OrphanScanQuery: _q}
-	sbuild.label = orphanscan.Label
+	sbuild.label = entorphanscan.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *OrphanScanQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !orphanscan.ValidColumn(f) {
+		if !entorphanscan.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *OrphanScanQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *OrphanScanQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(orphanscan.Table, orphanscan.Columns, sqlgraph.NewFieldSpec(orphanscan.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entorphanscan.Table, entorphanscan.Columns, sqlgraph.NewFieldSpec(entorphanscan.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *OrphanScanQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, orphanscan.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entorphanscan.FieldId)
 		for i := range fields {
-			if fields[i] != orphanscan.FieldId {
+			if fields[i] != entorphanscan.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *OrphanScanQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *OrphanScanQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(orphanscan.Table)
+	t1 := builder.Table(entorphanscan.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = orphanscan.Columns
+		columns = entorphanscan.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

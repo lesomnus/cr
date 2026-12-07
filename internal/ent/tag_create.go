@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/tag"
+	enttag "github.com/lesomnus/cr/internal/ent/tag"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -191,11 +191,11 @@ func (_c *TagCreate) sqlSave(ctx context.Context) (*Tag, error) {
 func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Tag{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(tag.Table, sqlgraph.NewFieldSpec(tag.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(enttag.Table, sqlgraph.NewFieldSpec(enttag.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &Tag{config: _c.config}
-		_spec.Returning = tag.Columns
+		_spec.Returning = enttag.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -210,35 +210,35 @@ func (_c *TagCreate) createSpec() (*Tag, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Name(); ok {
-		_spec.SetField(tag.FieldName, field.TypeString, value)
+		_spec.SetField(enttag.FieldName, field.TypeString, value)
 		_node.Name = value
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(tag.FieldRepo, field.TypeString, value)
+		_spec.SetField(enttag.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Digest(); ok {
-		_spec.SetField(tag.FieldDigest, field.TypeString, value)
+		_spec.SetField(enttag.FieldDigest, field.TypeString, value)
 		_node.Digest = value
 	}
 	if value, ok := _c.mutation.DateMoved(); ok {
-		_spec.SetField(tag.FieldDateMoved, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateMoved, field.TypeTime, value)
 		_node.DateMoved = value
 	}
 	if value, ok := _c.mutation.DatePulled(); ok {
-		_spec.SetField(tag.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDatePulled, field.TypeTime, value)
 		_node.DatePulled = &value
 	}
 	if value, ok := _c.mutation.DateChecked(); ok {
-		_spec.SetField(tag.FieldDateChecked, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateChecked, field.TypeTime, value)
 		_node.DateChecked = &value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(tag.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(tag.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(enttag.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

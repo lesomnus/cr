@@ -8,15 +8,14 @@ import type { Repository, RepositorySchema } from "./repository_pb.js";
 import { file_app_repository } from "./repository_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Patch } from "../patch/patch_pb.js";
-import { file_patch_patch } from "../patch/patch_pb.js";
+import { file_orm } from "../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/repository_svc.g.proto.
  */
 export const file_app_repository_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChphcHAvcmVwb3NpdG9yeV9zdmMuZy5wcm90bxIDYXBwIl4KFFJlcG9zaXRvcnlHZXRSZXF1ZXN0Eh8KA3JlZhgBIAEoCzISLmFwcC5SZXBvc2l0b3J5UmVmEiUKBnNlbGVjdBgCIAEoCzIVLmFwcC5SZXBvc2l0b3J5U2VsZWN0IlMKDVJlcG9zaXRvcnlSZWYSDAoCaWQYASABKAxIABItCgdieV9uYW1lGAUgASgLMhouYXBwLlJlcG9zaXRvcnlSZWZCeUJ5TmFtZUgAQgUKA2tleSIlChVSZXBvc2l0b3J5UmVmQnlCeU5hbWUSDAoEbmFtZRgFIAEoCSJnChBSZXBvc2l0b3J5U2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRuYW1lGAUgASgIEgwKBGRlc2MYBiABKAgSFAoMZGF0ZV91cGRhdGVkGA0gASgIEhQKDGRhdGVfY3JlYXRlZBgPIAEoCCKVAQoWUmVwb3NpdG9yeVBhdGNoUmVxdWVzdBIfCgNyZWYYASABKAsyEi5hcHAuUmVwb3NpdG9yeVJlZhIMCgRkZXNjGAwgASgJEjAKDGRhdGVfdXBkYXRlZBgaIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoSZGF0ZV91cGRhdGVkX2ZvcmNlGBsgASgIIlYKFlJlcG9zaXRvcnlBcHBseVJlcXVlc3QSHwoDcmVmGAEgASgLMhIuYXBwLlJlcG9zaXRvcnlSZWYSGwoFcGF0Y2gYAiABKAsyDC5wYXRjaC5QYXRjaCKCAQoVUmVwb3NpdG9yeUxpc3RSZXF1ZXN0EiYKB2ZpbHRlcnMYASADKAsyFS5hcHAuUmVwb3NpdG9yeUZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAIiTQoWUmVwb3NpdG9yeUxpc3RSZXNwb25zZRIeCgVpdGVtcxgBIAMoCzIPLmFwcC5SZXBvc2l0b3J5EhMKBG5leHQYAiABKAlCBaoBAggCIkEKEFJlcG9zaXRvcnlGaWx0ZXISHwoDcmVmGAEgASgLMhIuYXBwLlJlcG9zaXRvcnlSZWYSDAoEbmFtZRgCIAEoCSJeChZSZXBvc2l0b3J5V2F0Y2hSZXF1ZXN0EiYKB2ZpbHRlcnMYASADKAsyFS5hcHAuUmVwb3NpdG9yeUZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiJCChdSZXBvc2l0b3J5V2F0Y2hSZXNwb25zZRInCgVpdGVtcxgBIAMoCzIYLmFwcC5SZXBvc2l0b3J5V2F0Y2hJdGVtIlgKE1JlcG9zaXRvcnlXYXRjaEl0ZW0SCgoCaWQYASABKAwSHgoFdmFsdWUYAiABKAsyDy5hcHAuUmVwb3NpdG9yeRIVCgZhY3Rpb24YAyABKAlCBaoBAggCMrsCChFSZXBvc2l0b3J5U2VydmljZRIxCgNHZXQSGS5hcHAuUmVwb3NpdG9yeUdldFJlcXVlc3QaDy5hcHAuUmVwb3NpdG9yeRI1CgVQYXRjaBIbLmFwcC5SZXBvc2l0b3J5UGF0Y2hSZXF1ZXN0Gg8uYXBwLlJlcG9zaXRvcnkSNQoFQXBwbHkSGy5hcHAuUmVwb3NpdG9yeUFwcGx5UmVxdWVzdBoPLmFwcC5SZXBvc2l0b3J5Ej8KBExpc3QSGi5hcHAuUmVwb3NpdG9yeUxpc3RSZXF1ZXN0GhsuYXBwLlJlcG9zaXRvcnlMaXN0UmVzcG9uc2USRAoFV2F0Y2gSGy5hcHAuUmVwb3NpdG9yeVdhdGNoUmVxdWVzdBocLmFwcC5SZXBvc2l0b3J5V2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_repository, file_google_protobuf_timestamp, file_patch_patch]);
+  fileDesc("ChphcHAvcmVwb3NpdG9yeV9zdmMuZy5wcm90bxIDYXBwIl4KFFJlcG9zaXRvcnlHZXRSZXF1ZXN0Eh8KA3JlZhgBIAEoCzISLmFwcC5SZXBvc2l0b3J5UmVmEiUKBnNlbGVjdBgCIAEoCzIVLmFwcC5SZXBvc2l0b3J5U2VsZWN0IlsKDVJlcG9zaXRvcnlSZWYSFAoCaWQYASABKAxCBuqCFgIQQEgAEi0KB2J5X25hbWUYBSABKAsyGi5hcHAuUmVwb3NpdG9yeVJlZkJ5QnlOYW1lSABCBQoDa2V5IiUKFVJlcG9zaXRvcnlSZWZCeUJ5TmFtZRIMCgRuYW1lGAUgASgJImcKEFJlcG9zaXRvcnlTZWxlY3QSCwoDYWxsGAEgASgIEgwKBG5hbWUYBSABKAgSDAoEZGVzYxgGIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIpUBChZSZXBvc2l0b3J5UGF0Y2hSZXF1ZXN0Eh8KA3JlZhgBIAEoCzISLmFwcC5SZXBvc2l0b3J5UmVmEgwKBGRlc2MYDCABKAkSMAoMZGF0ZV91cGRhdGVkGBogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIaChJkYXRlX3VwZGF0ZWRfZm9yY2UYGyABKAgiqQEKFVJlcG9zaXRvcnlMaXN0UmVxdWVzdBImCgdmaWx0ZXJzGAEgAygLMhUuYXBwLlJlcG9zaXRvcnlGaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCEiUKBnNlbGVjdBgGIAEoCzIVLmFwcC5SZXBvc2l0b3J5U2VsZWN0Ik0KFlJlcG9zaXRvcnlMaXN0UmVzcG9uc2USHgoFaXRlbXMYASADKAsyDy5hcHAuUmVwb3NpdG9yeRITCgRuZXh0GAIgASgJQgWqAQIIAiJBChBSZXBvc2l0b3J5RmlsdGVyEh8KA3JlZhgBIAEoCzISLmFwcC5SZXBvc2l0b3J5UmVmEgwKBG5hbWUYAiABKAkiXgoWUmVwb3NpdG9yeVdhdGNoUmVxdWVzdBImCgdmaWx0ZXJzGAEgAygLMhUuYXBwLlJlcG9zaXRvcnlGaWx0ZXISHAoNc2tpcF9zbmFwc2hvdBgCIAEoCEIFqgECCAIiQgoXUmVwb3NpdG9yeVdhdGNoUmVzcG9uc2USJwoFaXRlbXMYASADKAsyGC5hcHAuUmVwb3NpdG9yeVdhdGNoSXRlbSJYChNSZXBvc2l0b3J5V2F0Y2hJdGVtEgoKAmlkGAEgASgMEh4KBXZhbHVlGAIgASgLMg8uYXBwLlJlcG9zaXRvcnkSFQoGYWN0aW9uGAMgASgJQgWqAQIIAjKEAgoRUmVwb3NpdG9yeVNlcnZpY2USMQoDR2V0EhkuYXBwLlJlcG9zaXRvcnlHZXRSZXF1ZXN0Gg8uYXBwLlJlcG9zaXRvcnkSNQoFUGF0Y2gSGy5hcHAuUmVwb3NpdG9yeVBhdGNoUmVxdWVzdBoPLmFwcC5SZXBvc2l0b3J5Ej8KBExpc3QSGi5hcHAuUmVwb3NpdG9yeUxpc3RSZXF1ZXN0GhsuYXBwLlJlcG9zaXRvcnlMaXN0UmVzcG9uc2USRAoFV2F0Y2gSGy5hcHAuUmVwb3NpdG9yeVdhdGNoUmVxdWVzdBocLmFwcC5SZXBvc2l0b3J5V2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_repository, file_google_protobuf_timestamp, file_orm]);
 
 /**
  * @generated from message app.RepositoryGetRequest
@@ -170,28 +169,6 @@ export const RepositoryPatchRequestSchema: GenMessage<RepositoryPatchRequest> = 
   messageDesc(file_app_repository_svc_g, 4);
 
 /**
- * @generated from message app.RepositoryApplyRequest
- */
-export type RepositoryApplyRequest = Message<"app.RepositoryApplyRequest"> & {
-  /**
-   * @generated from field: app.RepositoryRef ref = 1;
-   */
-  ref?: RepositoryRef | undefined;
-
-  /**
-   * @generated from field: patch.Patch patch = 2;
-   */
-  patch?: Patch | undefined;
-};
-
-/**
- * Describes the message app.RepositoryApplyRequest.
- * Use `create(RepositoryApplyRequestSchema)` to create a new message.
- */
-export const RepositoryApplyRequestSchema: GenMessage<RepositoryApplyRequest> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 5);
-
-/**
  * @generated from message app.RepositoryListRequest
  */
 export type RepositoryListRequest = Message<"app.RepositoryListRequest"> & {
@@ -231,6 +208,20 @@ export type RepositoryListRequest = Message<"app.RepositoryListRequest"> & {
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.RepositorySelect select = 6;
+   */
+  select?: RepositorySelect | undefined;
 };
 
 /**
@@ -238,7 +229,7 @@ export type RepositoryListRequest = Message<"app.RepositoryListRequest"> & {
  * Use `create(RepositoryListRequestSchema)` to create a new message.
  */
 export const RepositoryListRequestSchema: GenMessage<RepositoryListRequest> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 6);
+  messageDesc(file_app_repository_svc_g, 5);
 
 /**
  * @generated from message app.RepositoryListResponse
@@ -268,7 +259,7 @@ export type RepositoryListResponse = Message<"app.RepositoryListResponse"> & {
  * Use `create(RepositoryListResponseSchema)` to create a new message.
  */
 export const RepositoryListResponseSchema: GenMessage<RepositoryListResponse> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 7);
+  messageDesc(file_app_repository_svc_g, 6);
 
 /**
  * @generated from message app.RepositoryFilter
@@ -290,20 +281,22 @@ export type RepositoryFilter = Message<"app.RepositoryFilter"> & {
  * Use `create(RepositoryFilterSchema)` to create a new message.
  */
 export const RepositoryFilterSchema: GenMessage<RepositoryFilter> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 8);
+  messageDesc(file_app_repository_svc_g, 7);
 
 /**
  * @generated from message app.RepositoryWatchRequest
  */
 export type RepositoryWatchRequest = Message<"app.RepositoryWatchRequest"> & {
   /**
-   * Which rows to watch, in the same words List takes them: what is watched is
-   * what that list would answer with, now and afterwards.
+   * Which rows to watch, each named by its filter's ref. A filter that names
+   * no row is refused, though List takes it: what a stream is about is the
+   * rows its filters name, resolved once when it opens, and not what a List
+   * of the same filters would answer later. The first message is that List's
+   * answer now.
    *
-   * Required, and bounded the way a List is -- for a heavier reason. A list
-   * runs its filters once; a watch runs them again for every write that touches
-   * the entity, for as long as the stream is open. A watch with no filters is
-   * the whole table, forever, which is the one shape that has no cap at all.
+   * Required, and bounded as a List's filters are. A watch with no filters
+   * would be the whole table, forever, which is the one shape that has no cap
+   * at all.
    *
    * @generated from field: repeated app.RepositoryFilter filters = 1;
    */
@@ -326,7 +319,7 @@ export type RepositoryWatchRequest = Message<"app.RepositoryWatchRequest"> & {
  * Use `create(RepositoryWatchRequestSchema)` to create a new message.
  */
 export const RepositoryWatchRequestSchema: GenMessage<RepositoryWatchRequest> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 9);
+  messageDesc(file_app_repository_svc_g, 8);
 
 /**
  * @generated from message app.RepositoryWatchResponse
@@ -345,7 +338,7 @@ export type RepositoryWatchResponse = Message<"app.RepositoryWatchResponse"> & {
  * Use `create(RepositoryWatchResponseSchema)` to create a new message.
  */
 export const RepositoryWatchResponseSchema: GenMessage<RepositoryWatchResponse> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 10);
+  messageDesc(file_app_repository_svc_g, 9);
 
 /**
  * @generated from message app.RepositoryWatchItem
@@ -360,7 +353,7 @@ export type RepositoryWatchItem = Message<"app.RepositoryWatchItem"> & {
 
   /**
    * The row as it is now, and **absent when it is no longer one this caller may
-   * see**: erased, or moved out of the filters this stream named.
+   * see** as a write to it left it: erased, or out of this caller's sight.
    *
    * Absence is the whole of how a removal is said. There is no flag for it, and
    * there is deliberately no way to tell those two apart -- a stream that
@@ -368,7 +361,8 @@ export type RepositoryWatchItem = Message<"app.RepositoryWatchItem"> & {
    * about rows that stopped being theirs, which is the thing the wall is for.
    *
    * It is only ever said about a row this stream has already carried. One that
-   * never matched is not news.
+   * never matched is not news. And only of a row a write touched: a row that
+   * left this caller's sight because what they may see changed is not said.
    *
    * @generated from field: app.Repository value = 2;
    */
@@ -392,7 +386,7 @@ export type RepositoryWatchItem = Message<"app.RepositoryWatchItem"> & {
  * Use `create(RepositoryWatchItemSchema)` to create a new message.
  */
 export const RepositoryWatchItemSchema: GenMessage<RepositoryWatchItem> = /*@__PURE__*/
-  messageDesc(file_app_repository_svc_g, 11);
+  messageDesc(file_app_repository_svc_g, 10);
 
 /**
  * @generated from service app.RepositoryService
@@ -419,16 +413,6 @@ export const RepositoryService: GenService<{
     output: typeof RepositorySchema;
   },
   /**
-   * Apply applies a patch document to an existing Repository
-   *
-   * @generated from rpc app.RepositoryService.Apply
-   */
-  apply: {
-    methodKind: "unary";
-    input: typeof RepositoryApplyRequestSchema;
-    output: typeof RepositorySchema;
-  },
-  /**
    * List reads Repositorys a page at a time.
    *
    * @generated from rpc app.RepositoryService.List
@@ -441,15 +425,23 @@ export const RepositoryService: GenService<{
   /**
    * Watch the Repositorys this caller may see, as they are now and as they change.
    *
-   * What arrives is **state and never a delta**, so a client converges rather
-   * than replays: it keeps what it was last told about a row and replaces it.
-   * An event it did not receive is one it does not need, since the next one
-   * about that row carries the whole of it.
+   * What arrives is **state and never a delta**: an item is the whole of a row
+   * as this caller's Get reads it when the item is sent, and a client replaces
+   * what it held of that row. An item is sent when a write touches a row the
+   * stream is about, so a row erased, or taken out of this caller's sight by a
+   * write, arrives with no value. A row that leaves this caller's sight with no
+   * write to it -- what they may see changed, not the row -- is not said, and a
+   * client goes on holding it for as long as the stream is open.
+   *
+   * A stream that cannot keep up is ended, and is not let skip: an open stream
+   * has missed nothing. One that ended has, and asking again is how it is put
+   * right, since the first message of the new one is everything that matches
+   * then; a row that stopped matching in between is in no message of either.
    *
    * The first message is everything that matches right now, so a client does
    * not have to List first and race the subscription. A row may arrive twice --
    * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless for the same reason.
+   * being read -- and that is harmless, since each is the whole row.
    *
    * @generated from rpc app.RepositoryService.Watch
    */

@@ -6,13 +6,14 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { Tag, TagSchema } from "./tag_pb.js";
 import { file_app_tag } from "./tag_pb.js";
+import { file_orm } from "../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/tag_svc.g.proto.
  */
 export const file_app_tag_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChNhcHAvdGFnX3N2Yy5nLnByb3RvEgNhcHAiSQoNVGFnR2V0UmVxdWVzdBIYCgNyZWYYASABKAsyCy5hcHAuVGFnUmVmEh4KBnNlbGVjdBgCIAEoCzIOLmFwcC5UYWdTZWxlY3QiRQoGVGFnUmVmEgwKAmlkGAEgASgMSAASJgoHYnlfbmFtZRgIIAEoCzITLmFwcC5UYWdSZWZCeUJ5TmFtZUgAQgUKA2tleSIsCg5UYWdSZWZCeUJ5TmFtZRIMCgRyZXBvGAggASgJEgwKBG5hbWUYBSABKAkirwEKCVRhZ1NlbGVjdBILCgNhbGwYASABKAgSDAoEbmFtZRgFIAEoCBIMCgRyZXBvGAggASgIEg4KBmRpZ2VzdBgJIAEoCBISCgpkYXRlX21vdmVkGAogASgIEhMKC2RhdGVfcHVsbGVkGAsgASgIEhQKDGRhdGVfY2hlY2tlZBgMIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIInQKDlRhZ0xpc3RSZXF1ZXN0Eh8KB2ZpbHRlcnMYASADKAsyDi5hcHAuVGFnRmlsdGVyEhMKBHNpemUYAiABKAVCBaoBAggCEhQKBWFmdGVyGAMgASgJQgWqAQIIAhIWCgdyZXZlcnNlGAQgASgIQgWqAQIIAiI/Cg9UYWdMaXN0UmVzcG9uc2USFwoFaXRlbXMYASADKAsyCC5hcHAuVGFnEhMKBG5leHQYAiABKAlCBaoBAggCIkMKCVRhZ0ZpbHRlchIYCgNyZWYYASABKAsyCy5hcHAuVGFnUmVmEgwKBHJlcG8YAiABKAkSDgoGZGlnZXN0GAMgASgJIlAKD1RhZ1dhdGNoUmVxdWVzdBIfCgdmaWx0ZXJzGAEgAygLMg4uYXBwLlRhZ0ZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI0ChBUYWdXYXRjaFJlc3BvbnNlEiAKBWl0ZW1zGAEgAygLMhEuYXBwLlRhZ1dhdGNoSXRlbSJKCgxUYWdXYXRjaEl0ZW0SCgoCaWQYASABKAwSFwoFdmFsdWUYAiABKAsyCC5hcHAuVGFnEhUKBmFjdGlvbhgDIAEoCUIFqgECCAIynAEKClRhZ1NlcnZpY2USIwoDR2V0EhIuYXBwLlRhZ0dldFJlcXVlc3QaCC5hcHAuVGFnEjEKBExpc3QSEy5hcHAuVGFnTGlzdFJlcXVlc3QaFC5hcHAuVGFnTGlzdFJlc3BvbnNlEjYKBVdhdGNoEhQuYXBwLlRhZ1dhdGNoUmVxdWVzdBoVLmFwcC5UYWdXYXRjaFJlc3BvbnNlMAFCHFoaZ2l0aHViLmNvbS9sZXNvbW51cy9jci9hcGliCGVkaXRpb25zcOgH", [file_app_tag]);
+  fileDesc("ChNhcHAvdGFnX3N2Yy5nLnByb3RvEgNhcHAiSQoNVGFnR2V0UmVxdWVzdBIYCgNyZWYYASABKAsyCy5hcHAuVGFnUmVmEh4KBnNlbGVjdBgCIAEoCzIOLmFwcC5UYWdTZWxlY3QiTQoGVGFnUmVmEhQKAmlkGAEgASgMQgbqghYCEEBIABImCgdieV9uYW1lGAggASgLMhMuYXBwLlRhZ1JlZkJ5QnlOYW1lSABCBQoDa2V5IiwKDlRhZ1JlZkJ5QnlOYW1lEgwKBHJlcG8YCCABKAkSDAoEbmFtZRgFIAEoCSKvAQoJVGFnU2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRuYW1lGAUgASgIEgwKBHJlcG8YCCABKAgSDgoGZGlnZXN0GAkgASgIEhIKCmRhdGVfbW92ZWQYCiABKAgSEwoLZGF0ZV9wdWxsZWQYCyABKAgSFAoMZGF0ZV9jaGVja2VkGAwgASgIEhQKDGRhdGVfdXBkYXRlZBgNIAEoCBIUCgxkYXRlX2NyZWF0ZWQYDyABKAgilAEKDlRhZ0xpc3RSZXF1ZXN0Eh8KB2ZpbHRlcnMYASADKAsyDi5hcHAuVGFnRmlsdGVyEhMKBHNpemUYAiABKAVCBaoBAggCEhQKBWFmdGVyGAMgASgJQgWqAQIIAhIWCgdyZXZlcnNlGAQgASgIQgWqAQIIAhIeCgZzZWxlY3QYBiABKAsyDi5hcHAuVGFnU2VsZWN0Ij8KD1RhZ0xpc3RSZXNwb25zZRIXCgVpdGVtcxgBIAMoCzIILmFwcC5UYWcSEwoEbmV4dBgCIAEoCUIFqgECCAIiQwoJVGFnRmlsdGVyEhgKA3JlZhgBIAEoCzILLmFwcC5UYWdSZWYSDAoEcmVwbxgCIAEoCRIOCgZkaWdlc3QYAyABKAkiUAoPVGFnV2F0Y2hSZXF1ZXN0Eh8KB2ZpbHRlcnMYASADKAsyDi5hcHAuVGFnRmlsdGVyEhwKDXNraXBfc25hcHNob3QYAiABKAhCBaoBAggCIjQKEFRhZ1dhdGNoUmVzcG9uc2USIAoFaXRlbXMYASADKAsyES5hcHAuVGFnV2F0Y2hJdGVtIkoKDFRhZ1dhdGNoSXRlbRIKCgJpZBgBIAEoDBIXCgV2YWx1ZRgCIAEoCzIILmFwcC5UYWcSFQoGYWN0aW9uGAMgASgJQgWqAQIIAjKcAQoKVGFnU2VydmljZRIjCgNHZXQSEi5hcHAuVGFnR2V0UmVxdWVzdBoILmFwcC5UYWcSMQoETGlzdBITLmFwcC5UYWdMaXN0UmVxdWVzdBoULmFwcC5UYWdMaXN0UmVzcG9uc2USNgoFV2F0Y2gSFC5hcHAuVGFnV2F0Y2hSZXF1ZXN0GhUuYXBwLlRhZ1dhdGNoUmVzcG9uc2UwAUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_tag, file_orm]);
 
 /**
  * @generated from message app.TagGetRequest
@@ -184,6 +185,20 @@ export type TagListRequest = Message<"app.TagListRequest"> & {
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.TagSelect select = 6;
+   */
+  select?: TagSelect | undefined;
 };
 
 /**
@@ -255,13 +270,15 @@ export const TagFilterSchema: GenMessage<TagFilter> = /*@__PURE__*/
  */
 export type TagWatchRequest = Message<"app.TagWatchRequest"> & {
   /**
-   * Which rows to watch, in the same words List takes them: what is watched is
-   * what that list would answer with, now and afterwards.
+   * Which rows to watch, each named by its filter's ref. A filter that names
+   * no row is refused, though List takes it: what a stream is about is the
+   * rows its filters name, resolved once when it opens, and not what a List
+   * of the same filters would answer later. The first message is that List's
+   * answer now.
    *
-   * Required, and bounded the way a List is -- for a heavier reason. A list
-   * runs its filters once; a watch runs them again for every write that touches
-   * the entity, for as long as the stream is open. A watch with no filters is
-   * the whole table, forever, which is the one shape that has no cap at all.
+   * Required, and bounded as a List's filters are. A watch with no filters
+   * would be the whole table, forever, which is the one shape that has no cap
+   * at all.
    *
    * @generated from field: repeated app.TagFilter filters = 1;
    */
@@ -318,7 +335,7 @@ export type TagWatchItem = Message<"app.TagWatchItem"> & {
 
   /**
    * The row as it is now, and **absent when it is no longer one this caller may
-   * see**: erased, or moved out of the filters this stream named.
+   * see** as a write to it left it: erased, or out of this caller's sight.
    *
    * Absence is the whole of how a removal is said. There is no flag for it, and
    * there is deliberately no way to tell those two apart -- a stream that
@@ -326,7 +343,8 @@ export type TagWatchItem = Message<"app.TagWatchItem"> & {
    * about rows that stopped being theirs, which is the thing the wall is for.
    *
    * It is only ever said about a row this stream has already carried. One that
-   * never matched is not news.
+   * never matched is not news. And only of a row a write touched: a row that
+   * left this caller's sight because what they may see changed is not said.
    *
    * @generated from field: app.Tag value = 2;
    */
@@ -379,15 +397,23 @@ export const TagService: GenService<{
   /**
    * Watch the Tags this caller may see, as they are now and as they change.
    *
-   * What arrives is **state and never a delta**, so a client converges rather
-   * than replays: it keeps what it was last told about a row and replaces it.
-   * An event it did not receive is one it does not need, since the next one
-   * about that row carries the whole of it.
+   * What arrives is **state and never a delta**: an item is the whole of a row
+   * as this caller's Get reads it when the item is sent, and a client replaces
+   * what it held of that row. An item is sent when a write touches a row the
+   * stream is about, so a row erased, or taken out of this caller's sight by a
+   * write, arrives with no value. A row that leaves this caller's sight with no
+   * write to it -- what they may see changed, not the row -- is not said, and a
+   * client goes on holding it for as long as the stream is open.
+   *
+   * A stream that cannot keep up is ended, and is not let skip: an open stream
+   * has missed nothing. One that ended has, and asking again is how it is put
+   * right, since the first message of the new one is everything that matches
+   * then; a row that stopped matching in between is in no message of either.
    *
    * The first message is everything that matches right now, so a client does
    * not have to List first and race the subscription. A row may arrive twice --
    * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless for the same reason.
+   * being read -- and that is harmless, since each is the whole row.
    *
    * @generated from rpc app.TagService.Watch
    */

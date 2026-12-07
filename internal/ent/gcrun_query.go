@@ -8,7 +8,7 @@ import (
 	"math"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/gcrun"
+	entgcrun "github.com/lesomnus/cr/internal/ent/gcrun"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -20,7 +20,7 @@ import (
 type GcRunQuery struct {
 	config
 	ctx        *QueryContext
-	order      []gcrun.OrderOption
+	order      []entgcrun.OrderOption
 	inters     []Interceptor
 	predicates []predicate.GcRun
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *GcRunQuery) Unique(unique bool) *GcRunQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *GcRunQuery) Order(o ...gcrun.OrderOption) *GcRunQuery {
+func (_q *GcRunQuery) Order(o ...entgcrun.OrderOption) *GcRunQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *GcRunQuery) First(ctx context.Context) (*GcRun, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{gcrun.Label}
+		return nil, &NotFoundError{entgcrun.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *GcRunQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) {
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{gcrun.Label}
+		err = &NotFoundError{entgcrun.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *GcRunQuery) Only(ctx context.Context) (*GcRun, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{gcrun.Label}
+		return nil, &NotFoundError{entgcrun.Label}
 	default:
-		return nil, &NotSingularError{gcrun.Label}
+		return nil, &NotSingularError{entgcrun.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *GcRunQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{gcrun.Label}
+		err = &NotFoundError{entgcrun.Label}
 	default:
-		err = &NotSingularError{gcrun.Label}
+		err = &NotSingularError{entgcrun.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *GcRunQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(gcrun.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entgcrun.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *GcRunQuery) Clone() *GcRunQuery {
 	return &GcRunQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]gcrun.OrderOption{}, _q.order...),
+		order:      append([]entgcrun.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.GcRun{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *GcRunQuery) Clone() *GcRunQuery {
 //	}
 //
 //	client.GcRun.Query().
-//		GroupBy(gcrun.FieldKind).
+//		GroupBy(entgcrun.FieldKind).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *GcRunQuery) GroupBy(field string, fields ...string) *GcRunGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &GcRunGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = gcrun.Label
+	grbuild.label = entgcrun.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *GcRunQuery) GroupBy(field string, fields ...string) *GcRunGroupBy {
 //	}
 //
 //	client.GcRun.Query().
-//		Select(gcrun.FieldKind).
+//		Select(entgcrun.FieldKind).
 //		Scan(ctx, &v)
 func (_q *GcRunQuery) Select(fields ...string) *GcRunSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &GcRunSelect{GcRunQuery: _q}
-	sbuild.label = gcrun.Label
+	sbuild.label = entgcrun.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *GcRunQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !gcrun.ValidColumn(f) {
+		if !entgcrun.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *GcRunQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *GcRunQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(gcrun.Table, gcrun.Columns, sqlgraph.NewFieldSpec(gcrun.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entgcrun.Table, entgcrun.Columns, sqlgraph.NewFieldSpec(entgcrun.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *GcRunQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, gcrun.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entgcrun.FieldId)
 		for i := range fields {
-			if fields[i] != gcrun.FieldId {
+			if fields[i] != entgcrun.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *GcRunQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *GcRunQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(gcrun.Table)
+	t1 := builder.Table(entgcrun.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = gcrun.Columns
+		columns = entgcrun.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -8,7 +8,7 @@ import (
 	"math"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/manifest"
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
 	"github.com/lesomnus/cr/internal/ent/predicate"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
@@ -20,7 +20,7 @@ import (
 type ManifestQuery struct {
 	config
 	ctx        *QueryContext
-	order      []manifest.OrderOption
+	order      []entmanifest.OrderOption
 	inters     []Interceptor
 	predicates []predicate.Manifest
 	modifiers  []func(*sql.Selector)
@@ -55,7 +55,7 @@ func (_q *ManifestQuery) Unique(unique bool) *ManifestQuery {
 }
 
 // Order specifies how the records should be ordered.
-func (_q *ManifestQuery) Order(o ...manifest.OrderOption) *ManifestQuery {
+func (_q *ManifestQuery) Order(o ...entmanifest.OrderOption) *ManifestQuery {
 	_q.order = append(_q.order, o...)
 	return _q
 }
@@ -68,7 +68,7 @@ func (_q *ManifestQuery) First(ctx context.Context) (*Manifest, error) {
 		return nil, err
 	}
 	if len(nodes) == 0 {
-		return nil, &NotFoundError{manifest.Label}
+		return nil, &NotFoundError{entmanifest.Label}
 	}
 	return nodes[0], nil
 }
@@ -90,7 +90,7 @@ func (_q *ManifestQuery) FirstId(ctx context.Context) (id uuid.UUID, err error) 
 		return
 	}
 	if len(ids) == 0 {
-		err = &NotFoundError{manifest.Label}
+		err = &NotFoundError{entmanifest.Label}
 		return
 	}
 	return ids[0], nil
@@ -117,9 +117,9 @@ func (_q *ManifestQuery) Only(ctx context.Context) (*Manifest, error) {
 	case 1:
 		return nodes[0], nil
 	case 0:
-		return nil, &NotFoundError{manifest.Label}
+		return nil, &NotFoundError{entmanifest.Label}
 	default:
-		return nil, &NotSingularError{manifest.Label}
+		return nil, &NotSingularError{entmanifest.Label}
 	}
 }
 
@@ -144,9 +144,9 @@ func (_q *ManifestQuery) OnlyId(ctx context.Context) (id uuid.UUID, err error) {
 	case 1:
 		id = ids[0]
 	case 0:
-		err = &NotFoundError{manifest.Label}
+		err = &NotFoundError{entmanifest.Label}
 	default:
-		err = &NotSingularError{manifest.Label}
+		err = &NotSingularError{entmanifest.Label}
 	}
 	return
 }
@@ -185,7 +185,7 @@ func (_q *ManifestQuery) Ids(ctx context.Context) (ids []uuid.UUID, err error) {
 		_q.Unique(true)
 	}
 	ctx = setContextOp(ctx, _q.ctx, ent.OpQueryIds)
-	if err = _q.Select(manifest.FieldId).Scan(ctx, &ids); err != nil {
+	if err = _q.Select(entmanifest.FieldId).Scan(ctx, &ids); err != nil {
 		return nil, err
 	}
 	return ids, nil
@@ -249,7 +249,7 @@ func (_q *ManifestQuery) Clone() *ManifestQuery {
 	return &ManifestQuery{
 		config:     _q.config,
 		ctx:        _q.ctx.Clone(),
-		order:      append([]manifest.OrderOption{}, _q.order...),
+		order:      append([]entmanifest.OrderOption{}, _q.order...),
 		inters:     append([]Interceptor{}, _q.inters...),
 		predicates: append([]predicate.Manifest{}, _q.predicates...),
 		// clone intermediate query.
@@ -270,14 +270,14 @@ func (_q *ManifestQuery) Clone() *ManifestQuery {
 //	}
 //
 //	client.Manifest.Query().
-//		GroupBy(manifest.FieldRepo).
+//		GroupBy(entmanifest.FieldRepo).
 //		Aggregate(ent.Count()).
 //		Scan(ctx, &v)
 func (_q *ManifestQuery) GroupBy(field string, fields ...string) *ManifestGroupBy {
 	_q.ctx.Fields = append([]string{field}, fields...)
 	grbuild := &ManifestGroupBy{build: _q}
 	grbuild.flds = &_q.ctx.Fields
-	grbuild.label = manifest.Label
+	grbuild.label = entmanifest.Label
 	grbuild.scan = grbuild.Scan
 	return grbuild
 }
@@ -292,12 +292,12 @@ func (_q *ManifestQuery) GroupBy(field string, fields ...string) *ManifestGroupB
 //	}
 //
 //	client.Manifest.Query().
-//		Select(manifest.FieldRepo).
+//		Select(entmanifest.FieldRepo).
 //		Scan(ctx, &v)
 func (_q *ManifestQuery) Select(fields ...string) *ManifestSelect {
 	_q.ctx.Fields = append(_q.ctx.Fields, fields...)
 	sbuild := &ManifestSelect{ManifestQuery: _q}
-	sbuild.label = manifest.Label
+	sbuild.label = entmanifest.Label
 	sbuild.flds, sbuild.scan = &_q.ctx.Fields, sbuild.Scan
 	return sbuild
 }
@@ -319,7 +319,7 @@ func (_q *ManifestQuery) prepareQuery(ctx context.Context) error {
 		}
 	}
 	for _, f := range _q.ctx.Fields {
-		if !manifest.ValidColumn(f) {
+		if !entmanifest.ValidColumn(f) {
 			return &ValidationError{Name: f, err: fmt.Errorf("ent: invalid field %q for query", f)}
 		}
 	}
@@ -374,7 +374,7 @@ func (_q *ManifestQuery) sqlCount(ctx context.Context) (int, error) {
 }
 
 func (_q *ManifestQuery) querySpec() *sqlgraph.QuerySpec {
-	_spec := sqlgraph.NewQuerySpec(manifest.Table, manifest.Columns, sqlgraph.NewFieldSpec(manifest.FieldId, field.TypeUuid))
+	_spec := sqlgraph.NewQuerySpec(entmanifest.Table, entmanifest.Columns, sqlgraph.NewFieldSpec(entmanifest.FieldId, field.TypeUuid))
 	_spec.From = _q.sql
 	if unique := _q.ctx.Unique; unique != nil {
 		_spec.Unique = *unique
@@ -383,9 +383,9 @@ func (_q *ManifestQuery) querySpec() *sqlgraph.QuerySpec {
 	}
 	if fields := _q.ctx.Fields; len(fields) > 0 {
 		_spec.Node.Columns = make([]string, 0, len(fields))
-		_spec.Node.Columns = append(_spec.Node.Columns, manifest.FieldId)
+		_spec.Node.Columns = append(_spec.Node.Columns, entmanifest.FieldId)
 		for i := range fields {
-			if fields[i] != manifest.FieldId {
+			if fields[i] != entmanifest.FieldId {
 				_spec.Node.Columns = append(_spec.Node.Columns, fields[i])
 			}
 		}
@@ -415,10 +415,10 @@ func (_q *ManifestQuery) querySpec() *sqlgraph.QuerySpec {
 
 func (_q *ManifestQuery) sqlQuery(ctx context.Context) *sql.Selector {
 	builder := sql.Dialect(_q.driver.Dialect())
-	t1 := builder.Table(manifest.Table)
+	t1 := builder.Table(entmanifest.Table)
 	columns := _q.ctx.Fields
 	if len(columns) == 0 {
-		columns = manifest.Columns
+		columns = entmanifest.Columns
 	}
 	selector := builder.Select(t1.Columns(columns...)...).From(t1)
 	if _q.sql != nil {

@@ -3,8 +3,8 @@
 package ent
 
 import (
-	"github.com/lesomnus/cr/internal/ent/access"
-	"github.com/lesomnus/cr/internal/ent/audit"
+	entaccess "github.com/lesomnus/cr/internal/ent/access"
+	entaudit "github.com/lesomnus/cr/internal/ent/audit"
 	"github.com/lesomnus/cr/internal/ent/schema"
 )
 
@@ -16,12 +16,12 @@ func init() {
 	_ = accessFields
 	// accessDescDomain is the schema descriptor for domain field.
 	accessDescDomain := accessFields[10].Descriptor()
-	// access.DefaultDomain holds the default value on creation for the domain field.
-	access.DefaultDomain = accessDescDomain.Default.(uint32)
+	// entaccess.DefaultDomain holds the default value on creation for the domain field.
+	entaccess.DefaultDomain = accessDescDomain.Default.(uint32)
 	auditFields := schema.Audit{}.Fields()
 	_ = auditFields
 	// auditDescDomain is the schema descriptor for domain field.
-	auditDescDomain := auditFields[11].Descriptor()
-	// audit.DefaultDomain holds the default value on creation for the domain field.
-	audit.DefaultDomain = auditDescDomain.Default.(uint32)
+	auditDescDomain := auditFields[14].Descriptor()
+	// entaudit.DefaultDomain holds the default value on creation for the domain field.
+	entaudit.DefaultDomain = auditDescDomain.Default.(uint32)
 }

@@ -9,9 +9,7 @@ import (
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
-	repository "github.com/lesomnus/cr/internal/ent/repository"
 	patchpb "github.com/lesomnus/protobuf-patch/patchpb"
-	ent1 "github.com/protobuf-orm/ent"
 	dialect "github.com/protobuf-orm/ent/dialect"
 	sql "github.com/protobuf-orm/ent/dialect/sql"
 	sqlgraph "github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
@@ -24,6 +22,10 @@ import (
 	uuid "uuid"
 )
 
+import (
+	entRepository "github.com/lesomnus/cr/internal/ent/repository"
+)
+
 type RepositoryServiceServer struct {
 	Store
 
@@ -34,11 +36,14 @@ type RepositoryServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewRepositoryServiceServer(db *ent.Client, opts ...Option) api.RepositoryServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return RepositoryServiceServer{Store: s.Store}
 }
@@ -70,7 +75,7 @@ func RepositoryNarrow(ctx context.Context, scope Scope, p predicate.Repository) 
 	case 1:
 		return ps[0], nil
 	default:
-		return repository.And(ps...), nil
+		return entRepository.And(ps...), nil
 	}
 }
 
@@ -106,7 +111,9 @@ func (s RepositoryServiceServer) Get(ctx context.Context, req *api.RepositoryGet
 	}
 
 	q := s.Db.Repository.Query().Where(p)
-	RepositorySelectInit(q, req.GetSelect())
+	if err := RepositorySelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -119,48 +126,59 @@ func (s RepositoryServiceServer) Get(ctx context.Context, req *api.RepositoryGet
 }
 
 func selectRepositoryKey(q *ent.RepositoryQuery) {
-	q.Select(repository.FieldId)
+	q.Select(entRepository.FieldId)
 }
 
 func RepositorySelectedFields(m *api.RepositorySelect) []string {
 	if m.GetAll() {
-		return repository.Columns
+		return entRepository.Columns
 	}
 
-	vs := make([]string, 0, len(repository.Columns))
+	vs := make([]string, 0, len(entRepository.Columns))
 	{
-		vs = append(vs, repository.FieldId)
+		vs = append(vs, entRepository.FieldId)
 	}
 	if m.GetName() {
-		vs = append(vs, repository.FieldName)
+		vs = append(vs, entRepository.FieldName)
 	}
 	if m.GetDesc() {
-		vs = append(vs, repository.FieldDesc)
+		vs = append(vs, entRepository.FieldDesc)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, repository.FieldDateUpdated)
+		vs = append(vs, entRepository.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, repository.FieldDateCreated)
+		vs = append(vs, entRepository.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func RepositorySelect(q *ent.RepositoryQuery, m *api.RepositorySelect) {
+// RepositorySelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func RepositorySelect(ctx context.Context, scope Scope, q *ent.RepositoryQuery, m *api.RepositorySelect) error {
 	if !m.GetAll() {
 		fields := RepositorySelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func RepositorySelectInit(q *ent.RepositoryQuery, m *api.RepositorySelect) {
+// RepositorySelectInit is [RepositorySelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func RepositorySelectInit(ctx context.Context, scope Scope, q *ent.RepositoryQuery, m *api.RepositorySelect) error {
 	if m != nil {
-		RepositorySelect(q, m)
+		return RepositorySelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func (s RepositoryServiceServer) Patch(ctx context.Context, req *api.RepositoryPatchRequest) (*api.Repository, error) {
+	if s.admission != nil {
+		ctx = request(ctx, req)
+	}
 	doc, err := ormpatch.FromPatchRequest(repositoryOrmEntity, req.ProtoReflect(), nil)
 	if err != nil {
 		if _, ok := status.FromError(err); ok {
@@ -207,14 +225,7 @@ func RepositoryGetKey(ctx context.Context, db *ent.Client, ref *api.RepositoryRe
 var repositoryOrmEntity = ormpatch.MustEntityOf(api.File_app_repository_proto, "Repository")
 
 var repositoryPatchColumns = entpatch.Columns{
-	1: repository.FieldId, 5: repository.FieldName, 6: repository.FieldDesc, 13: repository.FieldDateUpdated, 15: repository.FieldDateCreated}
-
-func (s RepositoryServiceServer) Apply(ctx context.Context, req *api.RepositoryApplyRequest) (*api.Repository, error) {
-	if !req.HasPatch() {
-		return nil, status.Errorf(codes.InvalidArgument, "%s", ormpatch.ErrNoPatch)
-	}
-	return s.apply(ctx, req.GetRef(), req.GetPatch(), api.RepositoryService_Apply_FullMethodName)
-}
+	1: entRepository.FieldId, 5: entRepository.FieldName, 6: entRepository.FieldDesc, 13: entRepository.FieldDateUpdated, 15: entRepository.FieldDateCreated}
 
 func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryRef, doc *patchpb.Patch, by string) (*api.Repository, error) {
 	plan := &ormpatch.Plan{Entity: repositoryOrmEntity}
@@ -227,6 +238,14 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 			return nil, status.Errorf(codes.InvalidArgument, "%s", err)
 		}
 		plan = v
+		for i, u := range plan.Writes {
+			switch u.Prop.Number() {
+			case 13, 15:
+				if op, ok := u.Op.(ormpatch.SetColumn); ok {
+					plan.Writes[i].Op = ormpatch.SetColumn{Value: writtenTimestamp(op.Value)}
+				}
+			}
+		}
 	}
 
 	pred, mod, err := entpatch.Build(plan, repositoryPatchColumns, s.Db.Dialect())
@@ -237,7 +256,7 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 		return nil, status.Errorf(codes.Internal, "%s", err)
 	}
 
-	tx, err := ent1.JoinTx[*ent.Client, *ent.Tx](ctx, s.Db, true)
+	tx, err := join(ctx, s.Db, true, s.admission != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -252,13 +271,13 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 	}
 	at := &api.RepositoryRef{}
 	at.SetId(k[:])
-	p, err := s.narrow(ctx, repository.IdEQ(k))
+	p, err := s.narrow(ctx, entRepository.IdEQ(k))
 	if err != nil {
 		return nil, err
 	}
 
 	var previous *api.Repository
-	images := snapshotOptions(s.Rec, by)
+	images := s.images(by)
 	if images.Previous && mod != nil {
 		u, err := st.snapshot(ctx, p, true)
 		if err != nil {
@@ -327,7 +346,8 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 		if images.Value {
 			value = s.image(out)
 		}
-		if err := record(ctx, s.Rec, st.Db, Change{
+		if err := record(ctx, s.Rec, s.admission, st.Db, Change{
+			Entity:   "app.Repository",
 			By:       by,
 			Key:      k,
 			Patch:    doc,
@@ -349,13 +369,13 @@ func RepositoryPick(req *api.RepositoryRef) (predicate.Repository, error) {
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return repository.IdEQ(v), nil
+			return entRepository.IdEQ(v), nil
 		}
 	case api.RepositoryRef_ByName_case:
 		k := req.GetByName()
 		ps := make([]predicate.Repository, 0, 1)
-		ps = append(ps, repository.NameEQ(k.GetName()))
-		return repository.And(ps...), nil
+		ps = append(ps, entRepository.NameEQ(k.GetName()))
+		return entRepository.And(ps...), nil
 	case api.RepositoryRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: Repository")
 	default:

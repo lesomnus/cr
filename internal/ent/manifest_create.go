@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/manifest"
+	entmanifest "github.com/lesomnus/cr/internal/ent/manifest"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -196,11 +196,11 @@ func (_c *ManifestCreate) sqlSave(ctx context.Context) (*Manifest, error) {
 func (_c *ManifestCreate) createSpec() (*Manifest, *sqlgraph.CreateSpec) {
 	var (
 		_node = &Manifest{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(manifest.Table, sqlgraph.NewFieldSpec(manifest.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entmanifest.Table, sqlgraph.NewFieldSpec(entmanifest.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &Manifest{config: _c.config}
-		_spec.Returning = manifest.Columns
+		_spec.Returning = entmanifest.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -215,43 +215,43 @@ func (_c *ManifestCreate) createSpec() (*Manifest, *sqlgraph.CreateSpec) {
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(manifest.FieldRepo, field.TypeString, value)
+		_spec.SetField(entmanifest.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Digest(); ok {
-		_spec.SetField(manifest.FieldDigest, field.TypeString, value)
+		_spec.SetField(entmanifest.FieldDigest, field.TypeString, value)
 		_node.Digest = value
 	}
 	if value, ok := _c.mutation.MediaType(); ok {
-		_spec.SetField(manifest.FieldMediaType, field.TypeString, value)
+		_spec.SetField(entmanifest.FieldMediaType, field.TypeString, value)
 		_node.MediaType = value
 	}
 	if value, ok := _c.mutation.ArtifactType(); ok {
-		_spec.SetField(manifest.FieldArtifactType, field.TypeString, value)
+		_spec.SetField(entmanifest.FieldArtifactType, field.TypeString, value)
 		_node.ArtifactType = value
 	}
 	if value, ok := _c.mutation.Subject(); ok {
-		_spec.SetField(manifest.FieldSubject, field.TypeString, value)
+		_spec.SetField(entmanifest.FieldSubject, field.TypeString, value)
 		_node.Subject = value
 	}
 	if value, ok := _c.mutation.Size(); ok {
-		_spec.SetField(manifest.FieldSize, field.TypeInt64, value)
+		_spec.SetField(entmanifest.FieldSize, field.TypeInt64, value)
 		_node.Size = value
 	}
 	if value, ok := _c.mutation.Annotations(); ok {
-		_spec.SetField(manifest.FieldAnnotations, field.TypeJson, value)
+		_spec.SetField(entmanifest.FieldAnnotations, field.TypeJson, value)
 		_node.Annotations = value
 	}
 	if value, ok := _c.mutation.DatePulled(); ok {
-		_spec.SetField(manifest.FieldDatePulled, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDatePulled, field.TypeTime, value)
 		_node.DatePulled = &value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(manifest.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(manifest.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(entmanifest.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

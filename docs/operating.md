@@ -237,14 +237,14 @@ listeners:
   - addr: ":5000"                     # plain HTTP
   - addr: ":5443"
     tls:
-      cert_file: /etc/cr/tls/cr.crt
-      key_file: /etc/cr/tls/cr.key
-      client_ca_file: /etc/cr/tls/engines.crt   # verify client certificates against these
+      cert: ${file:/etc/cr/tls/cr.crt}
+      key: ${file:/etc/cr/tls/cr.key}
+      client_ca: ${file:/etc/cr/tls/engines.crt}   # verify client certificates against these
       client_cert_optional: true                # and serve a caller without one, as anonymous
 ```
 
 `server.http.addr` may be left empty when `listeners` say where to listen.
-With `client_ca_file`, a certificate that does not verify is a failed
+With `client_ca`, a certificate that does not verify is a failed
 handshake, and one that does is a caller the policy's `mtls` provider vouches
 for ([access.md](access.md#client-certificates-mtls)). Without
 `client_cert_optional`, a caller with no certificate is refused at the

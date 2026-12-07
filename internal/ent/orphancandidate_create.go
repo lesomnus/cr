@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphancandidate"
+	entorphancandidate "github.com/lesomnus/cr/internal/ent/orphancandidate"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -131,11 +131,11 @@ func (_c *OrphanCandidateCreate) sqlSave(ctx context.Context) (*OrphanCandidate,
 func (_c *OrphanCandidateCreate) createSpec() (*OrphanCandidate, *sqlgraph.CreateSpec) {
 	var (
 		_node = &OrphanCandidate{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(orphancandidate.Table, sqlgraph.NewFieldSpec(orphancandidate.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entorphancandidate.Table, sqlgraph.NewFieldSpec(entorphancandidate.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &OrphanCandidate{config: _c.config}
-		_spec.Returning = orphancandidate.Columns
+		_spec.Returning = entorphancandidate.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -150,15 +150,15 @@ func (_c *OrphanCandidateCreate) createSpec() (*OrphanCandidate, *sqlgraph.Creat
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(orphancandidate.FieldRepo, field.TypeString, value)
+		_spec.SetField(entorphancandidate.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Subject(); ok {
-		_spec.SetField(orphancandidate.FieldSubject, field.TypeString, value)
+		_spec.SetField(entorphancandidate.FieldSubject, field.TypeString, value)
 		_node.Subject = value
 	}
 	if value, ok := _c.mutation.DateObserved(); ok {
-		_spec.SetField(orphancandidate.FieldDateObserved, field.TypeTime, value)
+		_spec.SetField(entorphancandidate.FieldDateObserved, field.TypeTime, value)
 		_node.DateObserved = value
 	}
 	return _node, _spec

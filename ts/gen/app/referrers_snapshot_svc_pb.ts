@@ -6,13 +6,14 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import type { ReferrersSnapshot, ReferrersSnapshotSchema } from "./referrers_snapshot_pb.js";
 import { file_app_referrers_snapshot } from "./referrers_snapshot_pb.js";
+import { file_orm } from "../orm_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file app/referrers_snapshot_svc.g.proto.
  */
 export const file_app_referrers_snapshot_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("CiJhcHAvcmVmZXJyZXJzX3NuYXBzaG90X3N2Yy5nLnByb3RvEgNhcHAicwobUmVmZXJyZXJzU25hcHNob3RHZXRSZXF1ZXN0EiYKA3JlZhgBIAEoCzIZLmFwcC5SZWZlcnJlcnNTbmFwc2hvdFJlZhIsCgZzZWxlY3QYAiABKAsyHC5hcHAuUmVmZXJyZXJzU25hcHNob3RTZWxlY3QiZwoUUmVmZXJyZXJzU25hcHNob3RSZWYSDAoCaWQYASABKAxIABI6CgpieV9zdWJqZWN0GAggASgLMiQuYXBwLlJlZmVycmVyc1NuYXBzaG90UmVmQnlCeVN1YmplY3RIAEIFCgNrZXkiQAofUmVmZXJyZXJzU25hcHNob3RSZWZCeUJ5U3ViamVjdBIMCgRyZXBvGAggASgJEg8KB3N1YmplY3QYCSABKAkirwEKF1JlZmVycmVyc1NuYXBzaG90U2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEg8KB3N1YmplY3QYCSABKAgSEQoJc3VwcG9ydGVkGAogASgIEhMKC2Rlc2NyaXB0b3JzGAsgASgIEhQKDGRhdGVfY2hlY2tlZBgMIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIpABChxSZWZlcnJlcnNTbmFwc2hvdExpc3RSZXF1ZXN0Ei0KB2ZpbHRlcnMYASADKAsyHC5hcHAuUmVmZXJyZXJzU25hcHNob3RGaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCIlsKHVJlZmVycmVyc1NuYXBzaG90TGlzdFJlc3BvbnNlEiUKBWl0ZW1zGAEgAygLMhYuYXBwLlJlZmVycmVyc1NuYXBzaG90EhMKBG5leHQYAiABKAlCBaoBAggCImAKF1JlZmVycmVyc1NuYXBzaG90RmlsdGVyEiYKA3JlZhgBIAEoCzIZLmFwcC5SZWZlcnJlcnNTbmFwc2hvdFJlZhIMCgRyZXBvGAIgASgJEg8KB3N1YmplY3QYAyABKAkyqgEKGFJlZmVycmVyc1NuYXBzaG90U2VydmljZRI/CgNHZXQSIC5hcHAuUmVmZXJyZXJzU25hcHNob3RHZXRSZXF1ZXN0GhYuYXBwLlJlZmVycmVyc1NuYXBzaG90Ek0KBExpc3QSIS5hcHAuUmVmZXJyZXJzU25hcHNob3RMaXN0UmVxdWVzdBoiLmFwcC5SZWZlcnJlcnNTbmFwc2hvdExpc3RSZXNwb25zZUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_referrers_snapshot]);
+  fileDesc("CiJhcHAvcmVmZXJyZXJzX3NuYXBzaG90X3N2Yy5nLnByb3RvEgNhcHAicwobUmVmZXJyZXJzU25hcHNob3RHZXRSZXF1ZXN0EiYKA3JlZhgBIAEoCzIZLmFwcC5SZWZlcnJlcnNTbmFwc2hvdFJlZhIsCgZzZWxlY3QYAiABKAsyHC5hcHAuUmVmZXJyZXJzU25hcHNob3RTZWxlY3QibwoUUmVmZXJyZXJzU25hcHNob3RSZWYSFAoCaWQYASABKAxCBuqCFgIQQEgAEjoKCmJ5X3N1YmplY3QYCCABKAsyJC5hcHAuUmVmZXJyZXJzU25hcHNob3RSZWZCeUJ5U3ViamVjdEgAQgUKA2tleSJACh9SZWZlcnJlcnNTbmFwc2hvdFJlZkJ5QnlTdWJqZWN0EgwKBHJlcG8YCCABKAkSDwoHc3ViamVjdBgJIAEoCSKvAQoXUmVmZXJyZXJzU25hcHNob3RTZWxlY3QSCwoDYWxsGAEgASgIEgwKBHJlcG8YCCABKAgSDwoHc3ViamVjdBgJIAEoCBIRCglzdXBwb3J0ZWQYCiABKAgSEwoLZGVzY3JpcHRvcnMYCyABKAgSFAoMZGF0ZV9jaGVja2VkGAwgASgIEhQKDGRhdGVfdXBkYXRlZBgNIAEoCBIUCgxkYXRlX2NyZWF0ZWQYDyABKAgivgEKHFJlZmVycmVyc1NuYXBzaG90TGlzdFJlcXVlc3QSLQoHZmlsdGVycxgBIAMoCzIcLmFwcC5SZWZlcnJlcnNTbmFwc2hvdEZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISLAoGc2VsZWN0GAYgASgLMhwuYXBwLlJlZmVycmVyc1NuYXBzaG90U2VsZWN0IlsKHVJlZmVycmVyc1NuYXBzaG90TGlzdFJlc3BvbnNlEiUKBWl0ZW1zGAEgAygLMhYuYXBwLlJlZmVycmVyc1NuYXBzaG90EhMKBG5leHQYAiABKAlCBaoBAggCImAKF1JlZmVycmVyc1NuYXBzaG90RmlsdGVyEiYKA3JlZhgBIAEoCzIZLmFwcC5SZWZlcnJlcnNTbmFwc2hvdFJlZhIMCgRyZXBvGAIgASgJEg8KB3N1YmplY3QYAyABKAkyqgEKGFJlZmVycmVyc1NuYXBzaG90U2VydmljZRI/CgNHZXQSIC5hcHAuUmVmZXJyZXJzU25hcHNob3RHZXRSZXF1ZXN0GhYuYXBwLlJlZmVycmVyc1NuYXBzaG90Ek0KBExpc3QSIS5hcHAuUmVmZXJyZXJzU25hcHNob3RMaXN0UmVxdWVzdBoiLmFwcC5SZWZlcnJlcnNTbmFwc2hvdExpc3RSZXNwb25zZUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_referrers_snapshot, file_orm]);
 
 /**
  * @generated from message app.ReferrersSnapshotGetRequest
@@ -179,6 +180,20 @@ export type ReferrersSnapshotListRequest = Message<"app.ReferrersSnapshotListReq
    * @generated from field: bool reverse = 4 [features.field_presence = IMPLICIT];
    */
   reverse: boolean;
+
+  /**
+   * Which fields of each row to answer with, and which edges filled and how
+   * deep, as a Get's select says it. Unset is what a list answers without
+   * one. Each row is read as a Get of it with this select would read it, each
+   * edge through what the caller may see of its entity; a list costs one
+   * read for the rows and one for each edge selected, at any depth, however
+   * many rows the page holds.
+   *
+   * Field 6 in every entity: 5 is the order's, declared or not.
+   *
+   * @generated from field: app.ReferrersSnapshotSelect select = 6;
+   */
+  select?: ReferrersSnapshotSelect | undefined;
 };
 
 /**

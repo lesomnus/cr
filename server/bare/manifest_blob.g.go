@@ -7,11 +7,14 @@ import (
 	context "context"
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
-	manifestblob "github.com/lesomnus/cr/internal/ent/manifestblob"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
 	entuuid "github.com/protobuf-orm/protoc-gen-orm-ent/runtime/entuuid"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+)
+
+import (
+	entManifestBlob "github.com/lesomnus/cr/internal/ent/manifestblob"
 )
 
 type ManifestBlobServiceServer struct {
@@ -24,11 +27,14 @@ type ManifestBlobServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewManifestBlobServiceServer(db *ent.Client, opts ...Option) api.ManifestBlobServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return ManifestBlobServiceServer{Store: s.Store}
 }
@@ -60,7 +66,7 @@ func ManifestBlobNarrow(ctx context.Context, scope Scope, p predicate.ManifestBl
 	case 1:
 		return ps[0], nil
 	default:
-		return manifestblob.And(ps...), nil
+		return entManifestBlob.And(ps...), nil
 	}
 }
 
@@ -80,7 +86,9 @@ func (s ManifestBlobServiceServer) Get(ctx context.Context, req *api.ManifestBlo
 	}
 
 	q := s.Db.ManifestBlob.Query().Where(p)
-	ManifestBlobSelectInit(q, req.GetSelect())
+	if err := ManifestBlobSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -93,45 +101,53 @@ func (s ManifestBlobServiceServer) Get(ctx context.Context, req *api.ManifestBlo
 }
 
 func selectManifestBlobKey(q *ent.ManifestBlobQuery) {
-	q.Select(manifestblob.FieldId)
+	q.Select(entManifestBlob.FieldId)
 }
 
 func ManifestBlobSelectedFields(m *api.ManifestBlobSelect) []string {
 	if m.GetAll() {
-		return manifestblob.Columns
+		return entManifestBlob.Columns
 	}
 
-	vs := make([]string, 0, len(manifestblob.Columns))
+	vs := make([]string, 0, len(entManifestBlob.Columns))
 	{
-		vs = append(vs, manifestblob.FieldId)
+		vs = append(vs, entManifestBlob.FieldId)
 	}
 	if m.GetRepo() {
-		vs = append(vs, manifestblob.FieldRepo)
+		vs = append(vs, entManifestBlob.FieldRepo)
 	}
 	if m.GetManifest() {
-		vs = append(vs, manifestblob.FieldManifest)
+		vs = append(vs, entManifestBlob.FieldManifest)
 	}
 	if m.GetBlob() {
-		vs = append(vs, manifestblob.FieldBlob)
+		vs = append(vs, entManifestBlob.FieldBlob)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, manifestblob.FieldDateCreated)
+		vs = append(vs, entManifestBlob.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func ManifestBlobSelect(q *ent.ManifestBlobQuery, m *api.ManifestBlobSelect) {
+// ManifestBlobSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func ManifestBlobSelect(ctx context.Context, scope Scope, q *ent.ManifestBlobQuery, m *api.ManifestBlobSelect) error {
 	if !m.GetAll() {
 		fields := ManifestBlobSelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func ManifestBlobSelectInit(q *ent.ManifestBlobQuery, m *api.ManifestBlobSelect) {
+// ManifestBlobSelectInit is [ManifestBlobSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func ManifestBlobSelectInit(ctx context.Context, scope Scope, q *ent.ManifestBlobQuery, m *api.ManifestBlobSelect) error {
 	if m != nil {
-		ManifestBlobSelect(q, m)
+		return ManifestBlobSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func ManifestBlobPick(req *api.ManifestBlobRef) (predicate.ManifestBlob, error) {
@@ -140,15 +156,15 @@ func ManifestBlobPick(req *api.ManifestBlobRef) (predicate.ManifestBlob, error) 
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return manifestblob.IdEQ(v), nil
+			return entManifestBlob.IdEQ(v), nil
 		}
 	case api.ManifestBlobRef_ByManifest_case:
 		k := req.GetByManifest()
 		ps := make([]predicate.ManifestBlob, 0, 3)
-		ps = append(ps, manifestblob.RepoEQ(k.GetRepo()))
-		ps = append(ps, manifestblob.ManifestEQ(k.GetManifest()))
-		ps = append(ps, manifestblob.BlobEQ(k.GetBlob()))
-		return manifestblob.And(ps...), nil
+		ps = append(ps, entManifestBlob.RepoEQ(k.GetRepo()))
+		ps = append(ps, entManifestBlob.ManifestEQ(k.GetManifest()))
+		ps = append(ps, entManifestBlob.BlobEQ(k.GetBlob()))
+		return entManifestBlob.And(ps...), nil
 	case api.ManifestBlobRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: ManifestBlob")
 	default:

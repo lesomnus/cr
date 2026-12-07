@@ -7,7 +7,7 @@ import (
 	"strings"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/orphanscan"
+	entorphanscan "github.com/lesomnus/cr/internal/ent/orphanscan"
 	"github.com/protobuf-orm/ent"
 	"github.com/protobuf-orm/ent/dialect/sql"
 )
@@ -31,11 +31,11 @@ func (*OrphanScan) scanValues(columns []string) ([]any, error) {
 	values := make([]any, len(columns))
 	for i := range columns {
 		switch columns[i] {
-		case orphanscan.FieldComplete:
+		case entorphanscan.FieldComplete:
 			values[i] = new(sql.NullBool)
-		case orphanscan.FieldRepo, orphanscan.FieldCursor:
+		case entorphanscan.FieldRepo, entorphanscan.FieldCursor:
 			values[i] = new(sql.NullString)
-		case orphanscan.FieldId:
+		case entorphanscan.FieldId:
 			values[i] = new(uuid.UUID)
 		default:
 			values[i] = new(sql.UnknownType)
@@ -52,25 +52,25 @@ func (_m *OrphanScan) assignValues(columns []string, values []any) error {
 	}
 	for i := range columns {
 		switch columns[i] {
-		case orphanscan.FieldId:
+		case entorphanscan.FieldId:
 			if value, ok := values[i].(*uuid.UUID); !ok {
 				return fmt.Errorf("unexpected type %T for field id", values[i])
 			} else if value != nil {
 				_m.Id = *value
 			}
-		case orphanscan.FieldRepo:
+		case entorphanscan.FieldRepo:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field repo", values[i])
 			} else if value.Valid {
 				_m.Repo = value.String
 			}
-		case orphanscan.FieldCursor:
+		case entorphanscan.FieldCursor:
 			if value, ok := values[i].(*sql.NullString); !ok {
 				return fmt.Errorf("unexpected type %T for field cursor", values[i])
 			} else if value.Valid {
 				_m.Cursor = value.String
 			}
-		case orphanscan.FieldComplete:
+		case entorphanscan.FieldComplete:
 			if value, ok := values[i].(*sql.NullBool); !ok {
 				return fmt.Errorf("unexpected type %T for field complete", values[i])
 			} else if value.Valid {

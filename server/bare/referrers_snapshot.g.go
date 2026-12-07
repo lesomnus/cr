@@ -8,10 +8,13 @@ import (
 	api "github.com/lesomnus/cr/api"
 	ent "github.com/lesomnus/cr/internal/ent"
 	predicate "github.com/lesomnus/cr/internal/ent/predicate"
-	referrerssnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
 	entuuid "github.com/protobuf-orm/protoc-gen-orm-ent/runtime/entuuid"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+)
+
+import (
+	entReferrersSnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
 )
 
 type ReferrersSnapshotServiceServer struct {
@@ -24,11 +27,14 @@ type ReferrersSnapshotServiceServer struct {
 //
 // It takes the options of [Server] so that what is built here can be told
 // where to report its writes and what it may see. Built without them, it
-// reports nowhere and sees everything.
+// reports nowhere and sees everything. An invalid option panics; use NewServer
+// to handle configuration errors before constructing individual services.
 func NewReferrersSnapshotServiceServer(db *ent.Client, opts ...Option) api.ReferrersSnapshotServiceServer {
 	s := Server{Store: Store{Db: db}}
 	for _, opt := range opts {
-		opt(&s)
+		if err := opt(&s); err != nil {
+			panic(err)
+		}
 	}
 	return ReferrersSnapshotServiceServer{Store: s.Store}
 }
@@ -60,7 +66,7 @@ func ReferrersSnapshotNarrow(ctx context.Context, scope Scope, p predicate.Refer
 	case 1:
 		return ps[0], nil
 	default:
-		return referrerssnapshot.And(ps...), nil
+		return entReferrersSnapshot.And(ps...), nil
 	}
 }
 
@@ -80,7 +86,9 @@ func (s ReferrersSnapshotServiceServer) Get(ctx context.Context, req *api.Referr
 	}
 
 	q := s.Db.ReferrersSnapshot.Query().Where(p)
-	ReferrersSnapshotSelectInit(q, req.GetSelect())
+	if err := ReferrersSnapshotSelectInit(ctx, s.Scope, q, req.GetSelect()); err != nil {
+		return nil, err
+	}
 
 	v, err := q.Only(ctx)
 	if err != nil {
@@ -93,54 +101,62 @@ func (s ReferrersSnapshotServiceServer) Get(ctx context.Context, req *api.Referr
 }
 
 func selectReferrersSnapshotKey(q *ent.ReferrersSnapshotQuery) {
-	q.Select(referrerssnapshot.FieldId)
+	q.Select(entReferrersSnapshot.FieldId)
 }
 
 func ReferrersSnapshotSelectedFields(m *api.ReferrersSnapshotSelect) []string {
 	if m.GetAll() {
-		return referrerssnapshot.Columns
+		return entReferrersSnapshot.Columns
 	}
 
-	vs := make([]string, 0, len(referrerssnapshot.Columns))
+	vs := make([]string, 0, len(entReferrersSnapshot.Columns))
 	{
-		vs = append(vs, referrerssnapshot.FieldId)
+		vs = append(vs, entReferrersSnapshot.FieldId)
 	}
 	if m.GetRepo() {
-		vs = append(vs, referrerssnapshot.FieldRepo)
+		vs = append(vs, entReferrersSnapshot.FieldRepo)
 	}
 	if m.GetSubject() {
-		vs = append(vs, referrerssnapshot.FieldSubject)
+		vs = append(vs, entReferrersSnapshot.FieldSubject)
 	}
 	if m.GetSupported() {
-		vs = append(vs, referrerssnapshot.FieldSupported)
+		vs = append(vs, entReferrersSnapshot.FieldSupported)
 	}
 	if m.GetDescriptors() {
-		vs = append(vs, referrerssnapshot.FieldDescriptors)
+		vs = append(vs, entReferrersSnapshot.FieldDescriptors)
 	}
 	if m.GetDateChecked() {
-		vs = append(vs, referrerssnapshot.FieldDateChecked)
+		vs = append(vs, entReferrersSnapshot.FieldDateChecked)
 	}
 	if m.GetDateUpdated() {
-		vs = append(vs, referrerssnapshot.FieldDateUpdated)
+		vs = append(vs, entReferrersSnapshot.FieldDateUpdated)
 	}
 	if m.GetDateCreated() {
-		vs = append(vs, referrerssnapshot.FieldDateCreated)
+		vs = append(vs, entReferrersSnapshot.FieldDateCreated)
 	}
 
 	return vs
 }
 
-func ReferrersSnapshotSelect(q *ent.ReferrersSnapshotQuery, m *api.ReferrersSnapshotSelect) {
+// ReferrersSnapshotSelect loads what `m` asks for, each edge through the Narrow
+// of the entity it reaches: an edge whose target `scope` keeps from this
+// caller is answered as its reference alone, as an edge nobody asked for
+// is. A nil scope narrows by nothing but whether the row is still there.
+func ReferrersSnapshotSelect(ctx context.Context, scope Scope, q *ent.ReferrersSnapshotQuery, m *api.ReferrersSnapshotSelect) error {
 	if !m.GetAll() {
 		fields := ReferrersSnapshotSelectedFields(m)
 		q.Select(fields...)
 	}
+	return nil
 }
 
-func ReferrersSnapshotSelectInit(q *ent.ReferrersSnapshotQuery, m *api.ReferrersSnapshotSelect) {
+// ReferrersSnapshotSelectInit is [ReferrersSnapshotSelect] for a select that may be
+// nil, which loads the keys of a list edge and nothing else.
+func ReferrersSnapshotSelectInit(ctx context.Context, scope Scope, q *ent.ReferrersSnapshotQuery, m *api.ReferrersSnapshotSelect) error {
 	if m != nil {
-		ReferrersSnapshotSelect(q, m)
+		return ReferrersSnapshotSelect(ctx, scope, q, m)
 	}
+	return nil
 }
 
 func ReferrersSnapshotPick(req *api.ReferrersSnapshotRef) (predicate.ReferrersSnapshot, error) {
@@ -149,14 +165,14 @@ func ReferrersSnapshotPick(req *api.ReferrersSnapshotRef) (predicate.ReferrersSn
 		if v, err := entuuid.FromBytes(req.GetId()); err != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "id: %s", err)
 		} else {
-			return referrerssnapshot.IdEQ(v), nil
+			return entReferrersSnapshot.IdEQ(v), nil
 		}
 	case api.ReferrersSnapshotRef_BySubject_case:
 		k := req.GetBySubject()
 		ps := make([]predicate.ReferrersSnapshot, 0, 2)
-		ps = append(ps, referrerssnapshot.RepoEQ(k.GetRepo()))
-		ps = append(ps, referrerssnapshot.SubjectEQ(k.GetSubject()))
-		return referrerssnapshot.And(ps...), nil
+		ps = append(ps, entReferrersSnapshot.RepoEQ(k.GetRepo()))
+		ps = append(ps, entReferrersSnapshot.SubjectEQ(k.GetSubject()))
+		return entReferrersSnapshot.And(ps...), nil
 	case api.ReferrersSnapshotRef_Key_not_set_case:
 		return nil, status.Errorf(codes.InvalidArgument, "key not set: ReferrersSnapshot")
 	default:

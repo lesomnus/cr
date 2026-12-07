@@ -7,7 +7,7 @@
 package api
 
 import (
-	patchpb "github.com/lesomnus/protobuf-patch/patchpb"
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -728,112 +728,20 @@ func (b0 RepositoryPatchRequest_builder) Build() *RepositoryPatchRequest {
 	return m0
 }
 
-type RepositoryApplyRequest struct {
-	state            protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Ref   *RepositoryRef         `protobuf:"bytes,1,opt,name=ref"`
-	xxx_hidden_Patch *patchpb.Patch         `protobuf:"bytes,2,opt,name=patch"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RepositoryApplyRequest) Reset() {
-	*x = RepositoryApplyRequest{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RepositoryApplyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RepositoryApplyRequest) ProtoMessage() {}
-
-func (x *RepositoryApplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *RepositoryApplyRequest) GetRef() *RepositoryRef {
-	if x != nil {
-		return x.xxx_hidden_Ref
-	}
-	return nil
-}
-
-func (x *RepositoryApplyRequest) GetPatch() *patchpb.Patch {
-	if x != nil {
-		return x.xxx_hidden_Patch
-	}
-	return nil
-}
-
-func (x *RepositoryApplyRequest) SetRef(v *RepositoryRef) {
-	x.xxx_hidden_Ref = v
-}
-
-func (x *RepositoryApplyRequest) SetPatch(v *patchpb.Patch) {
-	x.xxx_hidden_Patch = v
-}
-
-func (x *RepositoryApplyRequest) HasRef() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_Ref != nil
-}
-
-func (x *RepositoryApplyRequest) HasPatch() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_Patch != nil
-}
-
-func (x *RepositoryApplyRequest) ClearRef() {
-	x.xxx_hidden_Ref = nil
-}
-
-func (x *RepositoryApplyRequest) ClearPatch() {
-	x.xxx_hidden_Patch = nil
-}
-
-type RepositoryApplyRequest_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	Ref   *RepositoryRef
-	Patch *patchpb.Patch
-}
-
-func (b0 RepositoryApplyRequest_builder) Build() *RepositoryApplyRequest {
-	m0 := &RepositoryApplyRequest{}
-	b, x := &b0, m0
-	_, _ = b, x
-	x.xxx_hidden_Ref = b.Ref
-	x.xxx_hidden_Patch = b.Patch
-	return m0
-}
-
 type RepositoryListRequest struct {
 	state              protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Filters *[]*RepositoryFilter   `protobuf:"bytes,1,rep,name=filters"`
 	xxx_hidden_Size    int32                  `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                 `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                   `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *RepositorySelect      `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *RepositoryListRequest) Reset() {
 	*x = RepositoryListRequest{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[6]
+	mi := &file_app_repository_svc_g_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -845,7 +753,7 @@ func (x *RepositoryListRequest) String() string {
 func (*RepositoryListRequest) ProtoMessage() {}
 
 func (x *RepositoryListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[6]
+	mi := &file_app_repository_svc_g_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -886,6 +794,13 @@ func (x *RepositoryListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *RepositoryListRequest) GetSelect() *RepositorySelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *RepositoryListRequest) SetFilters(v []*RepositoryFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -900,6 +815,21 @@ func (x *RepositoryListRequest) SetAfter(v string) {
 
 func (x *RepositoryListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *RepositoryListRequest) SetSelect(v *RepositorySelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *RepositoryListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *RepositoryListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type RepositoryListRequest_builder struct {
@@ -922,6 +852,15 @@ type RepositoryListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *RepositorySelect
 }
 
 func (b0 RepositoryListRequest_builder) Build() *RepositoryListRequest {
@@ -932,6 +871,7 @@ func (b0 RepositoryListRequest_builder) Build() *RepositoryListRequest {
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -945,7 +885,7 @@ type RepositoryListResponse struct {
 
 func (x *RepositoryListResponse) Reset() {
 	*x = RepositoryListResponse{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[7]
+	mi := &file_app_repository_svc_g_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -957,7 +897,7 @@ func (x *RepositoryListResponse) String() string {
 func (*RepositoryListResponse) ProtoMessage() {}
 
 func (x *RepositoryListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[7]
+	mi := &file_app_repository_svc_g_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1027,7 +967,7 @@ type RepositoryFilter struct {
 
 func (x *RepositoryFilter) Reset() {
 	*x = RepositoryFilter{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[8]
+	mi := &file_app_repository_svc_g_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1039,7 +979,7 @@ func (x *RepositoryFilter) String() string {
 func (*RepositoryFilter) ProtoMessage() {}
 
 func (x *RepositoryFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[8]
+	mi := &file_app_repository_svc_g_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1128,7 +1068,7 @@ type RepositoryWatchRequest struct {
 
 func (x *RepositoryWatchRequest) Reset() {
 	*x = RepositoryWatchRequest{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[9]
+	mi := &file_app_repository_svc_g_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1140,7 +1080,7 @@ func (x *RepositoryWatchRequest) String() string {
 func (*RepositoryWatchRequest) ProtoMessage() {}
 
 func (x *RepositoryWatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[9]
+	mi := &file_app_repository_svc_g_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1178,13 +1118,15 @@ func (x *RepositoryWatchRequest) SetSkipSnapshot(v bool) {
 type RepositoryWatchRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	// Which rows to watch, in the same words List takes them: what is watched is
-	// what that list would answer with, now and afterwards.
+	// Which rows to watch, each named by its filter's ref. A filter that names
+	// no row is refused, though List takes it: what a stream is about is the
+	// rows its filters name, resolved once when it opens, and not what a List
+	// of the same filters would answer later. The first message is that List's
+	// answer now.
 	//
-	// Required, and bounded the way a List is -- for a heavier reason. A list
-	// runs its filters once; a watch runs them again for every write that touches
-	// the entity, for as long as the stream is open. A watch with no filters is
-	// the whole table, forever, which is the one shape that has no cap at all.
+	// Required, and bounded as a List's filters are. A watch with no filters
+	// would be the whole table, forever, which is the one shape that has no cap
+	// at all.
 	Filters []*RepositoryFilter
 	// Skip what is there now and send only what changes from here.
 	//
@@ -1212,7 +1154,7 @@ type RepositoryWatchResponse struct {
 
 func (x *RepositoryWatchResponse) Reset() {
 	*x = RepositoryWatchResponse{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[10]
+	mi := &file_app_repository_svc_g_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1224,7 +1166,7 @@ func (x *RepositoryWatchResponse) String() string {
 func (*RepositoryWatchResponse) ProtoMessage() {}
 
 func (x *RepositoryWatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[10]
+	mi := &file_app_repository_svc_g_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1276,7 +1218,7 @@ type RepositoryWatchItem struct {
 
 func (x *RepositoryWatchItem) Reset() {
 	*x = RepositoryWatchItem{}
-	mi := &file_app_repository_svc_g_proto_msgTypes[11]
+	mi := &file_app_repository_svc_g_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1288,7 +1230,7 @@ func (x *RepositoryWatchItem) String() string {
 func (*RepositoryWatchItem) ProtoMessage() {}
 
 func (x *RepositoryWatchItem) ProtoReflect() protoreflect.Message {
-	mi := &file_app_repository_svc_g_proto_msgTypes[11]
+	mi := &file_app_repository_svc_g_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1365,7 +1307,7 @@ type RepositoryWatchItem_builder struct {
 	// Which row. Always said, since one that is gone still has to be named.
 	Id []byte
 	// The row as it is now, and **absent when it is no longer one this caller may
-	// see**: erased, or moved out of the filters this stream named.
+	// see** as a write to it left it: erased, or out of this caller's sight.
 	//
 	// Absence is the whole of how a removal is said. There is no flag for it, and
 	// there is deliberately no way to tell those two apart -- a stream that
@@ -1373,7 +1315,8 @@ type RepositoryWatchItem_builder struct {
 	// about rows that stopped being theirs, which is the thing the wall is for.
 	//
 	// It is only ever said about a row this stream has already carried. One that
-	// never matched is not news.
+	// never matched is not news. And only of a row a write touched: a row that
+	// left this caller's sight because what they may see changed is not said.
 	Value *Repository
 	// The RPC that changed it, by the name gRPC knows it by. It is what the
 	// caller of *that* RPC asked for and not the write it became, so an RPC
@@ -1401,12 +1344,12 @@ var File_app_repository_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_repository_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\x1aapp/repository_svc.g.proto\x12\x03app\x1a\x14app/repository.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x11patch/patch.proto\"k\n" +
+	"\x1aapp/repository_svc.g.proto\x12\x03app\x1a\x14app/repository.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\torm.proto\"k\n" +
 	"\x14RepositoryGetRequest\x12$\n" +
 	"\x03ref\x18\x01 \x01(\v2\x12.app.RepositoryRefR\x03ref\x12-\n" +
-	"\x06select\x18\x02 \x01(\v2\x15.app.RepositorySelectR\x06select\"_\n" +
-	"\rRepositoryRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x125\n" +
+	"\x06select\x18\x02 \x01(\v2\x15.app.RepositorySelectR\x06select\"g\n" +
+	"\rRepositoryRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x125\n" +
 	"\aby_name\x18\x05 \x01(\v2\x1a.app.RepositoryRefByByNameH\x00R\x06byNameB\x05\n" +
 	"\x03key\"+\n" +
 	"\x15RepositoryRefByByName\x12\x12\n" +
@@ -1421,15 +1364,13 @@ const file_app_repository_svc_g_proto_rawDesc = "" +
 	"\x03ref\x18\x01 \x01(\v2\x12.app.RepositoryRefR\x03ref\x12\x12\n" +
 	"\x04desc\x18\f \x01(\tR\x04desc\x12=\n" +
 	"\fdate_updated\x18\x1a \x01(\v2\x1a.google.protobuf.TimestampR\vdateUpdated\x12,\n" +
-	"\x12date_updated_force\x18\x1b \x01(\bR\x10dateUpdatedForce\"b\n" +
-	"\x16RepositoryApplyRequest\x12$\n" +
-	"\x03ref\x18\x01 \x01(\v2\x12.app.RepositoryRefR\x03ref\x12\"\n" +
-	"\x05patch\x18\x02 \x01(\v2\f.patch.PatchR\x05patch\"\xa1\x01\n" +
+	"\x12date_updated_force\x18\x1b \x01(\bR\x10dateUpdatedForce\"\xd0\x01\n" +
 	"\x15RepositoryListRequest\x12/\n" +
 	"\afilters\x18\x01 \x03(\v2\x15.app.RepositoryFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"Z\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x12-\n" +
+	"\x06select\x18\x06 \x01(\v2\x15.app.RepositorySelectR\x06select\"Z\n" +
 	"\x16RepositoryListResponse\x12%\n" +
 	"\x05items\x18\x01 \x03(\v2\x0f.app.RepositoryR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"L\n" +
@@ -1444,61 +1385,55 @@ const file_app_repository_svc_g_proto_rawDesc = "" +
 	"\x13RepositoryWatchItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\fR\x02id\x12%\n" +
 	"\x05value\x18\x02 \x01(\v2\x0f.app.RepositoryR\x05value\x12\x1d\n" +
-	"\x06action\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06action2\xbb\x02\n" +
+	"\x06action\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06action2\x84\x02\n" +
 	"\x11RepositoryService\x121\n" +
 	"\x03Get\x12\x19.app.RepositoryGetRequest\x1a\x0f.app.Repository\x125\n" +
-	"\x05Patch\x12\x1b.app.RepositoryPatchRequest\x1a\x0f.app.Repository\x125\n" +
-	"\x05Apply\x12\x1b.app.RepositoryApplyRequest\x1a\x0f.app.Repository\x12?\n" +
+	"\x05Patch\x12\x1b.app.RepositoryPatchRequest\x1a\x0f.app.Repository\x12?\n" +
 	"\x04List\x12\x1a.app.RepositoryListRequest\x1a\x1b.app.RepositoryListResponse\x12D\n" +
 	"\x05Watch\x12\x1b.app.RepositoryWatchRequest\x1a\x1c.app.RepositoryWatchResponse0\x01B\x1cZ\x1agithub.com/lesomnus/cr/apib\beditionsp\xe8\a"
 
-var file_app_repository_svc_g_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_app_repository_svc_g_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_app_repository_svc_g_proto_goTypes = []any{
 	(*RepositoryGetRequest)(nil),    // 0: app.RepositoryGetRequest
 	(*RepositoryRef)(nil),           // 1: app.RepositoryRef
 	(*RepositoryRefByByName)(nil),   // 2: app.RepositoryRefByByName
 	(*RepositorySelect)(nil),        // 3: app.RepositorySelect
 	(*RepositoryPatchRequest)(nil),  // 4: app.RepositoryPatchRequest
-	(*RepositoryApplyRequest)(nil),  // 5: app.RepositoryApplyRequest
-	(*RepositoryListRequest)(nil),   // 6: app.RepositoryListRequest
-	(*RepositoryListResponse)(nil),  // 7: app.RepositoryListResponse
-	(*RepositoryFilter)(nil),        // 8: app.RepositoryFilter
-	(*RepositoryWatchRequest)(nil),  // 9: app.RepositoryWatchRequest
-	(*RepositoryWatchResponse)(nil), // 10: app.RepositoryWatchResponse
-	(*RepositoryWatchItem)(nil),     // 11: app.RepositoryWatchItem
-	(*timestamppb.Timestamp)(nil),   // 12: google.protobuf.Timestamp
-	(*patchpb.Patch)(nil),           // 13: patch.Patch
-	(*Repository)(nil),              // 14: app.Repository
+	(*RepositoryListRequest)(nil),   // 5: app.RepositoryListRequest
+	(*RepositoryListResponse)(nil),  // 6: app.RepositoryListResponse
+	(*RepositoryFilter)(nil),        // 7: app.RepositoryFilter
+	(*RepositoryWatchRequest)(nil),  // 8: app.RepositoryWatchRequest
+	(*RepositoryWatchResponse)(nil), // 9: app.RepositoryWatchResponse
+	(*RepositoryWatchItem)(nil),     // 10: app.RepositoryWatchItem
+	(*timestamppb.Timestamp)(nil),   // 11: google.protobuf.Timestamp
+	(*Repository)(nil),              // 12: app.Repository
 }
 var file_app_repository_svc_g_proto_depIdxs = []int32{
 	1,  // 0: app.RepositoryGetRequest.ref:type_name -> app.RepositoryRef
 	3,  // 1: app.RepositoryGetRequest.select:type_name -> app.RepositorySelect
 	2,  // 2: app.RepositoryRef.by_name:type_name -> app.RepositoryRefByByName
 	1,  // 3: app.RepositoryPatchRequest.ref:type_name -> app.RepositoryRef
-	12, // 4: app.RepositoryPatchRequest.date_updated:type_name -> google.protobuf.Timestamp
-	1,  // 5: app.RepositoryApplyRequest.ref:type_name -> app.RepositoryRef
-	13, // 6: app.RepositoryApplyRequest.patch:type_name -> patch.Patch
-	8,  // 7: app.RepositoryListRequest.filters:type_name -> app.RepositoryFilter
-	14, // 8: app.RepositoryListResponse.items:type_name -> app.Repository
-	1,  // 9: app.RepositoryFilter.ref:type_name -> app.RepositoryRef
-	8,  // 10: app.RepositoryWatchRequest.filters:type_name -> app.RepositoryFilter
-	11, // 11: app.RepositoryWatchResponse.items:type_name -> app.RepositoryWatchItem
-	14, // 12: app.RepositoryWatchItem.value:type_name -> app.Repository
-	0,  // 13: app.RepositoryService.Get:input_type -> app.RepositoryGetRequest
-	4,  // 14: app.RepositoryService.Patch:input_type -> app.RepositoryPatchRequest
-	5,  // 15: app.RepositoryService.Apply:input_type -> app.RepositoryApplyRequest
-	6,  // 16: app.RepositoryService.List:input_type -> app.RepositoryListRequest
-	9,  // 17: app.RepositoryService.Watch:input_type -> app.RepositoryWatchRequest
-	14, // 18: app.RepositoryService.Get:output_type -> app.Repository
-	14, // 19: app.RepositoryService.Patch:output_type -> app.Repository
-	14, // 20: app.RepositoryService.Apply:output_type -> app.Repository
-	7,  // 21: app.RepositoryService.List:output_type -> app.RepositoryListResponse
-	10, // 22: app.RepositoryService.Watch:output_type -> app.RepositoryWatchResponse
-	18, // [18:23] is the sub-list for method output_type
-	13, // [13:18] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	11, // 4: app.RepositoryPatchRequest.date_updated:type_name -> google.protobuf.Timestamp
+	7,  // 5: app.RepositoryListRequest.filters:type_name -> app.RepositoryFilter
+	3,  // 6: app.RepositoryListRequest.select:type_name -> app.RepositorySelect
+	12, // 7: app.RepositoryListResponse.items:type_name -> app.Repository
+	1,  // 8: app.RepositoryFilter.ref:type_name -> app.RepositoryRef
+	7,  // 9: app.RepositoryWatchRequest.filters:type_name -> app.RepositoryFilter
+	10, // 10: app.RepositoryWatchResponse.items:type_name -> app.RepositoryWatchItem
+	12, // 11: app.RepositoryWatchItem.value:type_name -> app.Repository
+	0,  // 12: app.RepositoryService.Get:input_type -> app.RepositoryGetRequest
+	4,  // 13: app.RepositoryService.Patch:input_type -> app.RepositoryPatchRequest
+	5,  // 14: app.RepositoryService.List:input_type -> app.RepositoryListRequest
+	8,  // 15: app.RepositoryService.Watch:input_type -> app.RepositoryWatchRequest
+	12, // 16: app.RepositoryService.Get:output_type -> app.Repository
+	12, // 17: app.RepositoryService.Patch:output_type -> app.Repository
+	6,  // 18: app.RepositoryService.List:output_type -> app.RepositoryListResponse
+	9,  // 19: app.RepositoryService.Watch:output_type -> app.RepositoryWatchResponse
+	16, // [16:20] is the sub-list for method output_type
+	12, // [12:16] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_app_repository_svc_g_proto_init() }
@@ -1517,7 +1452,7 @@ func file_app_repository_svc_g_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_app_repository_svc_g_proto_rawDesc), len(file_app_repository_svc_g_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

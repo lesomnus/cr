@@ -9,7 +9,7 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/lesomnus/cr/internal/ent/referrerssnapshot"
+	entreferrerssnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
 	"github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/protobuf-orm/ent/dialect/sql/sqlgraph"
 	"github.com/protobuf-orm/ent/schema/field"
@@ -172,11 +172,11 @@ func (_c *ReferrersSnapshotCreate) sqlSave(ctx context.Context) (*ReferrersSnaps
 func (_c *ReferrersSnapshotCreate) createSpec() (*ReferrersSnapshot, *sqlgraph.CreateSpec) {
 	var (
 		_node = &ReferrersSnapshot{config: _c.config}
-		_spec = sqlgraph.NewCreateSpec(referrerssnapshot.Table, sqlgraph.NewFieldSpec(referrerssnapshot.FieldId, field.TypeUuid))
+		_spec = sqlgraph.NewCreateSpec(entreferrerssnapshot.Table, sqlgraph.NewFieldSpec(entreferrerssnapshot.FieldId, field.TypeUuid))
 	)
 	if _c.stored != nil {
 		_stored := &ReferrersSnapshot{config: _c.config}
-		_spec.Returning = referrerssnapshot.Columns
+		_spec.Returning = entreferrerssnapshot.Columns
 		_spec.ScanValues = _stored.scanValues
 		_spec.Assign = func(columns []string, values []any) error {
 			if err := _stored.assignValues(columns, values); err != nil {
@@ -191,31 +191,31 @@ func (_c *ReferrersSnapshotCreate) createSpec() (*ReferrersSnapshot, *sqlgraph.C
 		_spec.Id.Value = &id
 	}
 	if value, ok := _c.mutation.Repo(); ok {
-		_spec.SetField(referrerssnapshot.FieldRepo, field.TypeString, value)
+		_spec.SetField(entreferrerssnapshot.FieldRepo, field.TypeString, value)
 		_node.Repo = value
 	}
 	if value, ok := _c.mutation.Subject(); ok {
-		_spec.SetField(referrerssnapshot.FieldSubject, field.TypeString, value)
+		_spec.SetField(entreferrerssnapshot.FieldSubject, field.TypeString, value)
 		_node.Subject = value
 	}
 	if value, ok := _c.mutation.Supported(); ok {
-		_spec.SetField(referrerssnapshot.FieldSupported, field.TypeBool, value)
+		_spec.SetField(entreferrerssnapshot.FieldSupported, field.TypeBool, value)
 		_node.Supported = value
 	}
 	if value, ok := _c.mutation.Descriptors(); ok {
-		_spec.SetField(referrerssnapshot.FieldDescriptors, field.TypeBytes, value)
+		_spec.SetField(entreferrerssnapshot.FieldDescriptors, field.TypeBytes, value)
 		_node.Descriptors = value
 	}
 	if value, ok := _c.mutation.DateChecked(); ok {
-		_spec.SetField(referrerssnapshot.FieldDateChecked, field.TypeTime, value)
+		_spec.SetField(entreferrerssnapshot.FieldDateChecked, field.TypeTime, value)
 		_node.DateChecked = value
 	}
 	if value, ok := _c.mutation.DateUpdated(); ok {
-		_spec.SetField(referrerssnapshot.FieldDateUpdated, field.TypeTime, value)
+		_spec.SetField(entreferrerssnapshot.FieldDateUpdated, field.TypeTime, value)
 		_node.DateUpdated = value
 	}
 	if value, ok := _c.mutation.DateCreated(); ok {
-		_spec.SetField(referrerssnapshot.FieldDateCreated, field.TypeTime, value)
+		_spec.SetField(entreferrerssnapshot.FieldDateCreated, field.TypeTime, value)
 		_node.DateCreated = value
 	}
 	return _node, _spec

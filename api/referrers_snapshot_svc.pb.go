@@ -7,6 +7,7 @@
 package api
 
 import (
+	_ "github.com/protobuf-orm/protobuf-orm/ormpb"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -685,6 +686,7 @@ type ReferrersSnapshotListRequest struct {
 	xxx_hidden_Size    int32                       `protobuf:"varint,2,opt,name=size"`
 	xxx_hidden_After   string                      `protobuf:"bytes,3,opt,name=after"`
 	xxx_hidden_Reverse bool                        `protobuf:"varint,4,opt,name=reverse"`
+	xxx_hidden_Select  *ReferrersSnapshotSelect    `protobuf:"bytes,6,opt,name=select"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -744,6 +746,13 @@ func (x *ReferrersSnapshotListRequest) GetReverse() bool {
 	return false
 }
 
+func (x *ReferrersSnapshotListRequest) GetSelect() *ReferrersSnapshotSelect {
+	if x != nil {
+		return x.xxx_hidden_Select
+	}
+	return nil
+}
+
 func (x *ReferrersSnapshotListRequest) SetFilters(v []*ReferrersSnapshotFilter) {
 	x.xxx_hidden_Filters = &v
 }
@@ -758,6 +767,21 @@ func (x *ReferrersSnapshotListRequest) SetAfter(v string) {
 
 func (x *ReferrersSnapshotListRequest) SetReverse(v bool) {
 	x.xxx_hidden_Reverse = v
+}
+
+func (x *ReferrersSnapshotListRequest) SetSelect(v *ReferrersSnapshotSelect) {
+	x.xxx_hidden_Select = v
+}
+
+func (x *ReferrersSnapshotListRequest) HasSelect() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Select != nil
+}
+
+func (x *ReferrersSnapshotListRequest) ClearSelect() {
+	x.xxx_hidden_Select = nil
 }
 
 type ReferrersSnapshotListRequest_builder struct {
@@ -780,6 +804,15 @@ type ReferrersSnapshotListRequest_builder struct {
 	// from the other end. A cursor is of the way it was read, so the next page
 	// carries on that way, and one of the other way is refused.
 	Reverse bool
+	// Which fields of each row to answer with, and which edges filled and how
+	// deep, as a Get's select says it. Unset is what a list answers without
+	// one. Each row is read as a Get of it with this select would read it, each
+	// edge through what the caller may see of its entity; a list costs one
+	// read for the rows and one for each edge selected, at any depth, however
+	// many rows the page holds.
+	//
+	// Field 6 in every entity: 5 is the order's, declared or not.
+	Select *ReferrersSnapshotSelect
 }
 
 func (b0 ReferrersSnapshotListRequest_builder) Build() *ReferrersSnapshotListRequest {
@@ -790,6 +823,7 @@ func (b0 ReferrersSnapshotListRequest_builder) Build() *ReferrersSnapshotListReq
 	x.xxx_hidden_Size = b.Size
 	x.xxx_hidden_After = b.After
 	x.xxx_hidden_Reverse = b.Reverse
+	x.xxx_hidden_Select = b.Select
 	return m0
 }
 
@@ -1013,12 +1047,12 @@ var File_app_referrers_snapshot_svc_g_proto protoreflect.FileDescriptor
 
 const file_app_referrers_snapshot_svc_g_proto_rawDesc = "" +
 	"\n" +
-	"\"app/referrers_snapshot_svc.g.proto\x12\x03app\x1a\x1capp/referrers_snapshot.proto\"\x80\x01\n" +
+	"\"app/referrers_snapshot_svc.g.proto\x12\x03app\x1a\x1capp/referrers_snapshot.proto\x1a\torm.proto\"\x80\x01\n" +
 	"\x1bReferrersSnapshotGetRequest\x12+\n" +
 	"\x03ref\x18\x01 \x01(\v2\x19.app.ReferrersSnapshotRefR\x03ref\x124\n" +
-	"\x06select\x18\x02 \x01(\v2\x1c.app.ReferrersSnapshotSelectR\x06select\"v\n" +
-	"\x14ReferrersSnapshotRef\x12\x10\n" +
-	"\x02id\x18\x01 \x01(\fH\x00R\x02id\x12E\n" +
+	"\x06select\x18\x02 \x01(\v2\x1c.app.ReferrersSnapshotSelectR\x06select\"~\n" +
+	"\x14ReferrersSnapshotRef\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\fB\x06\xea\x82\x16\x02\x10@H\x00R\x02id\x12E\n" +
 	"\n" +
 	"by_subject\x18\b \x01(\v2$.app.ReferrersSnapshotRefByBySubjectH\x00R\tbySubjectB\x05\n" +
 	"\x03key\"O\n" +
@@ -1034,12 +1068,13 @@ const file_app_referrers_snapshot_svc_g_proto_rawDesc = "" +
 	"\vdescriptors\x18\v \x01(\bR\vdescriptors\x12!\n" +
 	"\fdate_checked\x18\f \x01(\bR\vdateChecked\x12!\n" +
 	"\fdate_updated\x18\r \x01(\bR\vdateUpdated\x12!\n" +
-	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xaf\x01\n" +
+	"\fdate_created\x18\x0f \x01(\bR\vdateCreated\"\xe5\x01\n" +
 	"\x1cReferrersSnapshotListRequest\x126\n" +
 	"\afilters\x18\x01 \x03(\v2\x1c.app.ReferrersSnapshotFilterR\afilters\x12\x19\n" +
 	"\x04size\x18\x02 \x01(\x05B\x05\xaa\x01\x02\b\x02R\x04size\x12\x1b\n" +
 	"\x05after\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x05after\x12\x1f\n" +
-	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\"h\n" +
+	"\areverse\x18\x04 \x01(\bB\x05\xaa\x01\x02\b\x02R\areverse\x124\n" +
+	"\x06select\x18\x06 \x01(\v2\x1c.app.ReferrersSnapshotSelectR\x06select\"h\n" +
 	"\x1dReferrersSnapshotListResponse\x12,\n" +
 	"\x05items\x18\x01 \x03(\v2\x16.app.ReferrersSnapshotR\x05items\x12\x19\n" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"t\n" +
@@ -1067,17 +1102,18 @@ var file_app_referrers_snapshot_svc_g_proto_depIdxs = []int32{
 	3, // 1: app.ReferrersSnapshotGetRequest.select:type_name -> app.ReferrersSnapshotSelect
 	2, // 2: app.ReferrersSnapshotRef.by_subject:type_name -> app.ReferrersSnapshotRefByBySubject
 	6, // 3: app.ReferrersSnapshotListRequest.filters:type_name -> app.ReferrersSnapshotFilter
-	7, // 4: app.ReferrersSnapshotListResponse.items:type_name -> app.ReferrersSnapshot
-	1, // 5: app.ReferrersSnapshotFilter.ref:type_name -> app.ReferrersSnapshotRef
-	0, // 6: app.ReferrersSnapshotService.Get:input_type -> app.ReferrersSnapshotGetRequest
-	4, // 7: app.ReferrersSnapshotService.List:input_type -> app.ReferrersSnapshotListRequest
-	7, // 8: app.ReferrersSnapshotService.Get:output_type -> app.ReferrersSnapshot
-	5, // 9: app.ReferrersSnapshotService.List:output_type -> app.ReferrersSnapshotListResponse
-	8, // [8:10] is the sub-list for method output_type
-	6, // [6:8] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	3, // 4: app.ReferrersSnapshotListRequest.select:type_name -> app.ReferrersSnapshotSelect
+	7, // 5: app.ReferrersSnapshotListResponse.items:type_name -> app.ReferrersSnapshot
+	1, // 6: app.ReferrersSnapshotFilter.ref:type_name -> app.ReferrersSnapshotRef
+	0, // 7: app.ReferrersSnapshotService.Get:input_type -> app.ReferrersSnapshotGetRequest
+	4, // 8: app.ReferrersSnapshotService.List:input_type -> app.ReferrersSnapshotListRequest
+	7, // 9: app.ReferrersSnapshotService.Get:output_type -> app.ReferrersSnapshot
+	5, // 10: app.ReferrersSnapshotService.List:output_type -> app.ReferrersSnapshotListResponse
+	9, // [9:11] is the sub-list for method output_type
+	7, // [7:9] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_app_referrers_snapshot_svc_g_proto_init() }
