@@ -56,6 +56,7 @@ import (
 	"github.com/lesomnus/cr/index/entindex"
 	"github.com/lesomnus/cr/internal/ent"
 	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
+	"github.com/lesomnus/cr/server/pd"
 )
 
 func main() {
@@ -134,11 +135,11 @@ func main() {
 	// `cmd`: the two entry points are separate on purpose.
 	srv := drpc.NewServer(gw,
 		drpc.ChainUnaryInterceptor(
-			pdauth.InterceptorUnary(pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
+			pdauth.InterceptorUnary(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
 			gate.Unary(s.Policy),
 		),
 		drpc.ChainStreamInterceptor(
-			pdauth.InterceptorStream(pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
+			pdauth.InterceptorStream(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
 			gate.Stream(s.Policy),
 		),
 	)
