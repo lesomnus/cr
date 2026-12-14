@@ -72,7 +72,7 @@ the previous app, runs the real migration twice, and checks that its tenant,
 holder and existing audit payloads survive and that a new audited write works.
 The fixture records the source revision that produced it. Schema upgrades still
 need the normal migration before serving: the current payday adds audit columns
-and its Access, Owed and RowSeal tables. The migration preserves old indexes;
+(the nullable `reason` among them) and its Access, Owed and RowSeal tables. The migration preserves old indexes;
 regenerated indexes now honor the names declared in the proto schema, so an old
 database can retain equivalent indexes under their previous names.
 

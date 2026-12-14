@@ -76,11 +76,7 @@ func (s ManifestServiceServer) narrow(ctx context.Context, p predicate.Manifest)
 }
 
 func (s ManifestServiceServer) Get(ctx context.Context, req *api.ManifestGetRequest) (*api.Manifest, error) {
-	p, err := ManifestPick(req.GetRef())
-	if err != nil {
-		return nil, err
-	}
-	p, err = s.narrow(ctx, p)
+	p, err := ManifestPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -187,4 +183,16 @@ func ManifestPick(req *api.ManifestRef) (predicate.Manifest, error) {
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// ManifestPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a Manifest is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func ManifestPickWithin(ctx context.Context, scope Scope, req *api.ManifestRef) (predicate.Manifest, error) {
+	p, err := ManifestPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return ManifestNarrow(ctx, scope, p)
 }

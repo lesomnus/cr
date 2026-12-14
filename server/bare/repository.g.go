@@ -19,6 +19,7 @@ import (
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
 	proto "google.golang.org/protobuf/proto"
+	time "time"
 	uuid "uuid"
 )
 
@@ -100,12 +101,25 @@ func (s RepositoryServiceServer) image(v *api.Repository) *api.Repository {
 	out := proto.Clone(v).(*api.Repository)
 	return out
 }
-func (s RepositoryServiceServer) Get(ctx context.Context, req *api.RepositoryGetRequest) (*api.Repository, error) {
-	p, err := RepositoryPick(req.GetRef())
+func (s RepositoryServiceServer) stamp(ctx context.Context, p predicate.Repository) (time.Time, error) {
+	q := s.Db.Repository.Query().Where(p).Select(entRepository.FieldDateUpdated)
+	q.Modify(func(q *sql.Selector) {
+		if s.Db.Dialect() != dialect.SQLite {
+			q.ForUpdate()
+		}
+	})
+	v, err := q.Only(ctx)
 	if err != nil {
-		return nil, err
+		if ent.IsNotFound(err) {
+			return s.now(), nil
+		}
+		return time.Time{}, err
 	}
-	p, err = s.narrow(ctx, p)
+	return stampAfter(s.now(), v.DateUpdated), nil
+}
+
+func (s RepositoryServiceServer) Get(ctx context.Context, req *api.RepositoryGetRequest) (*api.Repository, error) {
+	p, err := RepositoryPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -227,6 +241,25 @@ var repositoryOrmEntity = ormpatch.MustEntityOf(api.File_app_repository_proto, "
 var repositoryPatchColumns = entpatch.Columns{
 	1: entRepository.FieldId, 5: entRepository.FieldName, 6: entRepository.FieldDesc, 13: entRepository.FieldDateUpdated, 15: entRepository.FieldDateCreated}
 
+func (s RepositoryServiceServer) key(ctx context.Context, db *ent.Client, ref *api.RepositoryRef) (uuid.UUID, error) {
+	if ref.HasId() {
+		return RepositoryGetKey(ctx, db, ref)
+	}
+	var z uuid.UUID
+	p, err := RepositoryPickWithin(ctx, s.Scope, ref)
+	if err != nil {
+		return z, err
+	}
+	v, err := db.Repository.Query().Where(p).OnlyId(ctx)
+	if err != nil {
+		if ent.IsNotFound(err) {
+			return z, status.Error(codes.NotFound, "Repository not found")
+		}
+		return z, err
+	}
+	return v, nil
+}
+
 func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryRef, doc *patchpb.Patch, by string) (*api.Repository, error) {
 	plan := &ormpatch.Plan{Entity: repositoryOrmEntity}
 	if doc != nil {
@@ -265,7 +298,7 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 	st := s
 	st.Db = tx.Db
 
-	k, err := RepositoryGetKey(ctx, st.Db, ref)
+	k, err := s.key(ctx, st.Db, ref)
 	if err != nil {
 		return nil, err
 	}
@@ -312,7 +345,11 @@ func (s RepositoryServiceServer) apply(ctx context.Context, ref *api.RepositoryR
 		}
 		q.Modify(mod)
 		if !plan.WritesTo(13) {
-			q.SetDateUpdated(st.now())
+			next, err := st.stamp(ctx, p)
+			if err != nil {
+				return nil, err
+			}
+			q.SetDateUpdated(next)
 		}
 		tx.Writing()
 		if n, err := q.Save(ctx); err != nil {
@@ -381,4 +418,16 @@ func RepositoryPick(req *api.RepositoryRef) (predicate.Repository, error) {
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// RepositoryPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a Repository is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func RepositoryPickWithin(ctx context.Context, scope Scope, req *api.RepositoryRef) (predicate.Repository, error) {
+	p, err := RepositoryPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return RepositoryNarrow(ctx, scope, p)
 }
