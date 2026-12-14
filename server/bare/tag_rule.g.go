@@ -124,7 +124,11 @@ func (s TagRuleServiceServer) image(v *api.TagRule) *api.TagRule {
 func (s TagRuleServiceServer) stamp(ctx context.Context, p predicate.TagRule) (time.Time, error) {
 	q := s.Db.TagRule.Query().Where(p).Select(entTagRule.FieldDateUpdated)
 	q.Modify(func(q *sql.Selector) {
-		if s.Db.Dialect() != dialect.SQLite {
+		switch s.Db.Dialect() {
+		case dialect.SQLite:
+		case dialect.Postgres:
+			q.For(sql.LockNoKeyUpdate)
+		default:
 			q.ForUpdate()
 		}
 	})

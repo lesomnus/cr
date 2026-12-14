@@ -104,7 +104,11 @@ func (s RepositoryServiceServer) image(v *api.Repository) *api.Repository {
 func (s RepositoryServiceServer) stamp(ctx context.Context, p predicate.Repository) (time.Time, error) {
 	q := s.Db.Repository.Query().Where(p).Select(entRepository.FieldDateUpdated)
 	q.Modify(func(q *sql.Selector) {
-		if s.Db.Dialect() != dialect.SQLite {
+		switch s.Db.Dialect() {
+		case dialect.SQLite:
+		case dialect.Postgres:
+			q.For(sql.LockNoKeyUpdate)
+		default:
 			q.ForUpdate()
 		}
 	})
