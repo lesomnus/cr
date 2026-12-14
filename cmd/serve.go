@@ -314,7 +314,7 @@ func (s *Server) serveHttp(ctx context.Context, c Config, g *grpc.Server) (*http
 		return nil, nil
 	}
 
-	h, err := web.New(c.Server.Http, g)
+	h, err := web.New(c.Server, g)
 	if err != nil {
 		return nil, err
 	}

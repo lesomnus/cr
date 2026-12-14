@@ -28,11 +28,11 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/goccy/go-yaml v1.19.2
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/lesomnus/flob v0.0.0-20261106051557-b60bac0c88f4
+	github.com/lesomnus/flob v0.0.0-20261212203925-69abd1e40043
 	github.com/lesomnus/grpc-dgram v0.0.0-20260912133542-a7366077bf6f
 	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
 	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
-	github.com/lesomnus/payday v0.0.0-20261206215041-515c2eb1741e
+	github.com/lesomnus/payday v0.0.0-20261213210609-7eeb8aaf478f
 	github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
 	github.com/lesomnus/xli/cfg v0.1.4-0.20261123042429-3e6291b33598
@@ -43,7 +43,7 @@ require (
 	github.com/opencontainers/image-spec v1.1.1
 	github.com/protobuf-orm/ent v0.0.0-20261203085750-c79547f25d0a
 	github.com/protobuf-orm/protobuf-orm v0.0.0-20261202191731-2dc3819c8430
-	github.com/protobuf-orm/protoc-gen-orm-ent/runtime v0.0.0-20261203111959-99cb018e6524
+	github.com/protobuf-orm/protoc-gen-orm-ent/runtime v0.0.0-20261213143016-d9c87bb622ec
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/runtime v0.73.0
 	go.opentelemetry.io/otel v1.48.0
@@ -58,11 +58,11 @@ require (
 
 require (
 	ariga.io/atlas v1.3.0 // indirect
-	cel.dev/cel-go v0.32.0 // indirect
+	cel.dev/cel-go v0.33.4 // indirect
 	cel.dev/expr v0.26.0 // indirect
-	connectrpc.com/connect v1.19.1 // indirect
+	connectrpc.com/connect/v2 v2.0.0 // indirect
 	connectrpc.com/cors v0.1.0 // indirect
-	connectrpc.com/vanguard v0.4.0 // indirect
+	connectrpc.com/vanguard v0.6.0 // indirect
 	filippo.io/age v1.3.2 // indirect
 	filippo.io/hpke v0.4.0 // indirect
 	github.com/Azure/go-ntlmssp v0.1.1 // indirect
@@ -108,7 +108,7 @@ require (
 	github.com/notaryproject/tspclient-go v1.0.0 // indirect
 	github.com/petermattis/goid v0.0.0-20260113132338-7c7de50cc741 // indirect
 	github.com/protobuf-orm/protobuf-merge v0.0.0-20261125032619-9acf880182c7 // indirect
-	github.com/protobuf-orm/protoc-gen-orm-ent v0.0.0-20261203111959-99cb018e6524 // indirect
+	github.com/protobuf-orm/protoc-gen-orm-ent v0.0.0-20261213143016-d9c87bb622ec // indirect
 	github.com/protobuf-orm/protoc-gen-orm-go v0.0.0-20261202191629-165acd237828 // indirect
 	github.com/protobuf-orm/protoc-gen-orm-service v0.0.0-20261203111537-fbd22dfecfd7 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
@@ -135,10 +135,10 @@ require (
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	go.opentelemetry.io/proto/slim/otlp v1.11.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/term v0.48.0 // indirect

@@ -76,11 +76,7 @@ func (s ReferrersSnapshotServiceServer) narrow(ctx context.Context, p predicate.
 }
 
 func (s ReferrersSnapshotServiceServer) Get(ctx context.Context, req *api.ReferrersSnapshotGetRequest) (*api.ReferrersSnapshot, error) {
-	p, err := ReferrersSnapshotPick(req.GetRef())
-	if err != nil {
-		return nil, err
-	}
-	p, err = s.narrow(ctx, p)
+	p, err := ReferrersSnapshotPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -178,4 +174,16 @@ func ReferrersSnapshotPick(req *api.ReferrersSnapshotRef) (predicate.ReferrersSn
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// ReferrersSnapshotPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a ReferrersSnapshot is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func ReferrersSnapshotPickWithin(ctx context.Context, scope Scope, req *api.ReferrersSnapshotRef) (predicate.ReferrersSnapshot, error) {
+	p, err := ReferrersSnapshotPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return ReferrersSnapshotNarrow(ctx, scope, p)
 }

@@ -76,11 +76,7 @@ func (s TagServiceServer) narrow(ctx context.Context, p predicate.Tag) (predicat
 }
 
 func (s TagServiceServer) Get(ctx context.Context, req *api.TagGetRequest) (*api.Tag, error) {
-	p, err := TagPick(req.GetRef())
-	if err != nil {
-		return nil, err
-	}
-	p, err = s.narrow(ctx, p)
+	p, err := TagPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -181,4 +177,16 @@ func TagPick(req *api.TagRef) (predicate.Tag, error) {
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// TagPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a Tag is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func TagPickWithin(ctx context.Context, scope Scope, req *api.TagRef) (predicate.Tag, error) {
+	p, err := TagPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return TagNarrow(ctx, scope, p)
 }

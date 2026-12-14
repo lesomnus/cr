@@ -76,11 +76,7 @@ func (s ManifestBlobServiceServer) narrow(ctx context.Context, p predicate.Manif
 }
 
 func (s ManifestBlobServiceServer) Get(ctx context.Context, req *api.ManifestBlobGetRequest) (*api.ManifestBlob, error) {
-	p, err := ManifestBlobPick(req.GetRef())
-	if err != nil {
-		return nil, err
-	}
-	p, err = s.narrow(ctx, p)
+	p, err := ManifestBlobPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -170,4 +166,16 @@ func ManifestBlobPick(req *api.ManifestBlobRef) (predicate.ManifestBlob, error) 
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// ManifestBlobPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a ManifestBlob is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func ManifestBlobPickWithin(ctx context.Context, scope Scope, req *api.ManifestBlobRef) (predicate.ManifestBlob, error) {
+	p, err := ManifestBlobPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return ManifestBlobNarrow(ctx, scope, p)
 }

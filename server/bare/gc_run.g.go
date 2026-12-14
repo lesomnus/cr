@@ -76,11 +76,7 @@ func (s GcRunServiceServer) narrow(ctx context.Context, p predicate.GcRun) (pred
 }
 
 func (s GcRunServiceServer) Get(ctx context.Context, req *api.GcRunGetRequest) (*api.GcRun, error) {
-	p, err := GcRunPick(req.GetRef())
-	if err != nil {
-		return nil, err
-	}
-	p, err = s.narrow(ctx, p)
+	p, err := GcRunPickWithin(ctx, s.Scope, req.GetRef())
 	if err != nil {
 		return nil, err
 	}
@@ -193,4 +189,16 @@ func GcRunPick(req *api.GcRunRef) (predicate.GcRun, error) {
 	default:
 		return nil, status.Errorf(codes.Unimplemented, "unknown type of key: %s", req.WhichKey())
 	}
+}
+
+// GcRunPickWithin answers with the predicate `req` selects on, narrowed
+// by `scope` as a read of a GcRun is, and with every row `req` names
+// it through narrowed by `scope` as a read of that row's entity is. A name
+// through a row `scope` keeps from the caller selects no row.
+func GcRunPickWithin(ctx context.Context, scope Scope, req *api.GcRunRef) (predicate.GcRun, error) {
+	p, err := GcRunPick(req)
+	if err != nil {
+		return nil, err
+	}
+	return GcRunNarrow(ctx, scope, p)
 }
