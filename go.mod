@@ -28,11 +28,11 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/goccy/go-yaml v1.19.2
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/lesomnus/flob v0.0.0-20261212203925-69abd1e40043
-	github.com/lesomnus/grpc-dgram v0.0.0-20260912133542-a7366077bf6f
+	github.com/lesomnus/flob v0.0.0-20261214094509-51fc61baa577
+	github.com/lesomnus/grpc-dgram v0.0.0-20261212202455-c5419a2b2198
 	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
 	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
-	github.com/lesomnus/payday v0.0.0-20261214203857-fe85c6c5eab9
+	github.com/lesomnus/payday c05cf02b298e
 	github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
 	github.com/lesomnus/xli/cfg v0.1.4-0.20261123042429-3e6291b33598
@@ -51,8 +51,8 @@ require (
 	go.opentelemetry.io/otel/sdk/metric v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
 	golang.org/x/sync v0.25.0
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972
-	google.golang.org/grpc v1.85.0
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006
+	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )
 
