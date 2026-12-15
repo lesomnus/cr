@@ -32,7 +32,7 @@ require (
 	github.com/lesomnus/grpc-dgram v0.0.0-20260912133542-a7366077bf6f
 	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
 	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
-	github.com/lesomnus/payday v0.0.0-20261214040635-769b32e9c41b
+	github.com/lesomnus/payday v0.0.0-20261214203857-fe85c6c5eab9
 	github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
 	github.com/lesomnus/xli/cfg v0.1.4-0.20261123042429-3e6291b33598
@@ -74,6 +74,7 @@ require (
 	github.com/bufbuild/protocompile v0.14.2-0.20260716165721-bb5762d29672 // indirect
 	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
+	github.com/coreos/go-oidc/v3 v3.20.0 // indirect
 	github.com/ettle/strcase v0.2.0 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/fxamacker/cbor/v2 v2.8.0 // indirect
