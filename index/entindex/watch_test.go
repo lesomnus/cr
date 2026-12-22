@@ -61,7 +61,7 @@ func newHarness(t *testing.T, scope bare.Scope, outbox bool, broker watch.Broker
 	require.NoError(t, err)
 	s := sink.WithWatch(w)
 	guard := (config.ServerConfig{}).Guard(nil)
-	resources, err := pd.Resources(w, pd.ResourceProjector(rows, scope, guard))
+	resources, err := pd.Resources(w, sink.ResourceProjector(guard))
 	require.NoError(t, err)
 	// A watch sends rows read as somebody, so the stream needs a caller: here
 	// one with the whole grant, as serve's authentication gives an operator.

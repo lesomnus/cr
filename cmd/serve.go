@@ -258,7 +258,21 @@ func (s *Server) Grpc(ctx context.Context, c Config, opts ...grpc.ServerOption) 
 	// -- read off the same configuration rather than written out again, which
 	// is the only way the two stay in step. What they enforce by looking at
 	// the method gRPC dispatched, this enforces per row.
-	resources, err := pd.Resources(s.Watch, pd.ResourceProjector(s.Ent, pd.Wall(), c.Server.Guard(s.Policy)))
+	//
+	// The scope is that of the sink Walled stands on, found through the stack
+	// rather than written out a second time, so a row is sent to whoever that
+	// sink's reads would show it to. A sink with no scope would send every
+	// tenant's rows to anybody the guard lets in, so it is refused here.
+	walled, ok := app.Find[pd.Sink](s.Walled)
+	if !ok {
+		return nil, errors.New("resource watch: Walled does not lead to a pd.Sink")
+	}
+	if walled.Store.Scope == nil {
+		return nil, errors.New("resource watch: the sink Walled stands on has no scope: build it with bare.WithScope(pd.Wall())")
+	}
+
+	guard := c.Server.Guard(s.Policy)
+	resources, err := pd.Resources(s.Watch, walled.ResourceProjector(guard), resource.WithGuard(guard))
 	if err != nil {
 		return nil, err
 	}

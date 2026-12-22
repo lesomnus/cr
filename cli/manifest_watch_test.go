@@ -16,6 +16,7 @@ import (
 	"github.com/lesomnus/payday/auth"
 	"github.com/lesomnus/payday/config"
 	"github.com/lesomnus/payday/pdpb"
+	"github.com/lesomnus/payday/pdtest"
 	"github.com/opencontainers/go-digest"
 	specs "github.com/opencontainers/image-spec/specs-go"
 	v1 "github.com/opencontainers/image-spec/specs-go/v1"
@@ -102,4 +103,77 @@ func TestRegistryManifestCreationWatch(t *testing.T) {
 	require.Equal(t, "prod", secondValue.GetRepo())
 	require.Equal(t, firstValue.GetDigest(), secondValue.GetDigest())
 	require.NotEqual(t, firstValue.GetId(), secondValue.GetId())
+}
+
+// A subscriber is sent the rows of its own tenant and never another's, whoever
+// writes first: the stream is held to the wall Get and List are behind.
+func TestResourceWatchKeepsTenantsApart(t *testing.T) {
+	c := cmd.Config{
+		Db:    config.DbConfig{Driver: "sqlite3", Dsn: fmt.Sprintf("file:%s/cr.db?_pragma=journal_mode(WAL)", t.TempDir())},
+		Watch: config.WatchConfig{Broker: config.BrokerMemory},
+	}
+	s, err := cmd.Build(t.Context(), c)
+	require.NoError(t, err)
+	t.Cleanup(func() { s.Close() })
+	require.NoError(t, Migrate(t.Context(), s))
+	s.Auth = auth.PlainInProcess()
+	g, err := s.Grpc(t.Context(), c)
+	require.NoError(t, err)
+	conn := pdtest.Serve(t, g)
+	holders := api.NewHolderServiceClient(conn)
+
+	type subscriber struct {
+		ctx    context.Context
+		tenant *api.Tenant
+		stream grpc.ServerStreamingClient[pdpb.WatchEvent]
+	}
+	subscribe := func(alias string) subscriber {
+		t.Helper()
+		tenant, err := s.Ungated.Tenant().Add(t.Context(), api.TenantAddRequest_builder{Alias: alias}.Build())
+		require.NoError(t, err)
+		_, err = s.Ungated.Holder().Add(t.Context(), api.HolderAddRequest_builder{Tenant: tenant.Ref(), Alias: "admin"}.Build())
+		require.NoError(t, err)
+		ctx, cancel := context.WithTimeout(metadata.AppendToOutgoingContext(t.Context(), "authorization", "Plain @"+alias+"/admin"), 10*time.Second)
+		t.Cleanup(cancel)
+		stream, err := pdpb.NewResourceServiceClient(conn).Watch(ctx, pdpb.WatchRequest_builder{
+			Filter: `has(event.value) && type(event.value) == app.Holder && event.kind == payday.CHANGE_KIND_CREATED`,
+		}.Build())
+		require.NoError(t, err)
+		_, err = stream.Header()
+		require.NoError(t, err)
+		return subscriber{ctx, tenant, stream}
+	}
+	a, b := subscribe("alpha"), subscribe("beta")
+	add := func(v subscriber, alias string) *api.Holder {
+		t.Helper()
+		h, err := holders.Add(v.ctx, api.HolderAddRequest_builder{Tenant: v.tenant.Ref(), Alias: alias}.Build())
+		require.NoError(t, err)
+		return h
+	}
+	// Events come in the order of the writes, so a row of the other tenant
+	// that was let through would arrive before the one expected.
+	b1 := add(b, "one")
+	a1 := add(a, "one")
+	a2 := add(a, "two")
+	b2 := add(b, "two")
+	for _, tt := range []struct {
+		to     subscriber
+		wanted []*api.Holder
+		hidden *api.Holder
+	}{
+		{a, []*api.Holder{a1, a2}, b1},
+		{b, []*api.Holder{b1, b2}, a1},
+	} {
+		for _, want := range tt.wanted {
+			event, err := tt.to.stream.Recv()
+			require.NoError(t, err)
+			got := &api.Holder{}
+			require.NoError(t, event.GetValue().UnmarshalTo(got))
+			require.Equal(t, want.GetId(), got.GetId())
+			require.Equal(t, tt.to.tenant.GetId(), got.GetTenant().GetId())
+		}
+		// And Get says the same of the row the stream left out.
+		_, err := holders.Get(tt.to.ctx, api.HolderGetRequest_builder{Ref: tt.hidden.Ref()}.Build())
+		require.Equal(t, codes.NotFound, status.Code(err))
+	}
 }
