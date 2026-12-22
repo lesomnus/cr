@@ -92,7 +92,10 @@ func TestPostgresManifestCreationWatch(t *testing.T) {
 			}))
 			api.RegisterManifestServiceServer(g, b.Ungated.Manifest())
 			guard := c.Server.Guard(nil)
-			resources, err := pd.Resources(b.Watch, pd.ResourceProjector(b.Ent, nil, guard))
+			// The sink with no wall, as the Manifest service above is served.
+			sink, ok := api.Find[pd.Sink](b.Ungated)
+			require.True(t, ok)
+			resources, err := pd.Resources(b.Watch, sink.ResourceProjector(guard))
 			require.NoError(t, err)
 			pdpb.RegisterResourceServiceServer(g, resources)
 			l := bufconn.Listen(1 << 20)
