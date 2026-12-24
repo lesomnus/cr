@@ -907,11 +907,15 @@ func (b0 ReferrersSnapshotListResponse_builder) Build() *ReferrersSnapshotListRe
 	return m0
 }
 
+// ReferrersSnapshotFilter is one thing a list of ReferrersSnapshots is asked for: the rows
+// that all it says is true of. A field compared for equality has the number
+// of the entity's own field, `ref` that of the key, and the two that bound a
+// field numbered n are 1000 + 2n and 1001 + 2n.
 type ReferrersSnapshotFilter struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Ref         *ReferrersSnapshotRef  `protobuf:"bytes,1,opt,name=ref"`
-	xxx_hidden_Repo        *string                `protobuf:"bytes,2,opt,name=repo"`
-	xxx_hidden_Subject     *string                `protobuf:"bytes,3,opt,name=subject"`
+	xxx_hidden_Repo        *string                `protobuf:"bytes,8,opt,name=repo"`
+	xxx_hidden_Subject     *string                `protobuf:"bytes,9,opt,name=subject"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -1080,8 +1084,8 @@ const file_app_referrers_snapshot_svc_g_proto_rawDesc = "" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"t\n" +
 	"\x17ReferrersSnapshotFilter\x12+\n" +
 	"\x03ref\x18\x01 \x01(\v2\x19.app.ReferrersSnapshotRefR\x03ref\x12\x12\n" +
-	"\x04repo\x18\x02 \x01(\tR\x04repo\x12\x18\n" +
-	"\asubject\x18\x03 \x01(\tR\asubject2\xaa\x01\n" +
+	"\x04repo\x18\b \x01(\tR\x04repo\x12\x18\n" +
+	"\asubject\x18\t \x01(\tR\asubject2\xaa\x01\n" +
 	"\x18ReferrersSnapshotService\x12?\n" +
 	"\x03Get\x12 .app.ReferrersSnapshotGetRequest\x1a\x16.app.ReferrersSnapshot\x12M\n" +
 	"\x04List\x12!.app.ReferrersSnapshotListRequest\x1a\".app.ReferrersSnapshotListResponseB\x1cZ\x1agithub.com/lesomnus/cr/apib\beditionsp\xe8\a"

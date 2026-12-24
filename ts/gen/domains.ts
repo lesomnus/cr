@@ -54,6 +54,9 @@ export const RepositoryDomain = 8
 /** The domain identifiers of app.RowSeal carry. */
 export const RowSealDomain = 255
 
+/** The domain identifiers of app.StoreMark carry. */
+export const StoreMarkDomain = 253
+
 /** The domain identifiers of app.Tag carry. */
 export const TagDomain = 11
 
@@ -79,6 +82,7 @@ pdid.register("app.Owed", OwedDomain, "owed")
 pdid.register("app.ReferrersSnapshot", ReferrersSnapshotDomain, "referrers-snapshot")
 pdid.register("app.Repository", RepositoryDomain, "repository")
 pdid.register("app.RowSeal", RowSealDomain, "row-seal")
+pdid.register("app.StoreMark", StoreMarkDomain, "store-mark")
 pdid.register("app.Tag", TagDomain, "tag")
 pdid.register("app.TagRule", TagRuleDomain, "tag-rule")
 pdid.register("app.Tenant", TenantDomain, "tenant")

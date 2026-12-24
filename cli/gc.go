@@ -8,7 +8,6 @@ import (
 	"github.com/lesomnus/xli"
 	"github.com/lesomnus/xli/flg"
 	"github.com/protobuf-orm/ent/dialect"
-	entschema "github.com/protobuf-orm/ent/dialect/sql/schema"
 
 	"github.com/lesomnus/cr/auth"
 	"github.com/lesomnus/cr/auth/entpolicy"
@@ -17,7 +16,6 @@ import (
 	"github.com/lesomnus/cr/gc/entruns"
 	"github.com/lesomnus/cr/index/entindex"
 	"github.com/lesomnus/cr/index/rebuild"
-	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
 )
 
 // open builds the server's database, the index over it and the stores, the
@@ -30,7 +28,7 @@ func open(ctx context.Context, c *cmd.Config) (*cmd.Server, *entindex.Index, fun
 	if c.Db.Migrate {
 		err = Migrate(ctx, s)
 	} else {
-		err = entschema.Check(ctx, s.Db, s.Dialect, entmigrate.Tables)
+		err = Check(ctx, s)
 	}
 	if err != nil {
 		s.Close()

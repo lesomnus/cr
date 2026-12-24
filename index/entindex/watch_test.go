@@ -256,7 +256,7 @@ func TestWatchValidationAndRefCompatibility(t *testing.T) {
 	events, err := disabled.resources.Watch(ctx, pdpb.WatchRequest_builder{}.Build())
 	require.NoError(t, err)
 	_, err = events.Recv()
-	require.Equal(t, codes.Unavailable, status.Code(err))
+	require.Equal(t, codes.Unimplemented, status.Code(err))
 
 	cut := newHarness(t, nil, false, disconnected{})
 	events = cut.created(t, manifestCreations)

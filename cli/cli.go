@@ -28,11 +28,14 @@ import (
 	"github.com/lesomnus/xli/cfg"
 	"github.com/lesomnus/xli/flg"
 	"github.com/lesomnus/xli/mode"
+	entschema "github.com/protobuf-orm/ent/dialect/sql/schema"
 
 	"github.com/lesomnus/payday/pdcmd"
+	"github.com/lesomnus/payday/valid"
 
 	"github.com/lesomnus/cr/cmd"
 	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
+	"github.com/lesomnus/cr/server/pd"
 )
 
 // Cmd is this app's own command line: what payday supplies, plus whatever the
@@ -109,6 +112,22 @@ func located(l *cfg.Loader[cmd.Config], c *cmd.Config) xli.Handler {
 // It is here and not on `cmd.Server` because this is the call that links the
 // migration engine, and `cmd` is what an app's sandbox imports. A sandbox does
 // not migrate: there is no database there that outlives the page.
+//
+// The database then says which payday migrated it, which is what [Check] asks;
+// one that is another app's or a newer payday's is refused before it is
+// touched.
 func Migrate(ctx context.Context, s *cmd.Server) error {
-	return entmigrate.NewSchema(s.Drv).Create(ctx)
+	return valid.Migrate(ctx, s.Db, s.Dialect, pd.App, func(ctx context.Context) error {
+		return entmigrate.NewSchema(s.Drv).Create(ctx)
+	})
+}
+
+// Check refuses a database that this build has not migrated: what it says of
+// itself first, since of another app's database the shape says only that every
+// table is missing, and then its shape.
+func Check(ctx context.Context, s *cmd.Server) error {
+	if err := valid.Store(ctx, s.Db, s.Dialect, pd.App); err != nil {
+		return err
+	}
+	return entschema.Check(ctx, s.Db, s.Dialect, entmigrate.Tables)
 }

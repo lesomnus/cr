@@ -41,6 +41,8 @@ import (
 
 	entrowseal "github.com/lesomnus/cr/internal/ent/rowseal"
 
+	entstoremark "github.com/lesomnus/cr/internal/ent/storemark"
+
 	enttag "github.com/lesomnus/cr/internal/ent/tag"
 
 	enttagrule "github.com/lesomnus/cr/internal/ent/tagrule"
@@ -120,6 +122,7 @@ func checkColumn(t, c string) error {
 			entreferrerssnapshot.Table: entreferrerssnapshot.ValidColumn,
 			entrepository.Table:        entrepository.ValidColumn,
 			entrowseal.Table:           entrowseal.ValidColumn,
+			entstoremark.Table:         entstoremark.ValidColumn,
 			enttag.Table:               enttag.ValidColumn,
 			enttagrule.Table:           enttagrule.ValidColumn,
 			enttenant.Table:            enttenant.ValidColumn,

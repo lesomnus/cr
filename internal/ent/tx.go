@@ -40,6 +40,8 @@ type Tx struct {
 	Repository *RepositoryClient
 	// RowSeal is the client for interacting with the RowSeal builders.
 	RowSeal *RowSealClient
+	// StoreMark is the client for interacting with the StoreMark builders.
+	StoreMark *StoreMarkClient
 	// Tag is the client for interacting with the Tag builders.
 	Tag *TagClient
 	// TagRule is the client for interacting with the TagRule builders.
@@ -191,6 +193,7 @@ func (tx *Tx) init() {
 	tx.ReferrersSnapshot = NewReferrersSnapshotClient(tx.config)
 	tx.Repository = NewRepositoryClient(tx.config)
 	tx.RowSeal = NewRowSealClient(tx.config)
+	tx.StoreMark = NewStoreMarkClient(tx.config)
 	tx.Tag = NewTagClient(tx.config)
 	tx.TagRule = NewTagRuleClient(tx.config)
 	tx.Tenant = NewTenantClient(tx.config)

@@ -40,6 +40,7 @@ import (
 	entReferrersSnapshot "github.com/lesomnus/cr/internal/ent/referrerssnapshot"
 	entRepository "github.com/lesomnus/cr/internal/ent/repository"
 	entRowSeal "github.com/lesomnus/cr/internal/ent/rowseal"
+	entStoreMark "github.com/lesomnus/cr/internal/ent/storemark"
 	entTag "github.com/lesomnus/cr/internal/ent/tag"
 	entTagRule "github.com/lesomnus/cr/internal/ent/tagrule"
 	entTenant "github.com/lesomnus/cr/internal/ent/tenant"
@@ -548,6 +549,8 @@ func WithAdmission(check Admission, entities ...string) Option {
 		a.methods["/app.OwedService"] = "app.Owed"
 		a.types["RowSeal"] = "app.RowSeal"
 		a.methods["/app.RowSealService"] = "app.RowSeal"
+		a.types["StoreMark"] = "app.StoreMark"
+		a.methods["/app.StoreMarkService"] = "app.StoreMark"
 		a.types["ReferrersSnapshot"] = "app.ReferrersSnapshot"
 		a.methods["/app.ReferrersSnapshotService"] = "app.ReferrersSnapshot"
 		a.types["Repository"] = "app.Repository"
@@ -713,6 +716,7 @@ type Scope interface {
 	OutboxScope(ctx context.Context) (predicate.Outbox, error)
 	OwedScope(ctx context.Context) (predicate.Owed, error)
 	RowSealScope(ctx context.Context) (predicate.RowSeal, error)
+	StoreMarkScope(ctx context.Context) (predicate.StoreMark, error)
 	ReferrersSnapshotScope(ctx context.Context) (predicate.ReferrersSnapshot, error)
 	RepositoryScope(ctx context.Context) (predicate.Repository, error)
 	TagScope(ctx context.Context) (predicate.Tag, error)
@@ -768,6 +772,9 @@ func (Unscoped) OwedScope(_ context.Context) (predicate.Owed, error) {
 	return nil, nil
 }
 func (Unscoped) RowSealScope(_ context.Context) (predicate.RowSeal, error) {
+	return nil, nil
+}
+func (Unscoped) StoreMarkScope(_ context.Context) (predicate.StoreMark, error) {
 	return nil, nil
 }
 func (Unscoped) ReferrersSnapshotScope(_ context.Context) (predicate.ReferrersSnapshot, error) {
@@ -1060,6 +1067,26 @@ func (ss Scopes) RowSealScope(ctx context.Context) (predicate.RowSeal, error) {
 	}
 
 	return entRowSeal.And(ps...), nil
+}
+
+func (ss Scopes) StoreMarkScope(ctx context.Context) (predicate.StoreMark, error) {
+	ps := make([]predicate.StoreMark, 0, len(ss))
+	for _, s := range ss {
+		p, err := s.StoreMarkScope(ctx)
+		if err != nil {
+			return nil, err
+		}
+		if p == nil {
+			continue
+		}
+
+		ps = append(ps, p)
+	}
+	if len(ps) == 0 {
+		return nil, nil
+	}
+
+	return entStoreMark.And(ps...), nil
 }
 
 func (ss Scopes) ReferrersSnapshotScope(ctx context.Context) (predicate.ReferrersSnapshot, error) {
@@ -1394,14 +1421,15 @@ func (s Server) OrphanCandidate() api.OrphanCandidateServiceServer {
 func (s Server) OrphanScan() api.OrphanScanServiceServer {
 	return OrphanScanServiceServer{Store: s.Store}
 }
-func (s Server) Access() api.AccessServiceServer     { return AccessServiceServer{Store: s.Store} }
-func (s Server) Archived() api.ArchivedServiceServer { return ArchivedServiceServer{Store: s.Store} }
-func (s Server) Audit() api.AuditServiceServer       { return AuditServiceServer{Store: s.Store} }
-func (s Server) Tenant() api.TenantServiceServer     { return TenantServiceServer{Store: s.Store} }
-func (s Server) Holder() api.HolderServiceServer     { return HolderServiceServer{Store: s.Store} }
-func (s Server) Outbox() api.OutboxServiceServer     { return OutboxServiceServer{Store: s.Store} }
-func (s Server) Owed() api.OwedServiceServer         { return OwedServiceServer{Store: s.Store} }
-func (s Server) RowSeal() api.RowSealServiceServer   { return RowSealServiceServer{Store: s.Store} }
+func (s Server) Access() api.AccessServiceServer       { return AccessServiceServer{Store: s.Store} }
+func (s Server) Archived() api.ArchivedServiceServer   { return ArchivedServiceServer{Store: s.Store} }
+func (s Server) Audit() api.AuditServiceServer         { return AuditServiceServer{Store: s.Store} }
+func (s Server) Tenant() api.TenantServiceServer       { return TenantServiceServer{Store: s.Store} }
+func (s Server) Holder() api.HolderServiceServer       { return HolderServiceServer{Store: s.Store} }
+func (s Server) Outbox() api.OutboxServiceServer       { return OutboxServiceServer{Store: s.Store} }
+func (s Server) Owed() api.OwedServiceServer           { return OwedServiceServer{Store: s.Store} }
+func (s Server) RowSeal() api.RowSealServiceServer     { return RowSealServiceServer{Store: s.Store} }
+func (s Server) StoreMark() api.StoreMarkServiceServer { return StoreMarkServiceServer{Store: s.Store} }
 func (s Server) ReferrersSnapshot() api.ReferrersSnapshotServiceServer {
 	return ReferrersSnapshotServiceServer{Store: s.Store}
 }

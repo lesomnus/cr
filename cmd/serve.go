@@ -63,8 +63,7 @@ type Server struct {
 
 	// Auth is how a credential is read, and nothing that faces anybody is
 	// [auth.Plain] -- which believes what the caller writes about themselves.
-	// Replacing it is the first thing this app has to do that payday cannot do
-	// for it.
+	// [Server.Grpc] refuses to build a server without one.
 	//
 	// It is set after [Build] rather than being one of its arguments, because
 	// what reads a credential is often built from what [Build] made: a session
@@ -213,18 +212,13 @@ func (s *Server) Close() error { return s.Db.Close() }
 // It is separate from [Server.Serve] so that a test can travel exactly this
 // and answer on a listener that is a channel; see pdtest.
 func (s *Server) Grpc(ctx context.Context, c Config, opts ...grpc.ServerOption) (*grpc.Server, error) {
-	// Who is calling comes first, since everything after it reads the frame.
-	// `Plain` believes what the caller writes, which is right for a sandbox
-	// and for tests and is not something to serve where anyone can reach it.
-	//
-	// [Server.Auth] replaces it, which is how this app reads something else --
-	// a certificate, a token, a session cookie. It is a field rather than a
-	// configuration setting for the reason payday suggests two deployments
-	// rather than a flag: a mistake in a YAML file must not be able to turn
-	// authentication off.
+	// Who is calling comes first, since everything after it reads the frame,
+	// and what reads it is [Server.Auth]. One that named none is refused rather
+	// than given one: a fallback here would be served to whoever can reach this
+	// the day the line that sets it is lost.
 	h := s.Auth
 	if h == nil {
-		h = auth.Plain()
+		return nil, auth.ErrNoHandler
 	}
 
 	resolver := s.Resolver
@@ -232,10 +226,14 @@ func (s *Server) Grpc(ctx context.Context, c Config, opts ...grpc.ServerOption) 
 		resolver = Resolver(s.Ungated)
 	}
 
+	// One limiter for both halves, so that a caller's calls and the streams it
+	// opens are one count: each call of `Limiter` makes another.
+	limiter := c.Server.Limiter()
 	chain := grpcx.Serving(ctx, grpcx.WithDeadline(c.Server.CallTimeout())).
 		WithUnary(auth.InterceptorUnary(pd.App, h, resolver, auth.PublicDefault)).
 		WithStream(auth.InterceptorStream(pd.App, h, resolver, auth.PublicDefault)).
-		WithUnary(grpcx.LimitUnary(c.Server.Limiter(), gate.ByTenant(), pd.Cost)).
+		WithUnary(grpcx.LimitUnary(limiter, gate.ByTenant(), pd.Cost)).
+		WithStream(grpcx.LimitStream(limiter, gate.ByTenant())).
 		With(gate.Interceptor(s.Policy)).
 		With(s.Watch.Interceptor()).
 		WithUnary(grpcx.ClosedUnary(c.Server.Closed()))

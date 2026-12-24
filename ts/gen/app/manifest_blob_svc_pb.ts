@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file app/manifest_blob_svc.g.proto.
  */
 export const file_app_manifest_blob_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("Ch1hcHAvbWFuaWZlc3RfYmxvYl9zdmMuZy5wcm90bxIDYXBwImQKFk1hbmlmZXN0QmxvYkdldFJlcXVlc3QSIQoDcmVmGAEgASgLMhQuYXBwLk1hbmlmZXN0QmxvYlJlZhInCgZzZWxlY3QYAiABKAsyFy5hcHAuTWFuaWZlc3RCbG9iU2VsZWN0ImcKD01hbmlmZXN0QmxvYlJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASNwoLYnlfbWFuaWZlc3QYCCABKAsyIC5hcHAuTWFuaWZlc3RCbG9iUmVmQnlCeU1hbmlmZXN0SABCBQoDa2V5IksKG01hbmlmZXN0QmxvYlJlZkJ5QnlNYW5pZmVzdBIMCgRyZXBvGAggASgJEhAKCG1hbmlmZXN0GAkgASgJEgwKBGJsb2IYCiABKAkiZQoSTWFuaWZlc3RCbG9iU2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEhAKCG1hbmlmZXN0GAkgASgIEgwKBGJsb2IYCiABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIq8BChdNYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBIoCgdmaWx0ZXJzGAEgAygLMhcuYXBwLk1hbmlmZXN0QmxvYkZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISJwoGc2VsZWN0GAYgASgLMhcuYXBwLk1hbmlmZXN0QmxvYlNlbGVjdCJRChhNYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2USIAoFaXRlbXMYASADKAsyES5hcHAuTWFuaWZlc3RCbG9iEhMKBG5leHQYAiABKAlCBaoBAggCImUKEk1hbmlmZXN0QmxvYkZpbHRlchIhCgNyZWYYASABKAsyFC5hcHAuTWFuaWZlc3RCbG9iUmVmEgwKBHJlcG8YAiABKAkSEAoIbWFuaWZlc3QYAyABKAkSDAoEYmxvYhgEIAEoCTKRAQoTTWFuaWZlc3RCbG9iU2VydmljZRI1CgNHZXQSGy5hcHAuTWFuaWZlc3RCbG9iR2V0UmVxdWVzdBoRLmFwcC5NYW5pZmVzdEJsb2ISQwoETGlzdBIcLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBodLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2VCHFoaZ2l0aHViLmNvbS9sZXNvbW51cy9jci9hcGliCGVkaXRpb25zcOgH", [file_app_manifest_blob, file_orm]);
+  fileDesc("Ch1hcHAvbWFuaWZlc3RfYmxvYl9zdmMuZy5wcm90bxIDYXBwImQKFk1hbmlmZXN0QmxvYkdldFJlcXVlc3QSIQoDcmVmGAEgASgLMhQuYXBwLk1hbmlmZXN0QmxvYlJlZhInCgZzZWxlY3QYAiABKAsyFy5hcHAuTWFuaWZlc3RCbG9iU2VsZWN0ImcKD01hbmlmZXN0QmxvYlJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASNwoLYnlfbWFuaWZlc3QYCCABKAsyIC5hcHAuTWFuaWZlc3RCbG9iUmVmQnlCeU1hbmlmZXN0SABCBQoDa2V5IksKG01hbmlmZXN0QmxvYlJlZkJ5QnlNYW5pZmVzdBIMCgRyZXBvGAggASgJEhAKCG1hbmlmZXN0GAkgASgJEgwKBGJsb2IYCiABKAkiZQoSTWFuaWZlc3RCbG9iU2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEhAKCG1hbmlmZXN0GAkgASgIEgwKBGJsb2IYCiABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIq8BChdNYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBIoCgdmaWx0ZXJzGAEgAygLMhcuYXBwLk1hbmlmZXN0QmxvYkZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISJwoGc2VsZWN0GAYgASgLMhcuYXBwLk1hbmlmZXN0QmxvYlNlbGVjdCJRChhNYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2USIAoFaXRlbXMYASADKAsyES5hcHAuTWFuaWZlc3RCbG9iEhMKBG5leHQYAiABKAlCBaoBAggCImUKEk1hbmlmZXN0QmxvYkZpbHRlchIhCgNyZWYYASABKAsyFC5hcHAuTWFuaWZlc3RCbG9iUmVmEgwKBHJlcG8YCCABKAkSEAoIbWFuaWZlc3QYCSABKAkSDAoEYmxvYhgKIAEoCTKRAQoTTWFuaWZlc3RCbG9iU2VydmljZRI1CgNHZXQSGy5hcHAuTWFuaWZlc3RCbG9iR2V0UmVxdWVzdBoRLmFwcC5NYW5pZmVzdEJsb2ISQwoETGlzdBIcLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVxdWVzdBodLmFwcC5NYW5pZmVzdEJsb2JMaXN0UmVzcG9uc2VCHFoaZ2l0aHViLmNvbS9sZXNvbW51cy9jci9hcGliCGVkaXRpb25zcOgH", [file_app_manifest_blob, file_orm]);
 
 /**
  * @generated from message app.ManifestBlobGetRequest
@@ -224,6 +224,11 @@ export const ManifestBlobListResponseSchema: GenMessage<ManifestBlobListResponse
   messageDesc(file_app_manifest_blob_svc_g, 5);
 
 /**
+ * ManifestBlobFilter is one thing a list of ManifestBlobs is asked for: the rows
+ * that all it says is true of. A field compared for equality has the number
+ * of the entity's own field, `ref` that of the key, and the two that bound a
+ * field numbered n are 1000 + 2n and 1001 + 2n.
+ *
  * @generated from message app.ManifestBlobFilter
  */
 export type ManifestBlobFilter = Message<"app.ManifestBlobFilter"> & {
@@ -233,17 +238,17 @@ export type ManifestBlobFilter = Message<"app.ManifestBlobFilter"> & {
   ref?: ManifestBlobRef | undefined;
 
   /**
-   * @generated from field: string repo = 2;
+   * @generated from field: string repo = 8;
    */
   repo: string;
 
   /**
-   * @generated from field: string manifest = 3;
+   * @generated from field: string manifest = 9;
    */
   manifest: string;
 
   /**
-   * @generated from field: string blob = 4;
+   * @generated from field: string blob = 10;
    */
   blob: string;
 };

@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file app/manifest_svc.g.proto.
  */
 export const file_app_manifest_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChhhcHAvbWFuaWZlc3Rfc3ZjLmcucHJvdG8SA2FwcCJYChJNYW5pZmVzdEdldFJlcXVlc3QSHQoDcmVmGAEgASgLMhAuYXBwLk1hbmlmZXN0UmVmEiMKBnNlbGVjdBgCIAEoCzITLmFwcC5NYW5pZmVzdFNlbGVjdCJbCgtNYW5pZmVzdFJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASLwoJYnlfZGlnZXN0GAggASgLMhouYXBwLk1hbmlmZXN0UmVmQnlCeURpZ2VzdEgAQgUKA2tleSI1ChVNYW5pZmVzdFJlZkJ5QnlEaWdlc3QSDAoEcmVwbxgIIAEoCRIOCgZkaWdlc3QYCSABKAki2wEKDk1hbmlmZXN0U2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEg4KBmRpZ2VzdBgJIAEoCBISCgptZWRpYV90eXBlGAogASgIEhUKDWFydGlmYWN0X3R5cGUYCyABKAgSDwoHc3ViamVjdBgMIAEoCBIMCgRzaXplGBAgASgIEhMKC2Fubm90YXRpb25zGBEgASgIEhMKC2RhdGVfcHVsbGVkGBIgASgIEhQKDGRhdGVfdXBkYXRlZBgNIAEoCBIUCgxkYXRlX2NyZWF0ZWQYDyABKAgiowEKE01hbmlmZXN0TGlzdFJlcXVlc3QSJAoHZmlsdGVycxgBIAMoCzITLmFwcC5NYW5pZmVzdEZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISIwoGc2VsZWN0GAYgASgLMhMuYXBwLk1hbmlmZXN0U2VsZWN0IkkKFE1hbmlmZXN0TGlzdFJlc3BvbnNlEhwKBWl0ZW1zGAEgAygLMg0uYXBwLk1hbmlmZXN0EhMKBG5leHQYAiABKAlCBaoBAggCInUKDk1hbmlmZXN0RmlsdGVyEh0KA3JlZhgBIAEoCzIQLmFwcC5NYW5pZmVzdFJlZhIMCgRyZXBvGAIgASgJEg4KBmRpZ2VzdBgDIAEoCRIPCgdzdWJqZWN0GAQgASgJEhUKDWFydGlmYWN0X3R5cGUYBSABKAkiWgoUTWFuaWZlc3RXYXRjaFJlcXVlc3QSJAoHZmlsdGVycxgBIAMoCzITLmFwcC5NYW5pZmVzdEZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI+ChVNYW5pZmVzdFdhdGNoUmVzcG9uc2USJQoFaXRlbXMYASADKAsyFi5hcHAuTWFuaWZlc3RXYXRjaEl0ZW0iVAoRTWFuaWZlc3RXYXRjaEl0ZW0SCgoCaWQYASABKAwSHAoFdmFsdWUYAiABKAsyDS5hcHAuTWFuaWZlc3QSFQoGYWN0aW9uGAMgASgJQgWqAQIIAjK/AQoPTWFuaWZlc3RTZXJ2aWNlEi0KA0dldBIXLmFwcC5NYW5pZmVzdEdldFJlcXVlc3QaDS5hcHAuTWFuaWZlc3QSOwoETGlzdBIYLmFwcC5NYW5pZmVzdExpc3RSZXF1ZXN0GhkuYXBwLk1hbmlmZXN0TGlzdFJlc3BvbnNlEkAKBVdhdGNoEhkuYXBwLk1hbmlmZXN0V2F0Y2hSZXF1ZXN0GhouYXBwLk1hbmlmZXN0V2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_manifest, file_orm]);
+  fileDesc("ChhhcHAvbWFuaWZlc3Rfc3ZjLmcucHJvdG8SA2FwcCJYChJNYW5pZmVzdEdldFJlcXVlc3QSHQoDcmVmGAEgASgLMhAuYXBwLk1hbmlmZXN0UmVmEiMKBnNlbGVjdBgCIAEoCzITLmFwcC5NYW5pZmVzdFNlbGVjdCJbCgtNYW5pZmVzdFJlZhIUCgJpZBgBIAEoDEIG6oIWAhBASAASLwoJYnlfZGlnZXN0GAggASgLMhouYXBwLk1hbmlmZXN0UmVmQnlCeURpZ2VzdEgAQgUKA2tleSI1ChVNYW5pZmVzdFJlZkJ5QnlEaWdlc3QSDAoEcmVwbxgIIAEoCRIOCgZkaWdlc3QYCSABKAki2wEKDk1hbmlmZXN0U2VsZWN0EgsKA2FsbBgBIAEoCBIMCgRyZXBvGAggASgIEg4KBmRpZ2VzdBgJIAEoCBISCgptZWRpYV90eXBlGAogASgIEhUKDWFydGlmYWN0X3R5cGUYCyABKAgSDwoHc3ViamVjdBgMIAEoCBIMCgRzaXplGBAgASgIEhMKC2Fubm90YXRpb25zGBEgASgIEhMKC2RhdGVfcHVsbGVkGBIgASgIEhQKDGRhdGVfdXBkYXRlZBgNIAEoCBIUCgxkYXRlX2NyZWF0ZWQYDyABKAgiowEKE01hbmlmZXN0TGlzdFJlcXVlc3QSJAoHZmlsdGVycxgBIAMoCzITLmFwcC5NYW5pZmVzdEZpbHRlchITCgRzaXplGAIgASgFQgWqAQIIAhIUCgVhZnRlchgDIAEoCUIFqgECCAISFgoHcmV2ZXJzZRgEIAEoCEIFqgECCAISIwoGc2VsZWN0GAYgASgLMhMuYXBwLk1hbmlmZXN0U2VsZWN0IkkKFE1hbmlmZXN0TGlzdFJlc3BvbnNlEhwKBWl0ZW1zGAEgAygLMg0uYXBwLk1hbmlmZXN0EhMKBG5leHQYAiABKAlCBaoBAggCInUKDk1hbmlmZXN0RmlsdGVyEh0KA3JlZhgBIAEoCzIQLmFwcC5NYW5pZmVzdFJlZhIMCgRyZXBvGAggASgJEg4KBmRpZ2VzdBgJIAEoCRIPCgdzdWJqZWN0GAwgASgJEhUKDWFydGlmYWN0X3R5cGUYCyABKAkiWgoUTWFuaWZlc3RXYXRjaFJlcXVlc3QSJAoHZmlsdGVycxgBIAMoCzITLmFwcC5NYW5pZmVzdEZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI+ChVNYW5pZmVzdFdhdGNoUmVzcG9uc2USJQoFaXRlbXMYASADKAsyFi5hcHAuTWFuaWZlc3RXYXRjaEl0ZW0iVAoRTWFuaWZlc3RXYXRjaEl0ZW0SCgoCaWQYASABKAwSHAoFdmFsdWUYAiABKAsyDS5hcHAuTWFuaWZlc3QSFQoGYWN0aW9uGAMgASgJQgWqAQIIAjK/AQoPTWFuaWZlc3RTZXJ2aWNlEi0KA0dldBIXLmFwcC5NYW5pZmVzdEdldFJlcXVlc3QaDS5hcHAuTWFuaWZlc3QSOwoETGlzdBIYLmFwcC5NYW5pZmVzdExpc3RSZXF1ZXN0GhkuYXBwLk1hbmlmZXN0TGlzdFJlc3BvbnNlEkAKBVdhdGNoEhkuYXBwLk1hbmlmZXN0V2F0Y2hSZXF1ZXN0GhouYXBwLk1hbmlmZXN0V2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_manifest, file_orm]);
 
 /**
  * @generated from message app.ManifestGetRequest
@@ -249,6 +249,11 @@ export const ManifestListResponseSchema: GenMessage<ManifestListResponse> = /*@_
   messageDesc(file_app_manifest_svc_g, 5);
 
 /**
+ * ManifestFilter is one thing a list of Manifests is asked for: the rows
+ * that all it says is true of. A field compared for equality has the number
+ * of the entity's own field, `ref` that of the key, and the two that bound a
+ * field numbered n are 1000 + 2n and 1001 + 2n.
+ *
  * @generated from message app.ManifestFilter
  */
 export type ManifestFilter = Message<"app.ManifestFilter"> & {
@@ -258,22 +263,22 @@ export type ManifestFilter = Message<"app.ManifestFilter"> & {
   ref?: ManifestRef | undefined;
 
   /**
-   * @generated from field: string repo = 2;
+   * @generated from field: string repo = 8;
    */
   repo: string;
 
   /**
-   * @generated from field: string digest = 3;
+   * @generated from field: string digest = 9;
    */
   digest: string;
 
   /**
-   * @generated from field: string subject = 4;
+   * @generated from field: string subject = 12;
    */
   subject: string;
 
   /**
-   * @generated from field: string artifact_type = 5;
+   * @generated from field: string artifact_type = 11;
    */
   artifactType: string;
 };
@@ -293,8 +298,8 @@ export type ManifestWatchRequest = Message<"app.ManifestWatchRequest"> & {
    * Which rows to watch, each named by its filter's ref. A filter that names
    * no row is refused, though List takes it: what a stream is about is the
    * rows its filters name, resolved once when it opens, and not what a List
-   * of the same filters would answer later. The first message is that List's
-   * answer now.
+   * of the same filters would answer later. It begins with that List's answer
+   * now.
    *
    * Required, and bounded as a List's filters are. A watch with no filters
    * would be the whole table, forever, which is the one shape that has no cap
@@ -305,7 +310,8 @@ export type ManifestWatchRequest = Message<"app.ManifestWatchRequest"> & {
   filters: ManifestFilter[];
 
   /**
-   * Skip what is there now and send only what changes from here.
+   * Skip what is there now and send only what changes from here. A row erased
+   * before this stream sent it is then not said.
    *
    * Off by default, and the default is the safe one: a client that does not
    * know the current state and did not ask for it holds something wrong until
@@ -328,7 +334,7 @@ export const ManifestWatchRequestSchema: GenMessage<ManifestWatchRequest> = /*@_
  */
 export type ManifestWatchResponse = Message<"app.ManifestWatchResponse"> & {
   /**
-   * What changed, or -- in the first message -- everything that matches.
+   * What changed, or -- as the stream begins -- a page of what matches.
    *
    * @generated from field: repeated app.ManifestWatchItem items = 1;
    */
@@ -375,8 +381,8 @@ export type ManifestWatchItem = Message<"app.ManifestWatchItem"> & {
    * caller of *that* RPC asked for and not the write it became, so an RPC
    * written by hand is here under its own name.
    *
-   * Empty in the first message, which is not something anybody asked for -- it
-   * is what is already there.
+   * Empty for what a stream begins with, which is not something anybody asked
+   * for -- it is what is already there.
    *
    * @generated from field: string action = 3 [features.field_presence = IMPLICIT];
    */
@@ -425,15 +431,21 @@ export const ManifestService: GenService<{
    * write to it -- what they may see changed, not the row -- is not said, and a
    * client goes on holding it for as long as the stream is open.
    *
-   * A stream that cannot keep up is ended, and is not let skip: an open stream
-   * has missed nothing. One that ended has, and asking again is how it is put
-   * right, since the first message of the new one is everything that matches
-   * then; a row that stopped matching in between is in no message of either.
+   * A stream that cannot keep up is ended, and is not let skip. One that ended
+   * has missed changes, and asking again is how it is put right, since the new
+   * one begins with everything that matches then; a row that stopped matching in
+   * between is in no message of either.
    *
-   * The first message is everything that matches right now, so a client does
-   * not have to List first and race the subscription. A row may arrive twice --
-   * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless, since each is the whole row.
+   * An open stream can miss one too: a change that was never announced, as when
+   * the server that wrote it stopped first. Whether that can happen is the
+   * deployment's to say (payday's docs/watch-routing.md, "What an open stream is
+   * promised").
+   *
+   * It begins with everything that matches right now, so a client does not have
+   * to List first and race the subscription: a message for each page of the List,
+   * and none where nothing matches. A row may arrive twice -- once there and once
+   * as a change that happened while it was being read -- and that is harmless,
+   * since each is the whole row.
    *
    * @generated from rpc app.ManifestService.Watch
    */

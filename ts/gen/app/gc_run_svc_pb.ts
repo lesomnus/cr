@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file app/gc_run_svc.g.proto.
  */
 export const file_app_gc_run_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChZhcHAvZ2NfcnVuX3N2Yy5nLnByb3RvEgNhcHAiTwoPR2NSdW5HZXRSZXF1ZXN0EhoKA3JlZhgBIAEoCzINLmFwcC5HY1J1blJlZhIgCgZzZWxlY3QYAiABKAsyEC5hcHAuR2NSdW5TZWxlY3QiJwoIR2NSdW5SZWYSFAoCaWQYASABKAxCBuqCFgIQQEgAQgUKA2tleSKQAgoLR2NSdW5TZWxlY3QSCwoDYWxsGAEgASgIEgwKBGtpbmQYCCABKAgSDwoHdHJpZ2dlchgJIAEoCBINCgVzdGF0ZRgKIAEoCBINCgVlcnJvchgLIAEoCBIOCgZzdGFnZXMYDCABKAgSDAoEdGFncxgQIAEoCBIRCgltYW5pZmVzdHMYESABKAgSFAoMcmVwb3NpdG9yaWVzGBIgASgIEg0KBWJsb2JzGBMgASgIEg0KBWJ5dGVzGBQgASgIEg8KB21pc3NpbmcYFSABKAgSFQoNZGF0ZV9maW5pc2hlZBgWIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIpoBChBHY1J1bkxpc3RSZXF1ZXN0EiEKB2ZpbHRlcnMYASADKAsyEC5hcHAuR2NSdW5GaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCEiAKBnNlbGVjdBgGIAEoCzIQLmFwcC5HY1J1blNlbGVjdCJDChFHY1J1bkxpc3RSZXNwb25zZRIZCgVpdGVtcxgBIAMoCzIKLmFwcC5HY1J1bhITCgRuZXh0GAIgASgJQgWqAQIIAiI4CgtHY1J1bkZpbHRlchIaCgNyZWYYASABKAsyDS5hcHAuR2NSdW5SZWYSDQoFc3RhdGUYAiABKAkiVAoRR2NSdW5XYXRjaFJlcXVlc3QSIQoHZmlsdGVycxgBIAMoCzIQLmFwcC5HY1J1bkZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI4ChJHY1J1bldhdGNoUmVzcG9uc2USIgoFaXRlbXMYASADKAsyEy5hcHAuR2NSdW5XYXRjaEl0ZW0iTgoOR2NSdW5XYXRjaEl0ZW0SCgoCaWQYASABKAwSGQoFdmFsdWUYAiABKAsyCi5hcHAuR2NSdW4SFQoGYWN0aW9uGAMgASgJQgWqAQIIAjKqAQoMR2NSdW5TZXJ2aWNlEicKA0dldBIULmFwcC5HY1J1bkdldFJlcXVlc3QaCi5hcHAuR2NSdW4SNQoETGlzdBIVLmFwcC5HY1J1bkxpc3RSZXF1ZXN0GhYuYXBwLkdjUnVuTGlzdFJlc3BvbnNlEjoKBVdhdGNoEhYuYXBwLkdjUnVuV2F0Y2hSZXF1ZXN0GhcuYXBwLkdjUnVuV2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_gc_run, file_orm]);
+  fileDesc("ChZhcHAvZ2NfcnVuX3N2Yy5nLnByb3RvEgNhcHAiTwoPR2NSdW5HZXRSZXF1ZXN0EhoKA3JlZhgBIAEoCzINLmFwcC5HY1J1blJlZhIgCgZzZWxlY3QYAiABKAsyEC5hcHAuR2NSdW5TZWxlY3QiJwoIR2NSdW5SZWYSFAoCaWQYASABKAxCBuqCFgIQQEgAQgUKA2tleSKQAgoLR2NSdW5TZWxlY3QSCwoDYWxsGAEgASgIEgwKBGtpbmQYCCABKAgSDwoHdHJpZ2dlchgJIAEoCBINCgVzdGF0ZRgKIAEoCBINCgVlcnJvchgLIAEoCBIOCgZzdGFnZXMYDCABKAgSDAoEdGFncxgQIAEoCBIRCgltYW5pZmVzdHMYESABKAgSFAoMcmVwb3NpdG9yaWVzGBIgASgIEg0KBWJsb2JzGBMgASgIEg0KBWJ5dGVzGBQgASgIEg8KB21pc3NpbmcYFSABKAgSFQoNZGF0ZV9maW5pc2hlZBgWIAEoCBIUCgxkYXRlX3VwZGF0ZWQYDSABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIIpoBChBHY1J1bkxpc3RSZXF1ZXN0EiEKB2ZpbHRlcnMYASADKAsyEC5hcHAuR2NSdW5GaWx0ZXISEwoEc2l6ZRgCIAEoBUIFqgECCAISFAoFYWZ0ZXIYAyABKAlCBaoBAggCEhYKB3JldmVyc2UYBCABKAhCBaoBAggCEiAKBnNlbGVjdBgGIAEoCzIQLmFwcC5HY1J1blNlbGVjdCJDChFHY1J1bkxpc3RSZXNwb25zZRIZCgVpdGVtcxgBIAMoCzIKLmFwcC5HY1J1bhITCgRuZXh0GAIgASgJQgWqAQIIAiI4CgtHY1J1bkZpbHRlchIaCgNyZWYYASABKAsyDS5hcHAuR2NSdW5SZWYSDQoFc3RhdGUYCiABKAkiVAoRR2NSdW5XYXRjaFJlcXVlc3QSIQoHZmlsdGVycxgBIAMoCzIQLmFwcC5HY1J1bkZpbHRlchIcCg1za2lwX3NuYXBzaG90GAIgASgIQgWqAQIIAiI4ChJHY1J1bldhdGNoUmVzcG9uc2USIgoFaXRlbXMYASADKAsyEy5hcHAuR2NSdW5XYXRjaEl0ZW0iTgoOR2NSdW5XYXRjaEl0ZW0SCgoCaWQYASABKAwSGQoFdmFsdWUYAiABKAsyCi5hcHAuR2NSdW4SFQoGYWN0aW9uGAMgASgJQgWqAQIIAjKqAQoMR2NSdW5TZXJ2aWNlEicKA0dldBIULmFwcC5HY1J1bkdldFJlcXVlc3QaCi5hcHAuR2NSdW4SNQoETGlzdBIVLmFwcC5HY1J1bkxpc3RSZXF1ZXN0GhYuYXBwLkdjUnVuTGlzdFJlc3BvbnNlEjoKBVdhdGNoEhYuYXBwLkdjUnVuV2F0Y2hSZXF1ZXN0GhcuYXBwLkdjUnVuV2F0Y2hSZXNwb25zZTABQhxaGmdpdGh1Yi5jb20vbGVzb21udXMvY3IvYXBpYghlZGl0aW9uc3DoBw", [file_app_gc_run, file_orm]);
 
 /**
  * @generated from message app.GcRunGetRequest
@@ -241,6 +241,11 @@ export const GcRunListResponseSchema: GenMessage<GcRunListResponse> = /*@__PURE_
   messageDesc(file_app_gc_run_svc_g, 4);
 
 /**
+ * GcRunFilter is one thing a list of GcRuns is asked for: the rows
+ * that all it says is true of. A field compared for equality has the number
+ * of the entity's own field, `ref` that of the key, and the two that bound a
+ * field numbered n are 1000 + 2n and 1001 + 2n.
+ *
  * @generated from message app.GcRunFilter
  */
 export type GcRunFilter = Message<"app.GcRunFilter"> & {
@@ -250,7 +255,7 @@ export type GcRunFilter = Message<"app.GcRunFilter"> & {
   ref?: GcRunRef | undefined;
 
   /**
-   * @generated from field: string state = 2;
+   * @generated from field: string state = 10;
    */
   state: string;
 };
@@ -270,8 +275,8 @@ export type GcRunWatchRequest = Message<"app.GcRunWatchRequest"> & {
    * Which rows to watch, each named by its filter's ref. A filter that names
    * no row is refused, though List takes it: what a stream is about is the
    * rows its filters name, resolved once when it opens, and not what a List
-   * of the same filters would answer later. The first message is that List's
-   * answer now.
+   * of the same filters would answer later. It begins with that List's answer
+   * now.
    *
    * Required, and bounded as a List's filters are. A watch with no filters
    * would be the whole table, forever, which is the one shape that has no cap
@@ -282,7 +287,8 @@ export type GcRunWatchRequest = Message<"app.GcRunWatchRequest"> & {
   filters: GcRunFilter[];
 
   /**
-   * Skip what is there now and send only what changes from here.
+   * Skip what is there now and send only what changes from here. A row erased
+   * before this stream sent it is then not said.
    *
    * Off by default, and the default is the safe one: a client that does not
    * know the current state and did not ask for it holds something wrong until
@@ -305,7 +311,7 @@ export const GcRunWatchRequestSchema: GenMessage<GcRunWatchRequest> = /*@__PURE_
  */
 export type GcRunWatchResponse = Message<"app.GcRunWatchResponse"> & {
   /**
-   * What changed, or -- in the first message -- everything that matches.
+   * What changed, or -- as the stream begins -- a page of what matches.
    *
    * @generated from field: repeated app.GcRunWatchItem items = 1;
    */
@@ -352,8 +358,8 @@ export type GcRunWatchItem = Message<"app.GcRunWatchItem"> & {
    * caller of *that* RPC asked for and not the write it became, so an RPC
    * written by hand is here under its own name.
    *
-   * Empty in the first message, which is not something anybody asked for -- it
-   * is what is already there.
+   * Empty for what a stream begins with, which is not something anybody asked
+   * for -- it is what is already there.
    *
    * @generated from field: string action = 3 [features.field_presence = IMPLICIT];
    */
@@ -402,15 +408,21 @@ export const GcRunService: GenService<{
    * write to it -- what they may see changed, not the row -- is not said, and a
    * client goes on holding it for as long as the stream is open.
    *
-   * A stream that cannot keep up is ended, and is not let skip: an open stream
-   * has missed nothing. One that ended has, and asking again is how it is put
-   * right, since the first message of the new one is everything that matches
-   * then; a row that stopped matching in between is in no message of either.
+   * A stream that cannot keep up is ended, and is not let skip. One that ended
+   * has missed changes, and asking again is how it is put right, since the new
+   * one begins with everything that matches then; a row that stopped matching in
+   * between is in no message of either.
    *
-   * The first message is everything that matches right now, so a client does
-   * not have to List first and race the subscription. A row may arrive twice --
-   * once in that first message and once as a change that happened while it was
-   * being read -- and that is harmless, since each is the whole row.
+   * An open stream can miss one too: a change that was never announced, as when
+   * the server that wrote it stopped first. Whether that can happen is the
+   * deployment's to say (payday's docs/watch-routing.md, "What an open stream is
+   * promised").
+   *
+   * It begins with everything that matches right now, so a client does not have
+   * to List first and race the subscription: a message for each page of the List,
+   * and none where nothing matches. A row may arrive twice -- once there and once
+   * as a change that happened while it was being read -- and that is harmless,
+   * since each is the whole row.
    *
    * @generated from rpc app.GcRunService.Watch
    */

@@ -72,7 +72,7 @@ the previous app, runs the real migration twice, and checks that its tenant,
 holder and existing audit payloads survive and that a new audited write works.
 The fixture records the source revision that produced it. Schema upgrades still
 need the normal migration before serving: the current payday adds audit columns
-(the nullable `reason` among them) and its Access, Owed and RowSeal tables. The migration preserves old indexes;
+(the nullable `reason` among them) and its Access, Owed, RowSeal and StoreMark tables. The migration preserves old indexes;
 regenerated indexes now honor the names declared in the proto schema, so an old
 database can retain equivalent indexes under their previous names.
 
@@ -185,7 +185,8 @@ So two things refuse rather than trusting anyone to remember:
   answers anything and refuses one that is not the shape `internal/ent`
   describes, printing the SQL that is missing. Writing that migration is yours --
   payday's entities and yours are in one database and one ent client, so payday
-  cannot own it.
+  cannot own it. Before the shape it asks the `storemark` row, in which `Migrate`
+  writes which payday migrated the database, and refuses one that has none.
 
 Neither says anything when it cannot: a `replace` to a checkout, a workspace, a
 build with no version -- all of those are somebody developing, and a guard that

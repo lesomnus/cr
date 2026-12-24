@@ -28,11 +28,11 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/goccy/go-yaml v1.19.2
 	github.com/jackc/pgx/v5 v5.13.0
-	github.com/lesomnus/flob v0.0.0-20261221104251-d5d51e6ea411
+	github.com/lesomnus/flob v0.0.0-20261223155031-1de316a62b34
 	github.com/lesomnus/grpc-dgram v0.0.0-20261212202455-c5419a2b2198
 	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
 	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
-	github.com/lesomnus/payday v0.0.0-20261222091750-511bb407b035
+	github.com/lesomnus/payday v0.0.0-20261224085537-d58aa7b5e914
 	github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
 	github.com/lesomnus/xli/cfg v0.1.4-0.20261123042429-3e6291b33598
