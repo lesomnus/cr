@@ -50,11 +50,15 @@ func TestPostgresManifestCreationWatch(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			c := cmd.Config{
 				Db:    config.DbConfig{Driver: "pgx", Dsn: schema(t, dsn)},
-				Watch: config.WatchConfig{Broker: "postgres", Outbox: outbox, DrainEvery: time.Millisecond},
+				Watch: config.WatchConfig{Broker: "postgres", Outbox: outbox},
 				Registry: cmd.RegistryConfig{
 					Storage: cmd.StorageConfig{Driver: "os", Os: cmd.OsStorageConfig{Root: t.TempDir()}},
 					Gc:      cmd.GcConfig{Every: -time.Second},
 				},
+			}
+			if outbox {
+				// Refused with no outbox, which drains nothing.
+				c.Watch.DrainEvery = time.Millisecond
 			}
 			build := func() *cmd.Server {
 				t.Helper()
