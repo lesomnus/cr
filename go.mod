@@ -32,7 +32,7 @@ require (
 	github.com/lesomnus/grpc-dgram v0.0.0-20261225001705-011355bfb7cf
 	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
 	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
-	github.com/lesomnus/payday v0.0.0-20261225021615-ddf9e084aa53
+	github.com/lesomnus/payday v0.0.0-20261225055049-714a1431fa88
 	github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
 	github.com/lesomnus/xli/cfg v0.1.4-0.20261123042429-3e6291b33598
