@@ -4,7 +4,6 @@ import (
 	"context"
 	"net"
 
-	entschema "github.com/protobuf-orm/ent/dialect/sql/schema"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/test/bufconn"
@@ -13,7 +12,6 @@ import (
 	"github.com/lesomnus/payday/pdcmd"
 
 	"github.com/lesomnus/cr/cmd"
-	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
 )
 
 // local is the management API served inside the command that uses it: the
@@ -38,11 +36,12 @@ func (l *local) Connect(ctx context.Context) (pdcmd.Conn, func(), error) {
 			s.Close()
 			return nil, nil, err
 		}
-	} else if err := entschema.Check(ctx, s.Db, s.Dialect, entmigrate.Tables); err != nil {
+	} else if err := Check(ctx, s); err != nil {
 		s.Close()
 		return nil, nil, err
 	}
 
+	s.Auth = pdauth.PlainInProcess()
 	g, err := s.Grpc(ctx, *l.c)
 	if err != nil {
 		s.Close()

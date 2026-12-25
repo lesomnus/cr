@@ -26,6 +26,7 @@ import { OwedSchema } from './app/payday/owed_pb.js'
 import { ReferrersSnapshotSchema } from './app/referrers_snapshot_pb.js'
 import { RepositorySchema } from './app/repository_pb.js'
 import { RowSealSchema } from './app/payday/rowseal_pb.js'
+import { StoreMarkSchema } from './app/payday/storemark_pb.js'
 import { TagSchema } from './app/tag_pb.js'
 import { TagRuleSchema } from './app/tag_rule_pb.js'
 import { TenantSchema } from './app/payday/tenant_pb.js'
@@ -42,6 +43,7 @@ import { OwedService } from './app/payday/owed_svc_pb.js'
 import { ReferrersSnapshotService } from './app/referrers_snapshot_svc_pb.js'
 import { RepositoryService } from './app/repository_svc_pb.js'
 import { RowSealService } from './app/payday/rowseal_svc_pb.js'
+import { StoreMarkService } from './app/payday/storemark_svc_pb.js'
 import { TagService } from './app/tag_svc_pb.js'
 import { TagRuleService } from './app/tag_rule_svc_pb.js'
 import { TenantService } from './app/payday/tenant_svc_pb.js'
@@ -194,6 +196,16 @@ export const RowSeal = {
 	service: RowSealService,
 } as const satisfies EntityDesc
 
+/** app.StoreMark, as the store holds it. */
+export const StoreMark = {
+	typeName: "app.StoreMark",
+	schema: StoreMarkSchema,
+	domain: 253,
+	key: "id",
+	ids: ["id"],
+	service: StoreMarkService,
+} as const satisfies EntityDesc
+
 /** app.Tag, as the store holds it. */
 export const Tag = {
 	typeName: "app.Tag",
@@ -231,5 +243,5 @@ export const Tenant = {
 } as const satisfies EntityDesc
 
 /** Every entity of this app, which is what a store is opened over. */
-export const entities = [Access, Archived, Audit, GcRun, Holder, Manifest, ManifestBlob, OrphanCandidate, OrphanScan, Outbox, Owed, ReferrersSnapshot, Repository, RowSeal, Tag, TagRule, Tenant] as const
+export const entities = [Access, Archived, Audit, GcRun, Holder, Manifest, ManifestBlob, OrphanCandidate, OrphanScan, Outbox, Owed, ReferrersSnapshot, Repository, RowSeal, StoreMark, Tag, TagRule, Tenant] as const
 

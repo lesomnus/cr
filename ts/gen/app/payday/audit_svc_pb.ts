@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file app/payday/audit_svc.g.proto.
  */
 export const file_app_payday_audit_svc_g: GenFile = /*@__PURE__*/
-  fileDesc("ChxhcHAvcGF5ZGF5L2F1ZGl0X3N2Yy5nLnByb3RvEgNhcHAihQQKD0F1ZGl0QWRkUmVxdWVzdBISCgJpZBgBIAEoDEIG6oIWAhBAEh4KCXRlbmFudF9pZBgCIAEoDEILqgECCALqghYCEEASHQoIYWN0b3JfaWQYCCABKAxCC6oBAggC6oIWAhBAEhkKCWNhbGxlcl9pZBgXIAEoDEIG6oIWAhBAEiAKEGNhbGxlcl90ZW5hbnRfaWQYGCABKAxCBuqCFgIQQBIQCghwcmVzZW5jZRgZIAEoCRIOCgZyZWFzb24YGiABKAkSFwoIdHJhY2VfaWQYCSABKAxCBaoBAggCEhUKBmFjdGlvbhgKIAEoCUIFqgECCAISHgoJb2JqZWN0X2lkGAsgASgMQguqAQIIAuqCFgIQQBIUCgVwYXRjaBgMIAEoDEIFqgECCAISMAoMZGF0ZV9jcmVhdGVkGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIkCg9hY3Rvcl90ZW5hbnRfaWQYECABKAxCC6oBAggC6oIWAhBAEhQKBXZhbHVlGBEgASgMQgWqAQIIAhIlChVjb3VudGVycGFydF90ZW5hbnRfaWQYEiABKAxCBuqCFgIQQBIOCgZkb21haW4YEyABKA0SDgoGZmllbGRzGBQgAygNEg4KBmRpZ2VzdBgVIAEoDBIVCg1kaWdlc3RfZmllbGRzGBYgAygNIk8KD0F1ZGl0R2V0UmVxdWVzdBIaCgNyZWYYASABKAsyDS5hcHAuQXVkaXRSZWYSIAoGc2VsZWN0GAIgASgLMhAuYXBwLkF1ZGl0U2VsZWN0IicKCEF1ZGl0UmVmEhQKAmlkGAEgASgMQgbqghYCEEBIAEIFCgNrZXki9gIKC0F1ZGl0U2VsZWN0EgsKA2FsbBgBIAEoCBIRCgl0ZW5hbnRfaWQYAiABKAgSEAoIYWN0b3JfaWQYCCABKAgSEQoJY2FsbGVyX2lkGBcgASgIEhgKEGNhbGxlcl90ZW5hbnRfaWQYGCABKAgSEAoIcHJlc2VuY2UYGSABKAgSDgoGcmVhc29uGBogASgIEhAKCHRyYWNlX2lkGAkgASgIEg4KBmFjdGlvbhgKIAEoCBIRCglvYmplY3RfaWQYCyABKAgSDQoFcGF0Y2gYDCABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIEhcKD2FjdG9yX3RlbmFudF9pZBgQIAEoCBINCgV2YWx1ZRgRIAEoCBIdChVjb3VudGVycGFydF90ZW5hbnRfaWQYEiABKAgSDgoGZG9tYWluGBMgASgIEg4KBmZpZWxkcxgUIAEoCBIOCgZkaWdlc3QYFSABKAgSFQoNZGlnZXN0X2ZpZWxkcxgWIAEoCCKaAQoQQXVkaXRMaXN0UmVxdWVzdBIhCgdmaWx0ZXJzGAEgAygLMhAuYXBwLkF1ZGl0RmlsdGVyEhMKBHNpemUYAiABKAVCBaoBAggCEhQKBWFmdGVyGAMgASgJQgWqAQIIAhIWCgdyZXZlcnNlGAQgASgIQgWqAQIIAhIgCgZzZWxlY3QYBiABKAsyEC5hcHAuQXVkaXRTZWxlY3QiQwoRQXVkaXRMaXN0UmVzcG9uc2USGQoFaXRlbXMYASADKAsyCi5hcHAuQXVkaXQSEwoEbmV4dBgCIAEoCUIFqgECCAIi4wIKC0F1ZGl0RmlsdGVyEhkKCW9iamVjdF9pZBgBIAEoDEIG6oIWAhBAEhgKCGFjdG9yX2lkGAIgASgMQgbqghYCEEASGQoJdGVuYW50X2lkGAMgASgMQgbqghYCEEASHwoPYWN0b3JfdGVuYW50X2lkGAQgASgMQgbqghYCEEASJQoVY291bnRlcnBhcnRfdGVuYW50X2lkGAUgASgMQgbqghYCEEASDgoGYWN0aW9uGAYgASgJEg4KBmRvbWFpbhgHIAEoDRIQCgh0cmFjZV9pZBgIIAEoDBIZCgljYWxsZXJfaWQYCSABKAxCBuqCFgIQQBI2ChFkYXRlX2NyZWF0ZWRfZnJvbRiGCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjcKEmRhdGVfY3JlYXRlZF91bnRpbBiHCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMpcBCgxBdWRpdFNlcnZpY2USJwoDQWRkEhQuYXBwLkF1ZGl0QWRkUmVxdWVzdBoKLmFwcC5BdWRpdBInCgNHZXQSFC5hcHAuQXVkaXRHZXRSZXF1ZXN0GgouYXBwLkF1ZGl0EjUKBExpc3QSFS5hcHAuQXVkaXRMaXN0UmVxdWVzdBoWLmFwcC5BdWRpdExpc3RSZXNwb25zZUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_payday_audit, file_google_protobuf_timestamp, file_orm]);
+  fileDesc("ChxhcHAvcGF5ZGF5L2F1ZGl0X3N2Yy5nLnByb3RvEgNhcHAihQQKD0F1ZGl0QWRkUmVxdWVzdBISCgJpZBgBIAEoDEIG6oIWAhBAEh4KCXRlbmFudF9pZBgCIAEoDEILqgECCALqghYCEEASHQoIYWN0b3JfaWQYCCABKAxCC6oBAggC6oIWAhBAEhkKCWNhbGxlcl9pZBgXIAEoDEIG6oIWAhBAEiAKEGNhbGxlcl90ZW5hbnRfaWQYGCABKAxCBuqCFgIQQBIQCghwcmVzZW5jZRgZIAEoCRIOCgZyZWFzb24YGiABKAkSFwoIdHJhY2VfaWQYCSABKAxCBaoBAggCEhUKBmFjdGlvbhgKIAEoCUIFqgECCAISHgoJb2JqZWN0X2lkGAsgASgMQguqAQIIAuqCFgIQQBIUCgVwYXRjaBgMIAEoDEIFqgECCAISMAoMZGF0ZV9jcmVhdGVkGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIkCg9hY3Rvcl90ZW5hbnRfaWQYECABKAxCC6oBAggC6oIWAhBAEhQKBXZhbHVlGBEgASgMQgWqAQIIAhIlChVjb3VudGVycGFydF90ZW5hbnRfaWQYEiABKAxCBuqCFgIQQBIOCgZkb21haW4YEyABKA0SDgoGZmllbGRzGBQgAygNEg4KBmRpZ2VzdBgVIAEoDBIVCg1kaWdlc3RfZmllbGRzGBYgAygNIk8KD0F1ZGl0R2V0UmVxdWVzdBIaCgNyZWYYASABKAsyDS5hcHAuQXVkaXRSZWYSIAoGc2VsZWN0GAIgASgLMhAuYXBwLkF1ZGl0U2VsZWN0IicKCEF1ZGl0UmVmEhQKAmlkGAEgASgMQgbqghYCEEBIAEIFCgNrZXki9gIKC0F1ZGl0U2VsZWN0EgsKA2FsbBgBIAEoCBIRCgl0ZW5hbnRfaWQYAiABKAgSEAoIYWN0b3JfaWQYCCABKAgSEQoJY2FsbGVyX2lkGBcgASgIEhgKEGNhbGxlcl90ZW5hbnRfaWQYGCABKAgSEAoIcHJlc2VuY2UYGSABKAgSDgoGcmVhc29uGBogASgIEhAKCHRyYWNlX2lkGAkgASgIEg4KBmFjdGlvbhgKIAEoCBIRCglvYmplY3RfaWQYCyABKAgSDQoFcGF0Y2gYDCABKAgSFAoMZGF0ZV9jcmVhdGVkGA8gASgIEhcKD2FjdG9yX3RlbmFudF9pZBgQIAEoCBINCgV2YWx1ZRgRIAEoCBIdChVjb3VudGVycGFydF90ZW5hbnRfaWQYEiABKAgSDgoGZG9tYWluGBMgASgIEg4KBmZpZWxkcxgUIAEoCBIOCgZkaWdlc3QYFSABKAgSFQoNZGlnZXN0X2ZpZWxkcxgWIAEoCCKaAQoQQXVkaXRMaXN0UmVxdWVzdBIhCgdmaWx0ZXJzGAEgAygLMhAuYXBwLkF1ZGl0RmlsdGVyEhMKBHNpemUYAiABKAVCBaoBAggCEhQKBWFmdGVyGAMgASgJQgWqAQIIAhIWCgdyZXZlcnNlGAQgASgIQgWqAQIIAhIgCgZzZWxlY3QYBiABKAsyEC5hcHAuQXVkaXRTZWxlY3QiQwoRQXVkaXRMaXN0UmVzcG9uc2USGQoFaXRlbXMYASADKAsyCi5hcHAuQXVkaXQSEwoEbmV4dBgCIAEoCUIFqgECCAIi4wIKC0F1ZGl0RmlsdGVyEhkKCW9iamVjdF9pZBgLIAEoDEIG6oIWAhBAEhgKCGFjdG9yX2lkGAggASgMQgbqghYCEEASGQoJdGVuYW50X2lkGAIgASgMQgbqghYCEEASHwoPYWN0b3JfdGVuYW50X2lkGBAgASgMQgbqghYCEEASJQoVY291bnRlcnBhcnRfdGVuYW50X2lkGBIgASgMQgbqghYCEEASDgoGYWN0aW9uGAogASgJEg4KBmRvbWFpbhgTIAEoDRIQCgh0cmFjZV9pZBgJIAEoDBIZCgljYWxsZXJfaWQYFyABKAxCBuqCFgIQQBI2ChFkYXRlX2NyZWF0ZWRfZnJvbRiGCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjcKEmRhdGVfY3JlYXRlZF91bnRpbBiHCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMpcBCgxBdWRpdFNlcnZpY2USJwoDQWRkEhQuYXBwLkF1ZGl0QWRkUmVxdWVzdBoKLmFwcC5BdWRpdBInCgNHZXQSFC5hcHAuQXVkaXRHZXRSZXF1ZXN0GgouYXBwLkF1ZGl0EjUKBExpc3QSFS5hcHAuQXVkaXRMaXN0UmVxdWVzdBoWLmFwcC5BdWRpdExpc3RSZXNwb25zZUIcWhpnaXRodWIuY29tL2xlc29tbnVzL2NyL2FwaWIIZWRpdGlvbnNw6Ac", [file_app_payday_audit, file_google_protobuf_timestamp, file_orm]);
 
 /**
  * @generated from message app.AuditAddRequest
@@ -370,51 +370,56 @@ export const AuditListResponseSchema: GenMessage<AuditListResponse> = /*@__PURE_
   messageDesc(file_app_payday_audit_svc_g, 5);
 
 /**
+ * AuditFilter is one thing a list of Audits is asked for: the rows
+ * that all it says is true of. A field compared for equality has the number
+ * of the entity's own field, `ref` that of the key, and the two that bound a
+ * field numbered n are 1000 + 2n and 1001 + 2n.
+ *
  * @generated from message app.AuditFilter
  */
 export type AuditFilter = Message<"app.AuditFilter"> & {
   /**
-   * @generated from field: bytes object_id = 1;
+   * @generated from field: bytes object_id = 11;
    */
   objectId: Uint8Array;
 
   /**
-   * @generated from field: bytes actor_id = 2;
+   * @generated from field: bytes actor_id = 8;
    */
   actorId: Uint8Array;
 
   /**
-   * @generated from field: bytes tenant_id = 3;
+   * @generated from field: bytes tenant_id = 2;
    */
   tenantId: Uint8Array;
 
   /**
-   * @generated from field: bytes actor_tenant_id = 4;
+   * @generated from field: bytes actor_tenant_id = 16;
    */
   actorTenantId: Uint8Array;
 
   /**
-   * @generated from field: bytes counterpart_tenant_id = 5;
+   * @generated from field: bytes counterpart_tenant_id = 18;
    */
   counterpartTenantId: Uint8Array;
 
   /**
-   * @generated from field: string action = 6;
+   * @generated from field: string action = 10;
    */
   action: string;
 
   /**
-   * @generated from field: uint32 domain = 7;
+   * @generated from field: uint32 domain = 19;
    */
   domain: number;
 
   /**
-   * @generated from field: bytes trace_id = 8;
+   * @generated from field: bytes trace_id = 9;
    */
   traceId: Uint8Array;
 
   /**
-   * @generated from field: bytes caller_id = 9;
+   * @generated from field: bytes caller_id = 23;
    */
   callerId: Uint8Array;
 

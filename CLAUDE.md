@@ -14,6 +14,7 @@ alters what a deployment configures or sees.
 go tool pd gen .          # messages, ent schema, servers, layers
 go tool pd gen --ts .     # and the TypeScript half
 go tool pd gen --check .  # what CI runs: fails if anything moved
+PDTEST_UPDATE=1 go test ./wasm/schema   # the sandbox's tables, as SQL
 ```
 
 A generated file that was not regenerated **compiles perfectly and is wrong**.
@@ -118,10 +119,10 @@ cd ts && npm install && npm run dev
 ## `auth.Plain` is not for production
 
 It believes what the caller writes. It is right for tests and the sandbox, and
-`cmd/serve.go` falls back to it when `Server.Auth` is nil. `cr serve` never
-leaves it nil: `cli/serve.go` sets the bearer handler `cli/auth.go` builds from
-`management.tokens` and roster, so a listener anyone can reach takes nobody's
-word for who they are. Keep it that way for anything new that serves the
+nothing falls back to it: `cmd/serve.go` refuses to build a server whose
+`Server.Auth` is nil. For `cr serve`, `cli/serve.go` sets the bearer handler
+`cli/auth.go` builds from `management.tokens` and roster, so a listener anyone
+can reach takes nobody's word for who they are. Keep it that way for anything new that serves the
 management API. For a browser there is `auth/authsession`,
 which serves the sign-in endpoint and mints the cookie; what it takes from this
 app is a `Verify`, since only this app knows what checking a secret means.

@@ -58,7 +58,9 @@ message Repository {
   };
   option (payday.entity) = {
     domain: 8
-    global: {}
+    // Its description is written through the generated Patch, by the page and
+    // `cr repository patch`; the policy says by whom.
+    global: {writes: {}}
     erase: {hard: {}}
 
     list: {

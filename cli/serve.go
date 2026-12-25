@@ -8,13 +8,11 @@ import (
 
 	"github.com/lesomnus/otx/log"
 	"github.com/lesomnus/xli"
-	entschema "github.com/protobuf-orm/ent/dialect/sql/schema"
 	"golang.org/x/sync/errgroup"
 
 	"github.com/lesomnus/payday/spin"
 
 	"github.com/lesomnus/cr/cmd"
-	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
 )
 
 // NewCmdServe is `<app> serve`.
@@ -63,7 +61,7 @@ func NewCmdServe(c *cmd.Config) *xli.Command {
 				if err := Migrate(ctx, s); err != nil {
 					return err
 				}
-			} else if err := entschema.Check(ctx, s.Db, s.Dialect, entmigrate.Tables); err != nil {
+			} else if err := Check(ctx, s); err != nil {
 				return err
 			}
 

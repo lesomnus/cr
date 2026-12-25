@@ -109,6 +109,13 @@ upgrades its tables as it starts. Without it, `serve` refuses a database whose
 tables are not the shape this build expects and prints the SQL that is
 missing, so that a migration is applied on purpose.
 
+It also refuses a database that does not say this build's payday migrated it,
+which `cr` writes there as it migrates and SQL applied by hand does not. Every
+database from before that has to be migrated by `cr` once: run any command that
+opens it with `CR_DB_MIGRATE=true`, such as `CR_DB_MIGRATE=true cr repository ls`,
+as a role that may alter tables. That holds for `cr gc` and the entity commands
+as well as `serve`.
+
 ## Storage
 
 ```yaml

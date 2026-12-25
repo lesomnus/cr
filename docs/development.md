@@ -72,7 +72,7 @@ the previous app, runs the real migration twice, and checks that its tenant,
 holder and existing audit payloads survive and that a new audited write works.
 The fixture records the source revision that produced it. Schema upgrades still
 need the normal migration before serving: the current payday adds audit columns
-(the nullable `reason` among them) and its Access, Owed and RowSeal tables. The migration preserves old indexes;
+(the nullable `reason` among them) and its Access, Owed, RowSeal and StoreMark tables. The migration preserves old indexes;
 regenerated indexes now honor the names declared in the proto schema, so an old
 database can retain equivalent indexes under their previous names.
 
@@ -148,8 +148,13 @@ bottom of it is where the domain byte, the tenant wall, the `List` and the
 ```sh
 go tool pd gen .          # messages, servers, ent schema, layers
 go tool pd gen --ts .     # and the TypeScript half
+PDTEST_UPDATE=1 go test ./wasm/schema   # the sandbox's tables, as SQL
 go tool pd doctor .       # what would go wrong before it does
 ```
+
+The sandbox makes its tables from `wasm/schema/schema.sql`, so that the page
+does not download the migration engine. Write it again when an entity changes,
+payday's among them; `go test ./...` fails until it is what ent would create.
 
 `pd gen --check` regenerates and fails if anything moved, which is what CI runs:
 a generated file that was not regenerated compiles perfectly and is wrong.
@@ -185,7 +190,8 @@ So two things refuse rather than trusting anyone to remember:
   answers anything and refuses one that is not the shape `internal/ent`
   describes, printing the SQL that is missing. Writing that migration is yours --
   payday's entities and yours are in one database and one ent client, so payday
-  cannot own it.
+  cannot own it. Before the shape it asks the `storemark` row, in which `Migrate`
+  writes which payday migrated the database, and refuses one that has none.
 
 Neither says anything when it cannot: a `replace` to a checkout, a workspace, a
 build with no version -- all of those are somebody developing, and a guard that

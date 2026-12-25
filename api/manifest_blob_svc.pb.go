@@ -850,12 +850,16 @@ func (b0 ManifestBlobListResponse_builder) Build() *ManifestBlobListResponse {
 	return m0
 }
 
+// ManifestBlobFilter is one thing a list of ManifestBlobs is asked for: the rows
+// that all it says is true of. A field compared for equality has the number
+// of the entity's own field, `ref` that of the key, and the two that bound a
+// field numbered n are 1000 + 2n and 1001 + 2n.
 type ManifestBlobFilter struct {
 	state                  protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Ref         *ManifestBlobRef       `protobuf:"bytes,1,opt,name=ref"`
-	xxx_hidden_Repo        *string                `protobuf:"bytes,2,opt,name=repo"`
-	xxx_hidden_Manifest    *string                `protobuf:"bytes,3,opt,name=manifest"`
-	xxx_hidden_Blob        *string                `protobuf:"bytes,4,opt,name=blob"`
+	xxx_hidden_Repo        *string                `protobuf:"bytes,8,opt,name=repo"`
+	xxx_hidden_Manifest    *string                `protobuf:"bytes,9,opt,name=manifest"`
+	xxx_hidden_Blob        *string                `protobuf:"bytes,10,opt,name=blob"`
 	XXX_raceDetectHookData protoimpl.RaceDetectHookData
 	XXX_presence           [1]uint32
 	unknownFields          protoimpl.UnknownFields
@@ -1055,9 +1059,10 @@ const file_app_manifest_blob_svc_g_proto_rawDesc = "" +
 	"\x04next\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04next\"\x80\x01\n" +
 	"\x12ManifestBlobFilter\x12&\n" +
 	"\x03ref\x18\x01 \x01(\v2\x14.app.ManifestBlobRefR\x03ref\x12\x12\n" +
-	"\x04repo\x18\x02 \x01(\tR\x04repo\x12\x1a\n" +
-	"\bmanifest\x18\x03 \x01(\tR\bmanifest\x12\x12\n" +
-	"\x04blob\x18\x04 \x01(\tR\x04blob2\x91\x01\n" +
+	"\x04repo\x18\b \x01(\tR\x04repo\x12\x1a\n" +
+	"\bmanifest\x18\t \x01(\tR\bmanifest\x12\x12\n" +
+	"\x04blob\x18\n" +
+	" \x01(\tR\x04blob2\x91\x01\n" +
 	"\x13ManifestBlobService\x125\n" +
 	"\x03Get\x12\x1b.app.ManifestBlobGetRequest\x1a\x11.app.ManifestBlob\x12C\n" +
 	"\x04List\x12\x1c.app.ManifestBlobListRequest\x1a\x1d.app.ManifestBlobListResponseB\x1cZ\x1agithub.com/lesomnus/cr/apib\beditionsp\xe8\a"

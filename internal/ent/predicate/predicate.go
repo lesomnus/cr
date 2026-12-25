@@ -48,6 +48,9 @@ type Repository func(*sql.Selector)
 // RowSeal is the predicate function for rowseal builders.
 type RowSeal func(*sql.Selector)
 
+// StoreMark is the predicate function for storemark builders.
+type StoreMark func(*sql.Selector)
+
 // Tag is the predicate function for tag builders.
 type Tag func(*sql.Selector)
 
