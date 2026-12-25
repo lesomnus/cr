@@ -14,6 +14,7 @@ alters what a deployment configures or sees.
 go tool pd gen .          # messages, ent schema, servers, layers
 go tool pd gen --ts .     # and the TypeScript half
 go tool pd gen --check .  # what CI runs: fails if anything moved
+PDTEST_UPDATE=1 go test ./wasm/schema   # the sandbox's tables, as SQL
 ```
 
 A generated file that was not regenerated **compiles perfectly and is wrong**.

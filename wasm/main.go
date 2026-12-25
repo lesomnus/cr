@@ -55,8 +55,8 @@ import (
 	"github.com/lesomnus/cr/index"
 	"github.com/lesomnus/cr/index/entindex"
 	"github.com/lesomnus/cr/internal/ent"
-	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
 	"github.com/lesomnus/cr/server/pd"
+	"github.com/lesomnus/cr/wasm/schema"
 )
 
 func main() {
@@ -103,9 +103,11 @@ func main() {
 	// the wrong way round -- versioned migrations are what a deployment runs --
 	// but there is no database here that outlives the page, so there is nothing
 	// for a migration to move.
-	// sql/no-client-schema omits Client.Schema, so use the generated migration
-	// package with the same driver the server's client was built on.
-	if err := entmigrate.NewSchema(s.Drv).Create(ctx); err != nil {
+	//
+	// From a script and not by the generated migration package, which would
+	// link the migration engine into the page; see `schema`, which also says
+	// when to write the script again.
+	if err := schema.Load(ctx, s.Db); err != nil {
 		log.Fatal(err)
 	}
 

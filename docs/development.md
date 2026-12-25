@@ -148,8 +148,13 @@ bottom of it is where the domain byte, the tenant wall, the `List` and the
 ```sh
 go tool pd gen .          # messages, servers, ent schema, layers
 go tool pd gen --ts .     # and the TypeScript half
+PDTEST_UPDATE=1 go test ./wasm/schema   # the sandbox's tables, as SQL
 go tool pd doctor .       # what would go wrong before it does
 ```
+
+The sandbox makes its tables from `wasm/schema/schema.sql`, so that the page
+does not download the migration engine. Write it again when an entity changes,
+payday's among them; `go test ./...` fails until it is what ent would create.
 
 `pd gen --check` regenerates and fails if anything moved, which is what CI runs:
 a generated file that was not regenerated compiles perfectly and is wrong.
