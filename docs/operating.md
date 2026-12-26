@@ -629,7 +629,10 @@ digest is never checked again. When the upstream cannot be reached, a tag
 already cached is served as it is, and a tag never cached fails with `504`.
 `tag_max_stale` bounds the first: past it since the last check, the pull fails
 too. The default is no bound, since serving pulls while the upstream is down
-is what a cache is for. An upstream that answers with an
+is what a cache is for. Both this limit and `referrers_max_stale` are evaluated
+at the start of the request. A failed upstream check can finish after the
+cutoff and still serve that request. It does not extend the deadline for
+subsequent requests. An upstream that answers with an
 error, or refuses the cache's credential, is `502`: a failure behind the
 registry, and not a `401` that would send the client to authenticate again.
 
