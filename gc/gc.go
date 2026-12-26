@@ -118,7 +118,7 @@ func New(c Config) *Collector {
 		runDuration:    telemetry.Long(m, "cr.gc.run.duration", "Duration of a collection."),
 		reclaimed:      telemetry.Counter(m, "cr.gc.reclaimed", "{item}", "What collections removed: expired uploads, tags, manifests, blobs."),
 		reclaimedBytes: telemetry.Counter(m, "cr.gc.reclaimed.bytes", "By", "Bytes of the blobs collections erased."),
-		missing:        telemetry.Gauge(m, "cr.gc.missing", "{manifest}", "Manifests the index has and the store does not, as of the last full collection."),
+		missing:        telemetry.Gauge(m, "cr.gc.missing", "{manifest}", "Manifests the index has and the store does not, as of the last successful full collection."),
 		repoGauge:      telemetry.Gauge(m, "cr.repositories", "{repository}", "Repositories in the index, as of the last collection."),
 		manifestGauge:  telemetry.Gauge(m, "cr.manifests", "{manifest}", "Manifests in the index, as of the last collection."),
 		tagGauge:       telemetry.Gauge(m, "cr.tags", "{tag}", "Tags in the index, as of the last collection."),
@@ -144,7 +144,7 @@ func (c *Collector) measure(ctx context.Context, run Run) {
 	if run.Bytes > 0 {
 		c.reclaimedBytes.Add(ctx, run.Bytes, metric.WithAttributes(kind))
 	}
-	if run.Kind == KindFull {
+	if run.Kind == KindFull && run.State == StateDone {
 		c.missing.Record(ctx, int64(len(run.Missing)))
 	}
 	if counter, ok := c.c.Index.(index.Counter); ok {
@@ -450,10 +450,11 @@ func (c *Collector) evict(ctx context.Context, repo string, keep time.Duration) 
 		return 0, 0, err
 	}
 
+	used := func(t index.Tag) bool { return latest(t.PulledAt, t.MovedAt).After(cutoff) }
 	n := 0
 	var errs []error
 	for _, t := range tags {
-		if latest(t.PulledAt, t.MovedAt).After(cutoff) {
+		if used(t) {
 			continue
 		}
 		erased := false
@@ -465,7 +466,7 @@ func (c *Collector) evict(ctx context.Context, repo string, keep time.Duration) 
 			if err != nil {
 				return err
 			}
-			if cur.Digest != t.Digest || !cur.MovedAt.Equal(t.MovedAt) {
+			if cur.Digest != t.Digest || !cur.MovedAt.Equal(t.MovedAt) || used(cur) {
 				return nil
 			}
 			if err := ix.Tag().Erase(ctx, repo, t.Name); err != nil {

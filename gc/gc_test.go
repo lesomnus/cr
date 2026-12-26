@@ -357,3 +357,40 @@ func (s *slowErase) Erase(ctx context.Context, d flob.Digest) error {
 	<-s.gate
 	return s.Store.Erase(ctx, d)
 }
+
+type afterListing struct {
+	index.Index
+	change func()
+}
+
+func (i afterListing) Tx(ctx context.Context, repo string, fn func(index.Index) error) error {
+	i.change()
+	return i.Index.Tx(ctx, repo, fn)
+}
+
+func TestEvictRechecksPullTime(t *testing.T) {
+	const repo = "mirror/app"
+	for _, fresh := range []bool{false, true} {
+		e := newEnv(t)
+		m, _ := e.image(repo, "latest", "layer")
+		e.clock.Add(48 * time.Hour)
+		cutoff := e.clock.Now().Add(-24 * time.Hour)
+		pulled := cutoff
+		if fresh {
+			pulled = pulled.Add(time.Second)
+		}
+		// Keep the manifest independently of the tag.
+		e.ix.Pulled().Touch(repo, "", m.Digest, e.clock.Now())
+		ix := afterListing{e.ix, func() { e.ix.Pulled().Touch(repo, "latest", m.Digest, pulled) }}
+		r, err := gc.New(gc.Config{Index: ix, Stores: e.stores, Now: e.clock.Now, Cache: func(string) time.Duration { return 24 * time.Hour }}).Run(t.Context())
+		require.NoError(t, err)
+		_, err = e.ix.Tag().Get(t.Context(), repo, "latest")
+		if fresh {
+			require.NoError(t, err)
+			require.Zero(t, r.Tags)
+		} else {
+			require.ErrorIs(t, err, index.ErrNotFound)
+			require.Equal(t, 1, r.Tags)
+		}
+	}
+}

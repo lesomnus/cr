@@ -234,12 +234,14 @@ func (c *Collector) Full(ctx context.Context) (FullReport, error) {
 
 	sweep := func(name string) error {
 		sr, err := c.Sweep(ctx, name)
+		// Erasures before a failed chunk are final. A retry can only
+		// find what remains, while only a complete walk counts as a scan.
+		r.Blobs += sr.Blobs
+		r.Bytes += sr.Bytes
 		if err != nil {
 			return err
 		}
 		r.Repositories++
-		r.Blobs += sr.Blobs
-		r.Bytes += sr.Bytes
 		for _, d := range sr.Missing {
 			r.Missing = append(r.Missing, name+"@"+d.String())
 		}
