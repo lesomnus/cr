@@ -11,8 +11,6 @@ import (
 	"context"
 	"errors"
 	"log/slog"
-	"slices"
-	"strings"
 	"sync"
 	"time"
 
@@ -118,7 +116,7 @@ func New(c Config) *Collector {
 		runDuration:    telemetry.Long(m, "cr.gc.run.duration", "Duration of a collection."),
 		reclaimed:      telemetry.Counter(m, "cr.gc.reclaimed", "{item}", "What collections removed: expired uploads, tags, manifests, blobs."),
 		reclaimedBytes: telemetry.Counter(m, "cr.gc.reclaimed.bytes", "By", "Bytes of the blobs collections erased."),
-		missing:        telemetry.Gauge(m, "cr.gc.missing", "{manifest}", "Manifests the index has and the store does not, as of the last full collection."),
+		missing:        telemetry.Gauge(m, "cr.gc.missing", "{manifest}", "Manifests the index has and the store does not, as of the last successful full collection."),
 		repoGauge:      telemetry.Gauge(m, "cr.repositories", "{repository}", "Repositories in the index, as of the last collection."),
 		manifestGauge:  telemetry.Gauge(m, "cr.manifests", "{manifest}", "Manifests in the index, as of the last collection."),
 		tagGauge:       telemetry.Gauge(m, "cr.tags", "{tag}", "Tags in the index, as of the last collection."),
@@ -144,7 +142,7 @@ func (c *Collector) measure(ctx context.Context, run Run) {
 	if run.Bytes > 0 {
 		c.reclaimedBytes.Add(ctx, run.Bytes, metric.WithAttributes(kind))
 	}
-	if run.Kind == KindFull {
+	if run.Kind == KindFull && run.State == StateDone {
 		c.missing.Record(ctx, int64(len(run.Missing)))
 	}
 	if counter, ok := c.c.Index.(index.Counter); ok {
@@ -358,38 +356,9 @@ func (c *Collector) retention(ctx context.Context, repo string, p *auth.Policy) 
 		return 0, err
 	}
 
-	matched := map[string]bool{}
-	kept := map[string]bool{}
-	for _, rule := range rules {
-		var ts []index.Tag
-		for _, t := range tags {
-			if rule.MatchesTag(t.Name) {
-				ts = append(ts, t)
-			}
-		}
-		slices.SortFunc(ts, func(a, b index.Tag) int {
-			if n := b.MovedAt.Compare(a.MovedAt); n != 0 {
-				return n
-			}
-			return strings.Compare(a.Name, b.Name)
-		})
-		for i, t := range ts {
-			matched[t.Name] = true
-			if i < rule.Keep {
-				kept[t.Name] = true
-			}
-		}
-	}
-
 	n := 0
 	var errs []error
-	for _, t := range tags {
-		if !matched[t.Name] || kept[t.Name] {
-			continue
-		}
-		if err := p.CheckTag([]auth.Action{auth.ActionAdmin}, repo, t.Name, auth.TagDelete); err != nil {
-			continue
-		}
+	for _, t := range retentionCandidates(repo, p, rules, tags, nil) {
 		erased := false
 		err := c.c.Index.Tx(ctx, repo, func(ix index.Index) error {
 			cur, err := ix.Tag().Get(ctx, repo, t.Name)
@@ -450,10 +419,11 @@ func (c *Collector) evict(ctx context.Context, repo string, keep time.Duration) 
 		return 0, 0, err
 	}
 
+	used := func(t index.Tag) bool { return latest(t.PulledAt, t.MovedAt).After(cutoff) }
 	n := 0
 	var errs []error
 	for _, t := range tags {
-		if latest(t.PulledAt, t.MovedAt).After(cutoff) {
+		if used(t) {
 			continue
 		}
 		erased := false
@@ -465,7 +435,7 @@ func (c *Collector) evict(ctx context.Context, repo string, keep time.Duration) 
 			if err != nil {
 				return err
 			}
-			if cur.Digest != t.Digest || !cur.MovedAt.Equal(t.MovedAt) {
+			if cur.Digest != t.Digest || !cur.MovedAt.Equal(t.MovedAt) || used(cur) {
 				return nil
 			}
 			if err := ix.Tag().Erase(ctx, repo, t.Name); err != nil {

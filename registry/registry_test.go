@@ -193,6 +193,33 @@ func TestChunked(t *testing.T) {
 	require.Equal(t, "BLOB_UPLOAD_UNKNOWN", code(t, res))
 }
 
+func TestRepeatFinalPut(t *testing.T) {
+	for _, algorithm := range []digest.Algorithm{digest.SHA256, digest.SHA512} {
+		for _, ranged := range []bool{false, true} {
+			x := newHarness(t)
+			body := []byte("first-last")
+			d := algorithm.FromBytes(body)
+			loc := x.do("POST", "/v2/acme/app/blobs/uploads/", nil).Header.Get("Location")
+			require.Equal(t, http.StatusAccepted, x.do("PATCH", loc, body[:6]).StatusCode)
+			var headers []string
+			if ranged {
+				headers = []string{"Content-Range", "6-9"}
+			}
+			for range 2 {
+				res := x.do("PUT", loc+"?digest="+d.String(), body[6:], headers...)
+				require.Equal(t, http.StatusCreated, res.StatusCode)
+				require.Equal(t, "/v2/acme/app/blobs/"+d.String(), res.Header.Get("Location"))
+				require.Equal(t, d.String(), res.Header.Get("Docker-Content-Digest"))
+			}
+			require.Equal(t, body, read(t, x.do("GET", "/v2/acme/app/blobs/"+d.String(), nil)))
+			require.Equal(t, http.StatusNotFound, x.do("GET", loc, nil).StatusCode)
+			wrong := algorithm.FromString("another upload")
+			require.Equal(t, http.StatusCreated, x.do("POST", "/v2/acme/app/blobs/uploads/?digest="+wrong.String(), []byte("another upload")).StatusCode)
+			require.Equal(t, http.StatusBadRequest, x.do("PUT", loc+"?digest="+wrong.String(), body[6:], headers...).StatusCode)
+		}
+	}
+}
+
 func TestChunkedDigestMismatch(t *testing.T) {
 	x := newHarness(t)
 	res := x.do("POST", "/v2/acme/app/blobs/uploads/", nil)
@@ -210,6 +237,8 @@ func TestCancel(t *testing.T) {
 	res = x.do("DELETE", loc, nil)
 	require.Equal(t, http.StatusNoContent, res.StatusCode)
 
+	res = x.do("PUT", loc+"?digest="+digest.FromString("late").String(), []byte("late"))
+	require.Equal(t, http.StatusNotFound, res.StatusCode)
 	res = x.do("PATCH", loc, []byte("late"))
 	require.Equal(t, http.StatusNotFound, res.StatusCode)
 	require.Equal(t, "BLOB_UPLOAD_UNKNOWN", code(t, res))

@@ -415,26 +415,42 @@ func parseContentRange(v string) (start, end int64, ok bool) {
 func (g *Registry) appendBody(w http.ResponseWriter, r *http.Request, name string, stage flob.Stage) (int64, bool) {
 	ctx := r.Context()
 
-	expected := int64(-1)
+	expected, last := int64(-1), int64(-1)
 	if v := r.Header.Get("Content-Range"); v != "" {
 		start, end, ok := parseContentRange(v)
 		if !ok || (r.ContentLength >= 0 && r.ContentLength != end-start+1) {
 			g.outOfRange(w, r, name, stage)
 			return 0, false
 		}
-		expected = start
+		expected, last = start, end
 	}
-	if expected < 0 {
+	if expected < 0 || r.Method == http.MethodPut {
 		info, err := stage.Stat(ctx)
 		if err != nil {
 			g.fail(w, r, stageErr(err))
 			return 0, false
 		}
+		// A lost 201 can lead to a replay of the whole final PUT,
+		// including its last chunk. Let Commit verify the receipt.
+		if r.Method == http.MethodPut && info.State == flob.StageCommitted {
+			if r.ContentLength > info.Offset || (last >= 0 && last != info.Offset-1) {
+				g.outOfRange(w, r, name, stage)
+				return 0, false
+			}
+			// Drain the duplicate chunk so the client can finish writing.
+			if _, err := io.Copy(io.Discard, r.Body); err != nil {
+				g.fail(w, r, err)
+				return 0, false
+			}
+			return info.Offset, true
+		}
 		if info.State != flob.StageActive {
 			g.fail(w, r, oci.ErrBlobUploadUnknown("the upload was committed or cancelled"))
 			return 0, false
 		}
-		expected = info.Offset
+		if expected < 0 {
+			expected = info.Offset
+		}
 	}
 
 	offset, err := stage.Append(ctx, expected, r.Body)
@@ -500,8 +516,13 @@ func (g *Registry) putUpload(w http.ResponseWriter, r *http.Request, name, id st
 		// A mismatch leaves the session as it was. It may only be the
 		// algorithm: a session hashes with what it began with, and a client
 		// that says nothing about it until this PUT got sha256.
-		if info, serr := stage.Stat(ctx); serr == nil && info.State == flob.StageActive && info.Algorithm != d.Algorithm() {
-			err = g.rehash(ctx, name, stage, d)
+		if info, serr := stage.Stat(ctx); serr == nil && info.Algorithm != d.Algorithm() {
+			switch info.State {
+			case flob.StageActive:
+				err = g.rehash(ctx, name, stage, d)
+			case flob.StageCommitted:
+				err = g.verifyRehash(ctx, name, stage, d)
+			}
 		}
 	}
 	if err != nil {
@@ -510,6 +531,32 @@ func (g *Registry) putUpload(w http.ResponseWriter, r *http.Request, name, id st
 	}
 	g.upload(ctx, "completed")
 	g.created(w, name, d)
+}
+
+// verifyRehash checks a retry when the stage receipt names the intermediate
+// digest. The published blob must exist and match that receipt. Its existence
+// alone would also accept the digest of an unrelated upload.
+func (g *Registry) verifyRehash(ctx context.Context, name string, stage flob.Stage, d digest.Digest) error {
+	meta, err := stage.Commit(ctx, flob.Meta{})
+	if err != nil {
+		return err
+	}
+	rc, _, err := g.store(name).Open(ctx, flob.Digest(d))
+	if errors.Is(err, flob.ErrNotExist) {
+		return flob.ErrDigestMismatch
+	}
+	if err != nil {
+		return err
+	}
+	defer rc.Close()
+	v := digest.Digest(meta.Digest).Verifier()
+	if _, err := io.Copy(v, rc); err != nil {
+		return err
+	}
+	if !v.Verified() {
+		return flob.ErrDigestMismatch
+	}
+	return nil
 }
 
 // rehash finishes a session whose algorithm is not the one the client named:

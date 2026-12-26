@@ -357,3 +357,82 @@ func (s *slowErase) Erase(ctx context.Context, d flob.Digest) error {
 	<-s.gate
 	return s.Store.Erase(ctx, d)
 }
+
+type afterListing struct {
+	index.Index
+	change func()
+}
+
+func (i afterListing) Tx(ctx context.Context, repo string, fn func(index.Index) error) error {
+	i.change()
+	return i.Index.Tx(ctx, repo, fn)
+}
+
+func TestEvictRechecksPullTime(t *testing.T) {
+	const repo = "mirror/app"
+	for _, fresh := range []bool{false, true} {
+		e := newEnv(t)
+		m, _ := e.image(repo, "latest", "layer")
+		e.clock.Add(48 * time.Hour)
+		cutoff := e.clock.Now().Add(-24 * time.Hour)
+		pulled := cutoff
+		if fresh {
+			pulled = pulled.Add(time.Second)
+		}
+		// Keep the manifest independently of the tag.
+		e.ix.Pulled().Touch(repo, "", m.Digest, e.clock.Now())
+		ix := afterListing{e.ix, func() { e.ix.Pulled().Touch(repo, "latest", m.Digest, pulled) }}
+		r, err := gc.New(gc.Config{Index: ix, Stores: e.stores, Now: e.clock.Now, Cache: func(string) time.Duration { return 24 * time.Hour }}).Run(t.Context())
+		require.NoError(t, err)
+		_, err = e.ix.Tag().Get(t.Context(), repo, "latest")
+		if fresh {
+			require.NoError(t, err)
+			require.Zero(t, r.Tags)
+		} else {
+			require.ErrorIs(t, err, index.ErrNotFound)
+			require.Equal(t, 1, r.Tags)
+		}
+	}
+}
+
+func TestRetentionPreviewAgreesWithCollection(t *testing.T) {
+	const repo = "acme/app"
+	ctx := t.Context()
+	e := newEnv(t)
+	// All moves have the same timestamp, in reverse lexical order.
+	for _, tag := range []string{"stable", "nightly-3", "nightly-2", "nightly-1"} {
+		e.image(repo, tag, tag)
+	}
+	p, err := auth.NewPolicy(auth.Rules{TagRules: []auth.TagRule{
+		{Name: "all nightlies", Repo: "**", Tag: "nightly-*", Kind: auth.TagRetention, Keep: 0},
+		{Name: "one here", Repo: "acme/**", Tag: "nightly-*", Kind: auth.TagRetention, Keep: 1},
+		{Name: "frozen", Repo: repo, Tag: "nightly-3", Kind: auth.TagImmutable},
+	}})
+	require.NoError(t, err)
+	preview, err := gc.PreviewRetention(ctx, e.ix, repo, p)
+	require.NoError(t, err)
+	require.Len(t, preview.Tags, 4)
+	require.Equal(t, 3, preview.Keep)
+	require.Equal(t, 1, preview.Remove)
+	require.Equal(t, "nightly-1", preview.Tags[0].Tag)
+	require.Len(t, preview.Tags[0].Matches, 2)
+	require.Equal(t, 1, preview.Tags[0].Matches[1].Rank)
+	require.True(t, preview.Tags[1].Remove)
+	require.Contains(t, preview.Tags[2].Reason, "immutable")
+	require.Empty(t, preview.Tags[3].Matches)
+	before, err := e.ix.Tag().All(ctx, repo)
+	require.NoError(t, err)
+	require.Len(t, before, 4)
+	r, err := gc.New(gc.Config{Stores: e.stores, Index: e.ix, Policy: func() *auth.Policy { return p }, Now: e.clock.Now}).Run(ctx)
+	require.NoError(t, err)
+	require.Equal(t, preview.Remove, r.Tags)
+	for _, d := range preview.Tags {
+		tag, err := e.ix.Tag().Get(ctx, repo, d.Tag)
+		if d.Remove {
+			require.ErrorIs(t, err, index.ErrNotFound)
+		} else {
+			require.NoError(t, err)
+			require.Equal(t, d.Digest, tag.Digest.String())
+		}
+	}
+}

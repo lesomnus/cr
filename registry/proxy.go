@@ -374,6 +374,16 @@ func (g *Registry) referrersOutcome(ctx context.Context, p *Proxy, name string, 
 		if _, err := ix.Repo().Ensure(ctx, name); err != nil {
 			return err
 		}
+		// Another replica may have refreshed the same subject during
+		// the fetch. Only replace the version we actually observed.
+		current, err := ix.Snapshot().Get(ctx, name, subject)
+		if err != nil && !errors.Is(err, index.ErrNotFound) {
+			return err
+		}
+		if err == nil && (!have || !current.CheckedAt.Equal(cur.CheckedAt) || !sameAnswer(current, cur)) {
+			next = current
+			return nil
+		}
 		return ix.Snapshot().Put(ctx, name, next)
 	})
 	if err != nil {

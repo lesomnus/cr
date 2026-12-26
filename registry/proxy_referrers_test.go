@@ -1,6 +1,7 @@
 package registry_test
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -11,13 +12,20 @@ import (
 	"time"
 
 	"github.com/lesomnus/flob"
+	"github.com/lesomnus/payday/config"
+	_ "github.com/lesomnus/payday/config/dbsqlite3"
 	"github.com/opencontainers/go-digest"
 	specs "github.com/opencontainers/image-spec/specs-go"
 	v1 "github.com/opencontainers/image-spec/specs-go/v1"
+	entsql "github.com/protobuf-orm/ent/dialect/sql"
 	"github.com/stretchr/testify/require"
 
 	"github.com/lesomnus/cr/blob"
+	"github.com/lesomnus/cr/index"
+	"github.com/lesomnus/cr/index/entindex"
 	"github.com/lesomnus/cr/index/memindex"
+	"github.com/lesomnus/cr/internal/ent"
+	entmigrate "github.com/lesomnus/cr/internal/ent/migrate"
 	"github.com/lesomnus/cr/registry"
 )
 
@@ -74,12 +82,12 @@ func (u *countingUpstream) sign(repo string, subject digest.Digest, size int, at
 
 type referrersCache struct {
 	*harness
-	ix    *memindex.Index
+	ix    index.Index
 	clock *fakeClock
 	proxy *registry.Proxy
 }
 
-func newReferrersCache(t *testing.T, up *countingUpstream, ix *memindex.Index, clock *fakeClock) *referrersCache {
+func newReferrersCache(t *testing.T, up *countingUpstream, ix index.Index, clock *fakeClock) *referrersCache {
 	u, err := blob.NewUpstream(up.srv.URL)
 	require.NoError(t, err)
 	p := &registry.Proxy{
@@ -291,4 +299,63 @@ func TestProxyTagMaxStale(t *testing.T) {
 	c.proxy.TagMaxStale = 0
 	c.clock.Add(24 * time.Hour)
 	require.Equal(t, http.StatusOK, get())
+}
+
+// Let another replica refresh after the response arrived and before it
+// is saved. Neither fetch should hold the repository lock.
+type beforeSnapshotWrite struct {
+	index.Index
+	refresh func()
+}
+
+func (i beforeSnapshotWrite) Tx(ctx context.Context, repo string, fn func(index.Index) error) error {
+	i.refresh()
+	return i.Index.Tx(ctx, repo, fn)
+}
+
+func TestReferrersDelayedWrite(t *testing.T) {
+	for _, backend := range []string{"memory", "sqlite"} {
+		for _, first := range []string{"old list", "no API"} {
+			t.Run(backend+"/"+first, func(t *testing.T) {
+				up, c, subject, size := setup(t)
+				if backend == "sqlite" {
+					cfg := config.DbConfig{Driver: "sqlite3", Dsn: "file:" + t.TempDir() + "/cache.db"}
+					db, dialect, err := cfg.Open(t.Context())
+					require.NoError(t, err)
+					defer db.Close()
+					drv := entsql.OpenDB(dialect, db)
+					require.NoError(t, entmigrate.NewSchema(drv).Create(t.Context()))
+					ix := entindex.New(ent.NewClient(ent.Driver(drv)))
+					c = newReferrersCache(t, up, ix, c.clock)
+				}
+				// Start from an expired list or a cold miss.
+				if first == "old list" {
+					res, _ := c.referrers(subject, "")
+					require.Equal(t, http.StatusOK, res.StatusCode)
+					c.clock.Add(2 * time.Minute)
+				} else {
+					up.noAPI.Store(true)
+				}
+				var added digest.Digest
+				delayed := newReferrersCache(t, up, beforeSnapshotWrite{c.ix, func() {
+					c.clock.Add(time.Second)
+					up.noAPI.Store(false)
+					added = up.sign("library/app", subject, size, "application/vnd.example.sig", "sig")
+					res, ds := c.referrers(subject, "")
+					require.Equal(t, http.StatusOK, res.StatusCode)
+					require.Equal(t, []digest.Digest{added}, ds)
+				}}, c.clock)
+				res, ds := delayed.referrers(subject, "")
+				require.Equal(t, http.StatusOK, res.StatusCode)
+				require.Equal(t, []digest.Digest{added}, ds)
+				snap, err := c.ix.Snapshot().Get(t.Context(), "docker.io/library/app", subject)
+				require.NoError(t, err)
+				require.True(t, snap.CheckedAt.Equal(c.clock.Now()))
+				asked := up.referrers.Load()
+				_, ds = c.referrers(subject, "")
+				require.Equal(t, []digest.Digest{added}, ds)
+				require.Equal(t, asked, up.referrers.Load())
+			})
+		}
+	}
 }

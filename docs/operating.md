@@ -114,7 +114,7 @@ which `cr` writes there as it migrates and SQL applied by hand does not. Every
 database from before that has to be migrated by `cr` once: run any command that
 opens it with `CR_DB_MIGRATE=true`, such as `CR_DB_MIGRATE=true cr repository ls`,
 as a role that may alter tables. That holds for `cr gc` and the entity commands
-as well as `serve`.
+as well as `serve`. The read-only `cr gc preview` always checks the existing schema and never migrates it.
 
 ## Storage
 
@@ -411,6 +411,25 @@ registry:
   times are written in batches, so a pull in the last few seconds before a run
   may not count yet.
 
+**Preview tag retention** for one repository before changing the rules:
+
+```sh
+cr gc preview --repo acme/app
+cr gc preview --repo acme/app --json
+```
+
+The preview reads the database and the configured policy file. It shows the
+observation time, the digest and decision for each tag, and its rank and keep
+count under each matching retention rule. Rank starts at one, newest move
+first, with tag names in ascending order to break ties. A tag kept by any
+matching rule survives, as does an immutable tag or one with no matching rule.
+
+This command needs an already migrated database. It does not open the blob
+store, prune uploads or record a GC run. SQLite needs no `--offline` for this
+read. A later collection evaluates the rules again on the tags it finds then.
+Cache eviction and manifest and blob cleanup are separate steps, so the tag
+count does not tell you how many bytes will be freed.
+
 **Orphaned referrers** can be collected independently with `gc.orphaned`.
 For example, `untagged: 0s` and `orphaned: 168h` keep untagged images while
 collecting unused signatures whose subject is absent from the same repository.
@@ -629,7 +648,10 @@ digest is never checked again. When the upstream cannot be reached, a tag
 already cached is served as it is, and a tag never cached fails with `504`.
 `tag_max_stale` bounds the first: past it since the last check, the pull fails
 too. The default is no bound, since serving pulls while the upstream is down
-is what a cache is for. An upstream that answers with an
+is what a cache is for. Both this limit and `referrers_max_stale` are evaluated
+at the start of the request. A failed upstream check can finish after the
+cutoff and still serve that request. It does not extend the deadline for
+subsequent requests. An upstream that answers with an
 error, or refuses the cache's credential, is `502`: a failure behind the
 registry, and not a `401` that would send the client to authenticate again.
 
@@ -923,7 +945,7 @@ What is measured:
 | `cr.cache.upstream.duration`, `cr.cache.upstream.bytes` | every request a cache made to its upstream, by `cr.cache.upstream` (its host), `cr.cache.operation` (`manifest head`, `manifest get`, `blob head`, `blob get`, `referrers get`) and the status, a challenge answered on the way included; and the bytes it read, manifests and blobs apart |
 | `cr.gc.runs`, `cr.gc.run.duration` | every collection, by `cr.gc.kind` (`online`, `full`), `cr.gc.trigger` (`schedule`, `admin`, `cli`) and `cr.gc.state` (`done`, `failed`), and how long each took |
 | `cr.gc.reclaimed`, `cr.gc.reclaimed.bytes` | what collections removed, by kind and `cr.gc.what`: `uploads` that expired, `tags` past retention, `manifests` nothing needed, `blobs` a sweep erased; and the bytes of those blobs |
-| `cr.gc.missing` | after a full collection, the manifests the index has and the store does not |
+| `cr.gc.missing` | manifests missing from the store at the last successful full collection. A failed or skipped scan does not update this gauge. Check `cr.gc.runs` for failures |
 | `cr.repositories`, `cr.manifests`, `cr.tags` | how much the index holds, counted after every collection |
 | `cr.index.pulls.pending`, `cr.index.pulls.dropped`, `cr.index.pulls.flush.duration` | the pull bookkeeping: rows waiting when a flush began, touches dropped for there being more than 100,000 waiting, and how long a flush took |
 | `cr.uploads` | blob uploads that ended, by `cr.upload.outcome`: `completed`, `exists` for a digest the repository already had, `mounted` from another repository, `cancelled`. The ones that expired are `cr.gc.reclaimed` with `cr.gc.what=uploads` |
