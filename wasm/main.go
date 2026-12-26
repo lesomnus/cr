@@ -35,13 +35,16 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"slices"
 
 	drpc "github.com/lesomnus/grpc-dgram"
 	"github.com/lesomnus/grpc-dgram/transport/jsport"
+	"google.golang.org/grpc"
 
 	pdauth "github.com/lesomnus/payday/auth"
 	"github.com/lesomnus/payday/config"
 	"github.com/lesomnus/payday/gate"
+	"github.com/lesomnus/payday/grpcx"
 
 	// SQLite in a worker of its own. The other driver runs the engine on
 	// wazero, which is a wasm runtime written in Go, so here it would be wasm
@@ -65,7 +68,7 @@ func main() {
 	// Held in memory rather than in OPFS, which is the decision that makes a
 	// reload a fresh server. A sandbox that remembered would be a sandbox
 	// somebody has to clear.
-	s, err := cmd.Build(ctx, cmd.Config{
+	c := cmd.Config{
 		Db: config.DbConfig{
 			Driver: "sqlite3-wasm",
 
@@ -93,7 +96,9 @@ func main() {
 		// construction: there is exactly one of this server and it is inside
 		// the page.
 		Watch: config.WatchConfig{Broker: config.BrokerMemory},
-	})
+	}
+
+	s, err := cmd.Build(ctx, c)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -135,23 +140,41 @@ func main() {
 	// `Plain` believes what the caller writes, which is what a sandbox is --
 	// there is nobody else in the page to lie to. Replace it here and not in
 	// `cmd`: the two entry points are separate on purpose.
-	srv := drpc.NewServer(gw,
-		drpc.ChainUnaryInterceptor(
-			pdauth.InterceptorUnary(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
-			gate.Unary(s.Policy),
-		),
-		drpc.ChainStreamInterceptor(
-			pdauth.InterceptorStream(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
-			gate.Stream(s.Policy),
-		),
-	)
-	app.RegisterServer(srv, s.Walled)
+	asked := []grpc.UnaryServerInterceptor{
+		pdauth.InterceptorUnary(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
+		gate.Unary(s.Policy),
+	}
+
+	// And then what the deployment closes, which for a configuration that says
+	// nothing is `Patch` and `Apply`. The process closes them at the same place,
+	// last, so a screen that works in the page works against `cr serve`.
+	unary := grpcx.ChainUnary(append(slices.Clone(asked), grpcx.ClosedUnary(c.Server.Closed())))
+
+	// One door of the server: the same services on the same `s`, so the same
+	// data, behind the chain it is given.
+	door := func(unary grpc.UnaryServerInterceptor) *drpc.Server {
+		srv := drpc.NewServer(gw,
+			drpc.UnaryInterceptor(unary),
+			drpc.ChainStreamInterceptor(
+				pdauth.InterceptorStream(pd.App, pdauth.Plain(), cmd.Resolver(s.Ungated), pdauth.PublicDefault),
+				gate.Stream(s.Policy),
+			),
+		)
+		app.RegisterServer(srv, s.Walled)
+
+		return srv
+	}
+
+	// Two of them. `dev` is `box.dev` in the page, with `Patch` and `Apply`
+	// open, for a test's setup or a developer panel. The unnamed one, served
+	// below, is `box.transport`, which the page's own screens call through.
+	gw.Door("dev", door(grpcx.ChainUnary(asked)))
 
 	// Publishing the entry point is the readiness signal, so nothing may be
 	// published before the registration above is done -- and it blocks, because
 	// a main that returns takes the instance down and the page sees its calls
 	// start failing.
-	log.Fatal(gw.Serve(ctx, srv))
+	log.Fatal(gw.Serve(ctx, door(unary)))
 }
 
 // seed puts a tenant and somebody in it, so the page has an app to look at.
