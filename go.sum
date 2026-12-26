@@ -134,10 +134,10 @@ github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a h1:xvULpMlZWq8/xMhDNZ
 github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a/go.mod h1:iYDRB4FBeBTBkfbsG/HXCEkaR9OlKQwus8LAJjcBxMM=
 github.com/lesomnus/otx/otxgrpc v0.0.0-20261013182912-d2af55df512e h1:Gn/gSqCdHINQbIrR0tcgzx9Diyi2gsbkxqUQZuwysbM=
 github.com/lesomnus/otx/otxgrpc v0.0.0-20261013182912-d2af55df512e/go.mod h1:4f44cLB2NM6g+O4Fr5PHDdHNuL91EfbUosAipbDXSwo=
-github.com/lesomnus/payday v0.0.0-20261225055049-714a1431fa88 h1:NEjgxd5eb7pBiLt/X8CCSHLt7QAXiijP6XVFoHd5w9s=
-github.com/lesomnus/payday v0.0.0-20261225055049-714a1431fa88/go.mod h1:AkVmQysTDi5AngkCNE9h4b0IJtyBARRVXMIaTy6kYu4=
-github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da h1:qPsmOLxmKDgZHCggUNE4pv5Ay1TtO1Chn/OzN5JNKqQ=
-github.com/lesomnus/protobuf-patch v0.0.0-20260907061053-07bbf2b842da/go.mod h1:0sqL1bt/0v8atiVioyoJ25XQnZcn8zA9GYM1DvC4i5o=
+github.com/lesomnus/payday v0.2.0 h1:NlUc6cREu8hlE19q4Mrsk25l/AO+h5lr0uhgrX+RMXg=
+github.com/lesomnus/payday v0.2.0/go.mod h1:19yh4DmyCVPec34fEolwpgWEuZEih7Nfqdi6ZTpJ5VU=
+github.com/lesomnus/protobuf-patch v0.1.0 h1:6HKVXNr3/Fo0Jx1tWD2v0GszCPqtkVgqplc7/cNkzJs=
+github.com/lesomnus/protobuf-patch v0.1.0/go.mod h1:0sqL1bt/0v8atiVioyoJ25XQnZcn8zA9GYM1DvC4i5o=
 github.com/lesomnus/pwr v0.0.0-20261015171245-2ec220d490d1 h1:s3Bg92kjlJWK1bGlbJlObXZnRVRMXYDMZCRd3sqer6U=
 github.com/lesomnus/pwr v0.0.0-20261015171245-2ec220d490d1/go.mod h1:UeP+JJkZBKItWlUyv8rEqBXeNzAiPmXA8xpW0glYdYk=
 github.com/lesomnus/pwr/cel v0.0.0-20261015172325-de464a5ef1fa h1:vlGiiYVD6OwCsWIV6e4sxUpUBkzwp3/ZL/u0qwoGg7g=
