@@ -114,7 +114,7 @@ which `cr` writes there as it migrates and SQL applied by hand does not. Every
 database from before that has to be migrated by `cr` once: run any command that
 opens it with `CR_DB_MIGRATE=true`, such as `CR_DB_MIGRATE=true cr repository ls`,
 as a role that may alter tables. That holds for `cr gc` and the entity commands
-as well as `serve`.
+as well as `serve`. The read-only `cr gc preview` always checks the existing schema and never migrates it.
 
 ## Storage
 
@@ -410,6 +410,25 @@ registry:
   them. Pull
   times are written in batches, so a pull in the last few seconds before a run
   may not count yet.
+
+**Preview tag retention** for one repository before changing the rules:
+
+```sh
+cr gc preview --repo acme/app
+cr gc preview --repo acme/app --json
+```
+
+The preview reads the database and the configured policy file. It shows the
+observation time, the digest and decision for each tag, and its rank and keep
+count under each matching retention rule. Rank starts at one, newest move
+first, with tag names in ascending order to break ties. A tag kept by any
+matching rule survives, as does an immutable tag or one with no matching rule.
+
+This command needs an already migrated database. It does not open the blob
+store, prune uploads or record a GC run. SQLite needs no `--offline` for this
+read. A later collection evaluates the rules again on the tags it finds then.
+Cache eviction and manifest and blob cleanup are separate steps, so the tag
+count does not tell you how many bytes will be freed.
 
 **Orphaned referrers** can be collected independently with `gc.orphaned`.
 For example, `untagged: 0s` and `orphaned: 168h` keep untagged images while

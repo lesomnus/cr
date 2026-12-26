@@ -11,8 +11,6 @@ import (
 	"context"
 	"errors"
 	"log/slog"
-	"slices"
-	"strings"
 	"sync"
 	"time"
 
@@ -358,38 +356,9 @@ func (c *Collector) retention(ctx context.Context, repo string, p *auth.Policy) 
 		return 0, err
 	}
 
-	matched := map[string]bool{}
-	kept := map[string]bool{}
-	for _, rule := range rules {
-		var ts []index.Tag
-		for _, t := range tags {
-			if rule.MatchesTag(t.Name) {
-				ts = append(ts, t)
-			}
-		}
-		slices.SortFunc(ts, func(a, b index.Tag) int {
-			if n := b.MovedAt.Compare(a.MovedAt); n != 0 {
-				return n
-			}
-			return strings.Compare(a.Name, b.Name)
-		})
-		for i, t := range ts {
-			matched[t.Name] = true
-			if i < rule.Keep {
-				kept[t.Name] = true
-			}
-		}
-	}
-
 	n := 0
 	var errs []error
-	for _, t := range tags {
-		if !matched[t.Name] || kept[t.Name] {
-			continue
-		}
-		if err := p.CheckTag([]auth.Action{auth.ActionAdmin}, repo, t.Name, auth.TagDelete); err != nil {
-			continue
-		}
+	for _, t := range retentionCandidates(repo, p, rules, tags, nil) {
 		erased := false
 		err := c.c.Index.Tx(ctx, repo, func(ix index.Index) error {
 			cur, err := ix.Tag().Get(ctx, repo, t.Name)

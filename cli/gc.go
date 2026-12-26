@@ -46,11 +46,27 @@ func printJSON(self *xli.Command, v any) {
 	self.Printf("%s\n", b)
 }
 
+func gcPolicy(ctx context.Context, c *cmd.Config, s *cmd.Server) (*auth.PolicyStore, error) {
+	sources := []auth.Source{entpolicy.New(s.Ent)}
+	if file, err := policySource(c); err != nil {
+		return nil, err
+	} else if file != nil {
+		sources = append(sources, file)
+	}
+	policy := auth.NewPolicyStore(0, sources...)
+	if err := policy.Refresh(ctx); err != nil {
+		return nil, err
+	}
+
+	return policy, nil
+}
+
 // NewCmdGc is `cr gc`: one collection, now, from this process.
 func NewCmdGc(c *cmd.Config) *xli.Command {
 	return &xli.Command{
-		Name:  "gc",
-		Brief: "collect garbage once, now",
+		Name:     "gc",
+		Brief:    "collect garbage once, now",
+		Commands: xli.Commands{newCmdGcPreview(c)},
 
 		Flags: flg.Flags{
 			&flg.Switch{Name: "full", Brief: "also sweep every repository's store"},
@@ -92,14 +108,8 @@ func NewCmdGc(c *cmd.Config) *xli.Command {
 			if err != nil {
 				return err
 			}
-			sources := []auth.Source{entpolicy.New(s.Ent)}
-			if file, err := policySource(c); err != nil {
-				return err
-			} else if file != nil {
-				sources = append(sources, file)
-			}
-			policy := auth.NewPolicyStore(0, sources...)
-			if err := policy.Refresh(ctx); err != nil {
+			policy, err := gcPolicy(ctx, c, s)
+			if err != nil {
 				return err
 			}
 
