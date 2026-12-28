@@ -27,11 +27,11 @@ tool (
 require (
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/goccy/go-yaml v1.19.2
-	github.com/jackc/pgx/v5 v5.13.0
-	github.com/lesomnus/flob v0.0.0-20261223155031-1de316a62b34
+	github.com/jackc/pgx/v5 v5.14.1
+	github.com/lesomnus/flob v0.0.0-20261223155642-461385e34c39
 	github.com/lesomnus/grpc-dgram v0.0.0-20261225001705-011355bfb7cf
-	github.com/lesomnus/mkot/otlp v0.0.0-20261206202930-9b30897e7a7a
-	github.com/lesomnus/otx v0.0.0-20261206203043-a17d4e026b4a
+	github.com/lesomnus/mkot/otlp v0.0.0-20261216151957-49154bad5785
+	github.com/lesomnus/otx v0.0.0-20261216153014-2e0be8e6d728
 	github.com/lesomnus/payday v0.2.1
 	github.com/lesomnus/protobuf-patch v0.1.0
 	github.com/lesomnus/xli v0.0.0-20261123042429-3e6291b33598
@@ -42,8 +42,8 @@ require (
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/opencontainers/image-spec v1.1.1
 	github.com/protobuf-orm/ent v0.0.0-20261203085750-c79547f25d0a
-	github.com/protobuf-orm/protobuf-orm v0.0.0-20261202191731-2dc3819c8430
-	github.com/protobuf-orm/protoc-gen-orm-ent/runtime v0.0.0-20261214031950-348288ed9ecf
+	github.com/protobuf-orm/protobuf-orm v0.0.0-20261226070251-288c6547cbb0
+	github.com/protobuf-orm/protoc-gen-orm-ent/runtime v0.0.0-20261226070335-58fdc111fbc2
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/runtime v0.73.0
 	go.opentelemetry.io/otel v1.48.0
@@ -51,7 +51,7 @@ require (
 	go.opentelemetry.io/otel/sdk/metric v1.48.0
 	go.opentelemetry.io/otel/trace v1.48.0
 	golang.org/x/sync v0.25.0
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )
@@ -91,8 +91,8 @@ require (
 	github.com/hashicorp/hcl/v2 v2.24.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
 	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
-	github.com/jackc/puddle/v2 v2.2.3 // indirect
-	github.com/lesomnus/mkot v0.0.0-20261130071542-6644580dec1f // indirect
+	github.com/jackc/puddle/v2 v2.2.4 // indirect
+	github.com/lesomnus/mkot v0.0.0-20261206202930-9b30897e7a7a // indirect
 	github.com/lesomnus/mkot/mkotx v0.0.0-20261013182918-46d8b05a79b3 // indirect
 	github.com/lesomnus/mkot/pretty v0.0.0-20261013182918-46d8b05a79b3 // indirect
 	github.com/lesomnus/otx/otxgrpc v0.0.0-20261013182912-d2af55df512e // indirect
@@ -108,10 +108,10 @@ require (
 	github.com/notaryproject/notation-plugin-framework-go v1.0.0 // indirect
 	github.com/notaryproject/tspclient-go v1.0.0 // indirect
 	github.com/petermattis/goid v0.0.0-20260113132338-7c7de50cc741 // indirect
-	github.com/protobuf-orm/protobuf-merge v0.0.0-20261125032619-9acf880182c7 // indirect
-	github.com/protobuf-orm/protoc-gen-orm-ent v0.0.0-20261214031950-348288ed9ecf // indirect
-	github.com/protobuf-orm/protoc-gen-orm-go v0.0.0-20261202191629-165acd237828 // indirect
-	github.com/protobuf-orm/protoc-gen-orm-service v0.0.0-20261203111537-fbd22dfecfd7 // indirect
+	github.com/protobuf-orm/protobuf-merge v0.0.0-20261226070342-e483d54facb5 // indirect
+	github.com/protobuf-orm/protoc-gen-orm-ent v0.0.0-20261226070335-58fdc111fbc2 // indirect
+	github.com/protobuf-orm/protoc-gen-orm-go v0.0.0-20261226070923-fec90618186c // indirect
+	github.com/protobuf-orm/protoc-gen-orm-service v0.0.0-20261226070716-3bd88e11a67b // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/tidwall/btree v1.8.1 // indirect
 	github.com/veraison/go-cose v1.3.0 // indirect
@@ -133,7 +133,7 @@ require (
 	go.opentelemetry.io/otel/metric/x v0.70.0 // indirect
 	go.opentelemetry.io/otel/sdk v1.48.0 // indirect
 	go.opentelemetry.io/otel/sdk/log v1.48.0 // indirect
-	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
+	go.opentelemetry.io/proto/otlp v1.12.0 // indirect
 	go.opentelemetry.io/proto/slim/otlp v1.11.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
@@ -146,7 +146,7 @@ require (
 	golang.org/x/text v0.45.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	golang.org/x/tools v0.54.0 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.6.2 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 	oras.land/oras-go/v2 v2.6.2 // indirect
