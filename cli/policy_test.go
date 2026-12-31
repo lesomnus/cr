@@ -140,6 +140,7 @@ func TestPolicyFileReloads(t *testing.T) {
 	// is gone says so at once.
 	for _, bad := range []string{
 		"matches: [",
+		"permissions:\n  mix: {publish: [app], actions: [pull]}\n",
 		"matches:\n  x:\n    for: github\n    grant: [cr-release]\n",
 	} {
 		write(t, path, bad)
@@ -328,6 +329,76 @@ func TestPolicyCompact(t *testing.T) {
 		}
 	}
 	require.ElementsMatch(t, []string{"everyone.grant[0]", "bosun-ci.grant[0]", "pki"}, grants)
+}
+
+func TestPublishPermission(t *testing.T) {
+	const short = `
+permissions:
+  publish:
+    publish: ["app/**", "!app/private/**", "app/private/public"]
+matches:
+  release:
+    for: anyone
+    grant:
+      - publish
+      - publish: [image, bundle]
+      - repos: [digest]
+        actions: [pull, push]
+`
+	const full = `
+permissions:
+  publish:
+    repos: ["app/**", "!app/private/**", "app/private/public"]
+    actions: [pull, push, tag]
+matches:
+  release:
+    for: anyone
+    grant:
+      - publish
+      - repos: [image, bundle]
+        actions: [pull, push, tag]
+      - repos: [digest]
+        actions: [pull, push]
+`
+	dir := t.TempDir()
+	path := write(t, filepath.Join(dir, "short.yaml"), short)
+	want, err := newPolicyFile(write(t, filepath.Join(dir, "full.yaml"), full)).Load(t.Context())
+	require.NoError(t, err)
+	got, err := newPolicyFile(path).Load(t.Context())
+	require.NoError(t, err)
+	require.Equal(t, want, got)
+
+	p, _, err := readPolicy(path)
+	require.NoError(t, err)
+	anon := auth.Subject{ID: auth.Anonymous}
+	for _, repo := range []string{"image", "bundle", "app/worker", "app/private/public"} {
+		require.Equal(t, []auth.Action{auth.ActionPull, auth.ActionPush, auth.ActionTag}, p.Allow(anon, repo, auth.Actions), repo)
+	}
+	require.Empty(t, p.Allow(anon, "app/private/other", auth.Actions))
+	require.Equal(t, []auth.Action{auth.ActionPull, auth.ActionPush}, p.Allow(anon, "digest", auth.Actions))
+}
+
+func TestPublishPermissionRefuses(t *testing.T) {
+	for _, tc := range []struct{ fields, want string }{
+		{"publish: []", "no repos"},
+		{"publish: [app], repos: [other]", "publish cannot be combined"},
+		{"publish: [app], actions: [pull]", "publish cannot be combined"},
+		{"publish: [app], actions: []", "publish cannot be combined"},
+		{"publish: [], repos: [app], actions: [pull]", "publish cannot be combined"},
+		{"publish: ['!app']", "every pattern in repos takes away"},
+		{"repos: [app]", "no actions"},
+		{"repos: [app], actions: [publish]", `no action "publish"`},
+	} {
+		t.Run(tc.fields, func(t *testing.T) {
+			for _, c := range []struct{ file, name string }{
+				{"permissions:\n  shared: {" + tc.fields + "}\n", "shared"},
+				{"matches:\n  m:\n    for: anyone\n    grant:\n      - {" + tc.fields + "}\n", "m.grant[0]"},
+			} {
+				_, _, err := readPolicy(write(t, filepath.Join(t.TempDir(), "p.yaml"), c.file))
+				require.ErrorContains(t, err, `permission "`+c.name+`": `+tc.want)
+			}
+		})
+	}
 }
 
 func TestPolicyCompactRefuses(t *testing.T) {

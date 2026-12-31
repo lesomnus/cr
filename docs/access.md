@@ -383,6 +383,23 @@ permissions:
     actions: [pull]
 ```
 
+Use `publish` to grant `pull`, `push` and `tag` together. The following
+two permissions are equivalent.
+
+```yaml
+permissions:
+  short:
+    publish: ["acme/**", "!acme/private/**"]
+  explicit:
+    repos: ["acme/**", "!acme/private/**"]
+    actions: [pull, push, tag]
+```
+
+`publish` takes the same ordered list of repository globs as `repos`. A
+permission that uses it cannot also specify `repos` or `actions`. A bare
+`repos` list still requires `actions`. For uploads by digest only, keep
+`actions: [pull, push]`.
+
 `repos` are globs read in order, and the last that matches a repository
 decides, as in a `.gitignore`: one with `!` in front takes back what it
 matches, and one after that can give it again. A permission is read on its
@@ -451,6 +468,19 @@ same way, and is named by where it is -- `cr-release.grant[0]` -- in what
 `cr auth explain` and `cr auth test` say and in errors. It is the match's own:
 another match grants it by writing it again, or a permission both name. A
 `grant` may mix both forms.
+
+The same shorthand works in a match. Here the first entry names a shared
+permission and the second grants publication on one more repository.
+
+```yaml
+grant:
+  - library-read
+  - publish: [acme/app]
+```
+
+A string in `grant` always names a permission, even if the name is
+`publish`. Upgrade the registry and the CLI used to check the policy
+before using the new key. Older readers reject it.
 
 ## Globs
 

@@ -192,8 +192,16 @@ func rulesOf(f *cmd.PolicyFile, oidcs map[oidcKey]*auth.OIDC) (auth.Rules, error
 		}
 		r.Providers = append(r.Providers, pv)
 	}
+	addPermission := func(name string, p cmd.PermissionConfig) {
+		perm, err := permissionOf(p)
+		if err != nil {
+			errs = append(errs, fmt.Errorf("permission %q: %w", name, err))
+			return
+		}
+		r.Permissions[name] = perm
+	}
 	for name, p := range f.Permissions {
-		r.Permissions[name] = permissionOf(p)
+		addPermission(name, p)
 	}
 	for name, m := range f.Matches {
 		grant := make([]string, 0, len(m.Grant))
@@ -214,7 +222,7 @@ func rulesOf(f *cmd.PolicyFile, oidcs map[oidcKey]*auth.OIDC) (auth.Rules, error
 				errs = append(errs, fmt.Errorf("match %q: grant[%d]: a permission is already called %q", name, i, pn))
 				continue
 			}
-			r.Permissions[pn] = permissionOf(*g.Inline)
+			addPermission(pn, *g.Inline)
 			grant = append(grant, pn)
 		}
 		r.Matches[name] = auth.Match{For: m.For, When: m.When, Grant: grant}
@@ -232,12 +240,21 @@ func rulesOf(f *cmd.PolicyFile, oidcs map[oidcKey]*auth.OIDC) (auth.Rules, error
 	return r, errors.Join(errs...)
 }
 
-func permissionOf(p cmd.PermissionConfig) auth.Permission {
+func permissionOf(p cmd.PermissionConfig) (auth.Permission, error) {
+	if p.Publish != nil {
+		if p.Repos != nil || p.Actions != nil {
+			return auth.Permission{}, errors.New("publish cannot be combined with repos or actions")
+		}
+		return auth.Permission{
+			Repos:   p.Publish,
+			Actions: []auth.Action{auth.ActionPull, auth.ActionPush, auth.ActionTag},
+		}, nil
+	}
 	as := make([]auth.Action, len(p.Actions))
 	for i, v := range p.Actions {
 		as[i] = auth.Action(v)
 	}
-	return auth.Permission{Repos: p.Repos, Actions: as}
+	return auth.Permission{Repos: p.Repos, Actions: as}, nil
 }
 
 func provider(name string, p cmd.ProviderConfig, oidcs map[oidcKey]*auth.OIDC) (auth.Provider, error) {

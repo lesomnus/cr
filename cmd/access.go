@@ -108,6 +108,10 @@ type ProviderConfig struct {
 
 // PermissionConfig is actions on repositories.
 type PermissionConfig struct {
+	// Publish is shorthand for these repos with pull, push and tag.
+	// It is used in place of both Repos and Actions.
+	Publish []string `yaml:"publish"`
+
 	// Repos are globs, read in order: the last that matches a repository
 	// decides, and one with `!` in front takes back what it matches.
 	Repos []string `yaml:"repos"`
@@ -122,9 +126,8 @@ type MatchConfig struct {
 	// For is a provider's name, or `anyone` for every caller.
 	For string `yaml:"for"`
 
-	// Grant is the permissions granted: by name, or written out here, with
-	// the `repos` and `actions` a permission has, for one that is this
-	// match's alone.
+	// Grant lists named and inline permissions. An inline permission
+	// specifies either `publish` or both `repos` and `actions`.
 	Grant []GrantConfig `yaml:"grant"`
 
 	// When is claims of the caller's credential that must all hold, each
@@ -137,8 +140,9 @@ type MatchConfig struct {
 //
 //	grant:
 //	  - library-read             # by name
-//	  - repos: [acme/app]        # in place
-//	    actions: [pull, push, tag]
+//	  - publish: [acme/app]      # pull, push and tag
+//	  - repos: [acme/archive]    # explicit actions
+//	    actions: [pull, delete]
 type GrantConfig struct {
 	Name   string
 	Inline *PermissionConfig
