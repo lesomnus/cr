@@ -55,6 +55,10 @@ the config of every OCI artifact and signature, Docker's empty layer, the empty
 tar and the empty blob -- are answered from memory in every repository and
 never reach the store, unless `registry.disable_well_known` says otherwise.
 
+A client using [direct uploads](direct-uploads.md) stages a blob in S3.
+After a second push authorization cr publishes it with a server-side copy
+and a repository reference. Ordinary OCI uploads still send bytes to cr.
+
 ## The index
 
 Names live in a database: repositories, manifests with their media type,

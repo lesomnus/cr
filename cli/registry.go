@@ -30,6 +30,10 @@ import (
 // It is here and not in `cmd` because the stores it opens are a disk or a
 // bucket, and the sandbox that imports `cmd` has neither.
 func Registry(ctx context.Context, c *cmd.Config, s *cmd.Server) error {
+	direct, err := directUploads(c.Registry.Storage.Upload)
+	if err != nil {
+		return err
+	}
 	stores, err := Stores(c.Registry.Storage, meterOf(ctx))
 	if err != nil {
 		return err
@@ -77,6 +81,7 @@ func Registry(ctx context.Context, c *cmd.Config, s *cmd.Server) error {
 		Guard:            guard,
 		Redirect:         c.Registry.Storage.Redirect.Enabled,
 		RedirectTTL:      c.Registry.Storage.Redirect.Ttl,
+		DirectUploads:    direct,
 		Collector:        collector,
 		Proxies:          proxies,
 		Meter:            otx.From(ctx).Meter(),
@@ -379,4 +384,19 @@ func proxyVerify(c cmd.ProxyVerifyConfig) (*trust.Verifier, error) {
 		Identities: c.Identities,
 		TSARoots:   c.TSARoots,
 	})
+}
+
+func directUploads(c cmd.UploadConfig) (*registry.DirectUploads, error) {
+	switch c.Direct {
+	case "", "off":
+		return nil, nil
+	case "optional", "required":
+	default:
+		return nil, fmt.Errorf("registry.storage.upload.direct: expected off, optional or required")
+	}
+	key, err := os.ReadFile(c.DirectKeyFile)
+	if err != nil {
+		return nil, fmt.Errorf("registry.storage.upload.direct_key_file: %w", err)
+	}
+	return registry.NewDirectUploads(key, c.Direct == "required")
 }

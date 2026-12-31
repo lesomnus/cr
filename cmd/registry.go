@@ -237,8 +237,13 @@ type S3StorageConfig struct {
 	SpoolDir string `yaml:"spool_dir"`
 }
 
-// UploadConfig is how long a chunked upload lives.
+// UploadConfig controls staged and direct uploads.
 type UploadConfig struct {
+	// Direct is off (default), optional or required for blob uploads.
+	Direct string `yaml:"direct"`
+	// DirectKeyFile holds the shared signing key for direct completion tickets.
+	DirectKeyFile string `yaml:"direct_key_file"`
+
 	// TTL is how long an upload nobody appends to survives; zero is 24 hours.
 	TTL time.Duration `yaml:"ttl"`
 

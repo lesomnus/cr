@@ -50,6 +50,9 @@ type Config struct {
 	// RedirectTTL is how long such a URL is good for; zero is 15 minutes.
 	RedirectTTL time.Duration
 
+	// DirectUploads enables the prepare/complete extension. Nil keeps ordinary OCI uploads.
+	DirectUploads *DirectUploads
+
 	// Collector is what `/admin/gc` drives; nil serves no such endpoint.
 	Collector Collector
 
@@ -266,6 +269,9 @@ func (g *Registry) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			g.fail(w, r, errMethod)
 		}
 	case routeUpload:
+		if g.handleDirectUpload(w, r, name, arg) {
+			return
+		}
 		if arg == "" {
 			if r.Method != http.MethodPost {
 				g.fail(w, r, errMethod)

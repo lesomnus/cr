@@ -164,3 +164,27 @@ func TestProxyVerify(t *testing.T) {
 	_, err = proxy(cmd.ProxyVerifyConfig{Roots: []string{root}})
 	require.ErrorContains(t, err, "registry.proxies[0].verify.identities: none")
 }
+
+func TestDirectUploadConfig(t *testing.T) {
+	key := filepath.Join(t.TempDir(), "key")
+	c := cmd.UploadConfig{DirectKeyFile: key}
+	for _, mode := range []string{"", "off"} {
+		c.Direct = mode
+		u, err := directUploads(c)
+		require.NoError(t, err)
+		require.Nil(t, u)
+	}
+	c.Direct = "required"
+	_, err := directUploads(c)
+	require.Error(t, err)
+	require.NoError(t, os.WriteFile(key, make([]byte, 32), 0600))
+	for _, mode := range []string{"optional", "required"} {
+		c.Direct = mode
+		u, err := directUploads(c)
+		require.NoError(t, err)
+		require.NotNil(t, u)
+	}
+	c.Direct = "require"
+	_, err = directUploads(c)
+	require.Error(t, err)
+}

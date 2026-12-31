@@ -163,6 +163,7 @@ ETags; AWS S3 and MinIO have both. With `redirect.enabled`, a blob `GET` is
 answered `307` with a URL signed for `public_endpoint`, so the bytes go from the
 bucket to the client, which has to be able to reach that endpoint. `HEAD` and
 manifests are always answered by cr.
+For clients that can send layers straight to S3, see [direct blob uploads](direct-uploads.md).
 
 A blob whose digest and size cr knows before it reads it is streamed to the
 bucket as it is read, with its SHA-256 as `x-amz-checksum-sha256` so that the
