@@ -8,238 +8,125 @@
  * run time -- and implements reading, writing, normalizing and reconciling
  * once, for every entity there is.
  *
+ * What the ORM's schema says of an entity is in `entities.g.ts`; what is added
+ * here is payday's.
+ *
  * @module
  */
 
 import type { EntityDesc } from '@lesomnus/payday/store'
 
-import { AccessSchema } from './app/payday/access_pb.js'
-import { ArchivedSchema } from './app/payday/archived_pb.js'
-import { AuditSchema } from './app/payday/audit_pb.js'
-import { GcRunSchema } from './app/gc_run_pb.js'
-import { HolderSchema } from './app/payday/holder_pb.js'
-import { ManifestSchema } from './app/manifest_pb.js'
-import { ManifestBlobSchema } from './app/manifest_blob_pb.js'
-import { OrphanCandidateSchema, OrphanScanSchema } from './app/orphan_candidate_pb.js'
-import { OutboxSchema } from './app/payday/outbox_pb.js'
-import { OwedSchema } from './app/payday/owed_pb.js'
-import { ReferrersSnapshotSchema } from './app/referrers_snapshot_pb.js'
-import { RepositorySchema } from './app/repository_pb.js'
-import { RowSealSchema } from './app/payday/rowseal_pb.js'
-import { StoreMarkSchema } from './app/payday/storemark_pb.js'
-import { TagSchema } from './app/tag_pb.js'
-import { TagRuleSchema } from './app/tag_rule_pb.js'
-import { TenantSchema } from './app/payday/tenant_pb.js'
-import { AccessService } from './app/payday/access_svc_pb.js'
-import { ArchivedService } from './app/payday/archived_svc_pb.js'
-import { AuditService } from './app/payday/audit_svc_pb.js'
-import { GcRunService } from './app/gc_run_svc_pb.js'
-import { HolderService } from './app/payday/holder_svc_pb.js'
-import { ManifestService } from './app/manifest_svc_pb.js'
-import { ManifestBlobService } from './app/manifest_blob_svc_pb.js'
-import { OrphanCandidateService, OrphanScanService } from './app/orphan_candidate_svc_pb.js'
-import { OutboxService } from './app/payday/outbox_svc_pb.js'
-import { OwedService } from './app/payday/owed_svc_pb.js'
-import { ReferrersSnapshotService } from './app/referrers_snapshot_svc_pb.js'
-import { RepositoryService } from './app/repository_svc_pb.js'
-import { RowSealService } from './app/payday/rowseal_svc_pb.js'
-import { StoreMarkService } from './app/payday/storemark_svc_pb.js'
-import { TagService } from './app/tag_svc_pb.js'
-import { TagRuleService } from './app/tag_rule_svc_pb.js'
-import { TenantService } from './app/payday/tenant_svc_pb.js'
+import * as orm from './entities.g.js'
 
 /** app.Access, as the store holds it. */
 export const Access = {
-	typeName: "app.Access",
-	schema: AccessSchema,
+	...orm.Access,
 	domain: 6,
-	key: "id",
-	ids: ["id", "tenantId", "actorId", "actorTenantId", "subjects"],
-	service: AccessService,
 } as const satisfies EntityDesc
 
 /** app.Archived, as the store holds it. */
 export const Archived = {
-	typeName: "app.Archived",
-	schema: ArchivedSchema,
+	...orm.Archived,
 	domain: 5,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: ArchivedService,
 } as const satisfies EntityDesc
 
 /** app.Audit, as the store holds it. */
 export const Audit = {
-	typeName: "app.Audit",
-	schema: AuditSchema,
+	...orm.Audit,
 	domain: 3,
-	key: "id",
-	ids: ["id", "tenantId", "actorId", "callerId", "callerTenantId", "objectId", "actorTenantId", "counterpartTenantId"],
-	service: AuditService,
 } as const satisfies EntityDesc
 
 /** app.GcRun, as the store holds it. */
 export const GcRun = {
-	typeName: "app.GcRun",
-	schema: GcRunSchema,
+	...orm.GcRun,
 	domain: 14,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: GcRunService,
 } as const satisfies EntityDesc
 
 /** app.Holder, as the store holds it. */
 export const Holder = {
-	typeName: "app.Holder",
-	schema: HolderSchema,
+	...orm.Holder,
 	domain: 2,
-	version: "dateUpdated",
-	refs: [{ field: "tenant", to: "app.Tenant" }],
-	alias: "alias",
-	key: "id",
-	ids: ["id"],
-	service: HolderService,
+	alias: 'alias',
 } as const satisfies EntityDesc
 
 /** app.Manifest, as the store holds it. */
 export const Manifest = {
-	typeName: "app.Manifest",
-	schema: ManifestSchema,
+	...orm.Manifest,
 	domain: 9,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: ManifestService,
 } as const satisfies EntityDesc
 
 /** app.ManifestBlob, as the store holds it. */
 export const ManifestBlob = {
-	typeName: "app.ManifestBlob",
-	schema: ManifestBlobSchema,
+	...orm.ManifestBlob,
 	domain: 10,
-	key: "id",
-	ids: ["id"],
-	service: ManifestBlobService,
 } as const satisfies EntityDesc
 
 /** app.OrphanCandidate, as the store holds it. */
 export const OrphanCandidate = {
-	typeName: "app.OrphanCandidate",
-	schema: OrphanCandidateSchema,
+	...orm.OrphanCandidate,
 	domain: 16,
-	key: "id",
-	ids: ["id"],
-	service: OrphanCandidateService,
 } as const satisfies EntityDesc
 
 /** app.OrphanScan, as the store holds it. */
 export const OrphanScan = {
-	typeName: "app.OrphanScan",
-	schema: OrphanScanSchema,
+	...orm.OrphanScan,
 	domain: 17,
-	key: "id",
-	ids: ["id"],
-	service: OrphanScanService,
 } as const satisfies EntityDesc
 
 /** app.Outbox, as the store holds it. */
 export const Outbox = {
-	typeName: "app.Outbox",
-	schema: OutboxSchema,
+	...orm.Outbox,
 	domain: 4,
-	key: "id",
-	ids: ["id", "tenantId", "actorId", "objectId"],
-	service: OutboxService,
 } as const satisfies EntityDesc
 
 /** app.Owed, as the store holds it. */
 export const Owed = {
-	typeName: "app.Owed",
-	schema: OwedSchema,
+	...orm.Owed,
 	domain: 254,
-	key: "id",
-	ids: ["id", "object", "heldBy"],
-	service: OwedService,
 } as const satisfies EntityDesc
 
 /** app.ReferrersSnapshot, as the store holds it. */
 export const ReferrersSnapshot = {
-	typeName: "app.ReferrersSnapshot",
-	schema: ReferrersSnapshotSchema,
+	...orm.ReferrersSnapshot,
 	domain: 15,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: ReferrersSnapshotService,
 } as const satisfies EntityDesc
 
 /** app.Repository, as the store holds it. */
 export const Repository = {
-	typeName: "app.Repository",
-	schema: RepositorySchema,
+	...orm.Repository,
 	domain: 8,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: RepositoryService,
 } as const satisfies EntityDesc
 
 /** app.RowSeal, as the store holds it. */
 export const RowSeal = {
-	typeName: "app.RowSeal",
-	schema: RowSealSchema,
+	...orm.RowSeal,
 	domain: 255,
-	key: "id",
-	ids: ["id", "tenantId"],
-	service: RowSealService,
 } as const satisfies EntityDesc
 
 /** app.StoreMark, as the store holds it. */
 export const StoreMark = {
-	typeName: "app.StoreMark",
-	schema: StoreMarkSchema,
+	...orm.StoreMark,
 	domain: 253,
-	key: "id",
-	ids: ["id"],
-	service: StoreMarkService,
 } as const satisfies EntityDesc
 
 /** app.Tag, as the store holds it. */
 export const Tag = {
-	typeName: "app.Tag",
-	schema: TagSchema,
+	...orm.Tag,
 	domain: 11,
-	version: "dateUpdated",
-	key: "id",
-	ids: ["id"],
-	service: TagService,
 } as const satisfies EntityDesc
 
 /** app.TagRule, as the store holds it. */
 export const TagRule = {
-	typeName: "app.TagRule",
-	schema: TagRuleSchema,
+	...orm.TagRule,
 	domain: 13,
-	version: "dateUpdated",
-	refs: [{ field: "tenant", to: "app.Tenant" }],
-	alias: "alias",
-	key: "id",
-	ids: ["id"],
-	service: TagRuleService,
+	alias: 'alias',
 } as const satisfies EntityDesc
 
 /** app.Tenant, as the store holds it. */
 export const Tenant = {
-	typeName: "app.Tenant",
-	schema: TenantSchema,
+	...orm.Tenant,
 	domain: 1,
-	version: "dateUpdated",
-	alias: "alias",
-	key: "id",
-	ids: ["id"],
-	service: TenantService,
+	alias: 'alias',
 } as const satisfies EntityDesc
 
 /** Every entity of this app, which is what a store is opened over. */

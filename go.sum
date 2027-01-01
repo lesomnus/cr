@@ -134,8 +134,8 @@ github.com/lesomnus/otx v0.0.0-20261216153014-2e0be8e6d728 h1:mqp7mf/tmIx3dBcktA
 github.com/lesomnus/otx v0.0.0-20261216153014-2e0be8e6d728/go.mod h1:iYDRB4FBeBTBkfbsG/HXCEkaR9OlKQwus8LAJjcBxMM=
 github.com/lesomnus/otx/otxgrpc v0.0.0-20261013182912-d2af55df512e h1:Gn/gSqCdHINQbIrR0tcgzx9Diyi2gsbkxqUQZuwysbM=
 github.com/lesomnus/otx/otxgrpc v0.0.0-20261013182912-d2af55df512e/go.mod h1:4f44cLB2NM6g+O4Fr5PHDdHNuL91EfbUosAipbDXSwo=
-github.com/lesomnus/payday v0.2.1 h1:xQw7X3GKvVGUiqA2AkPPlhbFEb23ds94HLWfT1+kUlU=
-github.com/lesomnus/payday v0.2.1/go.mod h1:19yh4DmyCVPec34fEolwpgWEuZEih7Nfqdi6ZTpJ5VU=
+github.com/lesomnus/payday v0.3.0 h1:mzs4zICyyXXi179YzsAyv+PYMSGzpmzWvS00gStNQP4=
+github.com/lesomnus/payday v0.3.0/go.mod h1:rftKZcMBpCEdp1hPRlhwFYBupxkq6DyGfpxMMtu8vQg=
 github.com/lesomnus/protobuf-patch v0.1.0 h1:6HKVXNr3/Fo0Jx1tWD2v0GszCPqtkVgqplc7/cNkzJs=
 github.com/lesomnus/protobuf-patch v0.1.0/go.mod h1:0sqL1bt/0v8atiVioyoJ25XQnZcn8zA9GYM1DvC4i5o=
 github.com/lesomnus/pwr v0.0.0-20261015171245-2ec220d490d1 h1:s3Bg92kjlJWK1bGlbJlObXZnRVRMXYDMZCRd3sqer6U=
@@ -193,6 +193,8 @@ github.com/protobuf-orm/protoc-gen-orm-go v0.0.0-20261226070923-fec90618186c h1:
 github.com/protobuf-orm/protoc-gen-orm-go v0.0.0-20261226070923-fec90618186c/go.mod h1:Wmf5GnYC14TMqbqZDu9npVMtLsQsSgnjW4BeDOPHGV4=
 github.com/protobuf-orm/protoc-gen-orm-service v0.0.0-20261226070716-3bd88e11a67b h1:c8aRCv7bJnMCv+TXI7uj5ufIm54ILIEzIpePgPZDtZ8=
 github.com/protobuf-orm/protoc-gen-orm-service v0.0.0-20261226070716-3bd88e11a67b/go.mod h1:D9RpWUIN3Om3bNBGW4gwZdIMYu0f+t9PmZS7Czh//As=
+github.com/protobuf-orm/protoc-gen-orm-ts v0.0.0-20261229113158-21993790f175 h1:XUjEgbFBCIhkwcdZ1iYJmGomyJZ5CuLpv4vbD9O3cjw=
+github.com/protobuf-orm/protoc-gen-orm-ts v0.0.0-20261229113158-21993790f175/go.mod h1:pSOy/ow8Px0WIYXkV5Fqg7HYCMDsfbbYht+O3ktLB4Q=
 github.com/protocolbuffers/protoscope v0.0.0-20221109213918-8e7a6aafa2c9 h1:arwj11zP0yJIxIRiDn22E0H8PxfF7TsTrc2wIPFIsf4=
 github.com/protocolbuffers/protoscope v0.0.0-20221109213918-8e7a6aafa2c9/go.mod h1:SKZx6stCn03JN3BOWTwvVIO2ajMkb/zQdTceXYhKw/4=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
@@ -286,10 +288,10 @@ golang.org/x/crypto v0.13.0/go.mod h1:y6Z2r+Rw4iayiXXAIxJIDAJ1zMW4yaTpebo8fPOliY
 golang.org/x/crypto v0.19.0/go.mod h1:Iy9bg/ha4yyC70EfRS8jz+B6ybOBKMaSxLj6P6oBDfU=
 golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v8=
 golang.org/x/crypto v0.31.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
-golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
-golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
-golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0 h1:hCuDbJvr2iO8wa4DdUepjd3reH0f4NjtIRpzq/Ef98Q=
-golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0/go.mod h1:VuBSChp6hKKsNlZeim+zdYf6WqX/LiHrHn6IRHeBvM4=
+golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
+golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
+golang.org/x/exp v0.0.0-20261221221335-b60be12c2001 h1:3lIWPYDjtq0tNi9p9znXm2uQA+O8wCwfsFJo1YX3iuo=
+golang.org/x/exp v0.0.0-20261221221335-b60be12c2001/go.mod h1:yQNWZSf4gBbOR5JnOhNe004XISHw2NlzKE9YD4krasM=
 golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
 golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
 golang.org/x/mod v0.12.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
