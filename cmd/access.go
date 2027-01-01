@@ -223,10 +223,16 @@ type RosterConfig struct {
 	// configuration: the listener its people and apps call.
 	Url string `yaml:"url"`
 
-	// Key is the `rk_` key `roster key add --service cr` made, which must be
-	// allowed `/payday.TokenService/Introspect`, `/roster.HolderService/Get`
-	// and `/roster.TenantService/Get`.
+	// Key is cr's own: a key of the deployment's (`rk_`), or one of a tenant's
+	// for cr's holder there (`rt_`). That holder must be allowed
+	// `/payday.TokenService/Introspect`, `/roster.HolderService/Get` and
+	// `/roster.TenantService/Get`.
 	Key string `yaml:"key"`
+
+	// Tenant is whose keys are accepted, by alias or identifier: the tenant an
+	// `rk_` key is answered in, and required with one. An `rt_` key says its
+	// own, and is refused beside one.
+	Tenant string `yaml:"tenant"`
 }
 
 type ManagementTokenConfig struct {

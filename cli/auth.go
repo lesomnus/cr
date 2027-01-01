@@ -89,7 +89,7 @@ func Management(c *cmd.Config, s *cmd.Server) (pdauth.Handler, error) {
 
 	var remote pdauth.TokenStore
 	if r := c.Management.Roster; r.Url != "" {
-		client, err := roster.NewClient(r.Url, r.Key)
+		client, err := roster.NewClient(r.Url, r.Key, r.Tenant)
 		if err != nil {
 			return nil, fmt.Errorf("management.roster: %w", err)
 		}

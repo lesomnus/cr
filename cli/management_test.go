@@ -187,3 +187,12 @@ func TestManagementWritesNeedPersistentHolder(t *testing.T) {
 		require.Len(t, rows.GetItems(), tt.count)
 	}
 }
+
+func TestManagementRosterNamesItsTenant(t *testing.T) {
+	roster := cmd.RosterConfig{Url: "https://roster.example.com", Key: "rk_test"}
+	_, err := Management(&cmd.Config{Management: cmd.ManagementConfig{Roster: roster}}, &cmd.Server{})
+	require.ErrorContains(t, err, "management.roster")
+	roster.Tenant = "acme"
+	_, err = Management(&cmd.Config{Management: cmd.ManagementConfig{Roster: roster}}, &cmd.Server{})
+	require.NoError(t, err)
+}

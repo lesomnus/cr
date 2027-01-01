@@ -881,18 +881,31 @@ With no tokens and no roster, nothing over the network may use it; `cr <entity>
 [roster](https://github.com/lesomnus/roster) issued is a caller too, for the
 methods it allows -- `/app.TagRuleService/*` and the like -- and the tenant and
 holder it names are put up here the first time they are seen, which is how
-tag rules come to belong to roster's tenants:
+tag rules come to belong to roster's tenant:
 
 ```yaml
 management:
   roster:
     url: https://roster.example.com   # roster's data plane over HTTP, its `server.http`
     key: rk_...
+    tenant: acme                      # whose keys are accepted
 ```
 
+roster answers whose a key is only to the app the key is for, so cr is
+installed in the tenant as an app, and a key is made for it:
+
 ```sh
-roster key add --service cr --allow '/payday.TokenService/Introspect,/roster.HolderService/Get,/roster.TenantService/Get'
+roster --as admin control key add --narrowed cr     # the rk_ above
+roster --as admin app install --tenant acme \
+  --allow '/payday.TokenService/Introspect,/roster.HolderService/Get,/roster.TenantService/Get' \
+  --serves '/app.*/*' --administer admin cr
+roster --as admin key add --tenant acme --holder kim --app cr --allow '/app.TagRuleService/*'
 ```
+
+A tenant's own key for cr's holder (`rt_`) works in place of the `rk_`, with no
+`tenant`. A key that is not for cr, one that has ended and one whose holder is
+suspended are all `unauthenticated`. cr goes by the methods a key names, so a
+key that names none, as a terminal's sign-in may, is allowed nothing here.
 
 Tag rules are written through it. Repositories, manifests, tags and collection
 runs are the registry's to write, and read-only there, except a repository's
