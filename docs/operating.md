@@ -8,8 +8,8 @@ several, garbage collection, the index, pull-through caches, health, export and 
 ## Running
 
 `compose.yaml` stands up cr on MinIO and PostgreSQL, with a pull-through cache
-of Docker Hub, an `admin` token and anonymous pull, catalog and search; its
-header says how to push to it.
+of Docker Hub and no `auth:`, so anybody who reaches the port may push and
+delete; its header says how to push to it.
 
 The binary reads `cr.yaml` from the working directory, or the file `--config`
 names, and every setting can be overridden by a `CR_*` environment variable:
@@ -60,7 +60,7 @@ the guard on.
 runs `cr serve` as a non-root user with no shell, exposes the registry on port
 5000, and takes its configuration from `--config` or `CR_*` variables. Every
 commit on `main` that passes CI is pushed under four tags, and a release --
-a git tag `vX.Y.Z` -- under a fifth:
+a git tag `vX.Y.Z` -- under the same four with that tag in place of `:edge`:
 
 | tag | |
 | --- | --- |
@@ -84,7 +84,7 @@ Each pushed image also has an SBOM attached as an OCI referrer (`application/vnd
 scanner finds it without pulling the image. That one is **the whole image**,
 not just the binary: CI merges the build's SBOM with a scan of the image once
 pushed ([lesomnus/sbom-attach](https://github.com/lesomnus/sbom-attach)), and signs it. The modules keep the build's licenses, and the
-base's Debian packages are added (`pkg:deb/debian/...?distro=debian-12`). The
+base's Debian packages are added (`pkg:deb/debian/...?distro=debian-13.x`). The
 copy inside the image cannot include the scan of the image it is in, so it
 lists the binary's modules only. Read the referrer when you want everything:
 
@@ -949,7 +949,7 @@ What is measured:
 | `cr.repositories`, `cr.manifests`, `cr.tags` | how much the index holds, counted after every collection |
 | `cr.index.pulls.pending`, `cr.index.pulls.dropped`, `cr.index.pulls.flush.duration` | the pull bookkeeping: rows waiting when a flush began, touches dropped for there being more than 100,000 waiting, and how long a flush took |
 | `cr.uploads` | blob uploads that ended, by `cr.upload.outcome`: `completed`, `exists` for a digest the repository already had, `mounted` from another repository, `cancelled`. The ones that expired are `cr.gc.reclaimed` with `cr.gc.what=uploads` |
-| `cr.auth.logins` | credentials checked, by `cr.auth.authenticator` (`oidc`, `exchange`, or `none` when nobody accepted) and `cr.auth.outcome` (`ok`, `refused`); a burst of refusals is a leaked key or a broken configuration |
+| `cr.auth.logins` | credentials checked, by `cr.auth.authenticator` (`oidc`, `jwt`, `secret`, `mtls`, `exchange`, or `none` when nobody accepted) and `cr.auth.outcome` (`ok`, `refused`); a burst of refusals is a leaked key or a broken configuration |
 | `cr.auth.denied` | actions refused, by `cr.auth.action` and `cr.auth.at`: `token` when a token was issued without them, `request` when a request asked for them without a token |
 | `cr.auth.policy.age`, `cr.auth.policy.refresh.errors` | seconds since the policy file and the tag rules in the database were last loaded, and the loads that failed; a load that fails keeps the policy in force, and the age is how that shows |
 | `cr.auth.policy.revision` | 1, with the revision of the policy file in force as `cr.auth.policy.revision`: replicas with different ones have not all read the same file yet |
