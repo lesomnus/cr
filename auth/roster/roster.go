@@ -2,11 +2,12 @@
 // holder and the tenant it names, by alias as well as by identifier.
 //
 // It speaks Connect's JSON over HTTP to roster's data plane -- the listener
-// its people and apps call, `server.http` in roster's configuration -- with
-// the key `roster key add --service cr` made. That key is a row of roster's
-// control plane, but the control plane's own listener holds none of the
-// holders and tenants cr asks about. cr carries none of roster's generated
-// code and needs none of its versions to agree with its own.
+// its people and apps call, `server.http` in roster's configuration -- as the
+// holder cr is in one tenant there. roster answers whose a key is only to the
+// app the key is for, and that app is a holder of the key's tenant, so a call
+// made as no tenant's holder is told of every key that there is none. cr
+// carries none of roster's generated code and needs none of its versions to
+// agree with its own.
 package roster
 
 import (
@@ -34,6 +35,7 @@ import (
 type Client struct {
 	base string
 	key  string
+	at   string // what `roster-at` says, empty for a tenant's own key
 	http *http.Client
 	now  func() time.Time
 
@@ -41,7 +43,16 @@ type Client struct {
 	names map[string]named
 }
 
-func NewClient(baseURL, key string) (*Client, error) {
+const (
+	prefixDeployment = "rk_"
+	prefixTenant     = "rt_"
+)
+
+// NewClient calls the roster at baseURL with cr's own key. A key of the
+// deployment's (`rk_`) is answered as the holder that tenant, an alias or an
+// identifier, nominated for it. A key of a tenant's (`rt_`) is of its tenant
+// already, and takes none.
+func NewClient(baseURL, key, tenant string) (*Client, error) {
 	u, err := url.Parse(baseURL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return nil, fmt.Errorf("roster: url %q: want an http or https URL", baseURL)
@@ -49,7 +60,22 @@ func NewClient(baseURL, key string) (*Client, error) {
 	if key == "" {
 		return nil, errors.New("roster: no key")
 	}
+	at := ""
+	switch {
+	case strings.HasPrefix(key, prefixDeployment):
+		if tenant == "" {
+			return nil, errors.New("roster: tenant: an rk_ key needs the tenant whose keys it is asked about")
+		}
+		at = "@" + tenant
+	case strings.HasPrefix(key, prefixTenant):
+		if tenant != "" {
+			return nil, errors.New("roster: tenant: an rt_ key is of its own tenant and takes none")
+		}
+	default:
+		return nil, errors.New("roster: key: want one that begins rk_ or rt_")
+	}
 	return &Client{
+		at:    at,
 		base:  strings.TrimSuffix(baseURL, "/"),
 		key:   key,
 		http:  &http.Client{},
@@ -103,6 +129,9 @@ func (c *Client) request(ctx context.Context, procedure, contentType string, bod
 	req.Header.Set("Content-Type", contentType)
 	req.Header.Set("Connect-Protocol-Version", "1")
 	req.Header.Set("Authorization", "Bearer "+c.key)
+	if c.at != "" {
+		req.Header.Set("Roster-At", c.at)
+	}
 	return req, nil
 }
 

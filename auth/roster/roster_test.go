@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"sync/atomic"
 	"testing"
 
@@ -18,7 +19,8 @@ import (
 
 // fake is roster's data plane, as much of it as cr calls, answering the way
 // the real one does: an introspection names the holder and its tenant by
-// identifier alone.
+// identifier alone, and is answered only to cr's holder in the key's tenant,
+// which a deployment key is where `roster-at` names that tenant.
 type fake struct {
 	srv    *httptest.Server
 	holder []byte
@@ -38,13 +40,21 @@ func newFake(t *testing.T) *fake {
 		mux.HandleFunc("/"+procedure, func(w http.ResponseWriter, r *http.Request) {
 			f.calls.Add(1)
 			w.Header().Set("Content-Type", "application/json")
-			if r.Header.Get("Authorization") != "Bearer rk_test" || r.Header.Get("Connect-Protocol-Version") != "1" {
+			key, at := r.Header.Get("Authorization"), r.Header.Values("Roster-At")
+			known := key == "Bearer rk_test" && (len(at) == 0 || slices.Equal(at, []string{"@acme"})) ||
+				key == "Bearer rt_cr" && len(at) == 0
+			if !known || r.Header.Get("Connect-Protocol-Version") != "1" {
 				w.WriteHeader(http.StatusUnauthorized)
 				json.NewEncoder(w).Encode(map[string]string{"code": "unauthenticated", "message": "who is this"})
 				return
 			}
 			var body map[string]any
 			json.NewDecoder(r.Body).Decode(&body)
+			if key == "Bearer rk_test" && len(at) == 0 {
+				w.WriteHeader(http.StatusNotFound)
+				json.NewEncoder(w).Encode(map[string]string{"code": "not_found", "message": "no such token"})
+				return
+			}
 			code, v := h(body)
 			w.WriteHeader(code)
 			json.NewEncoder(w).Encode(v)
@@ -84,20 +94,44 @@ func newFake(t *testing.T) *fake {
 }
 
 func TestTokenService(t *testing.T) {
-	ctx := context.Background()
-	f := newFake(t)
-	c, err := NewClient(f.srv.URL, "rk_test")
-	require.NoError(t, err)
+	for _, tt := range []struct{ name, key, tenant string }{
+		{"a deployment key in a tenant", "rk_test", "acme"},
+		{"a tenant's own key", "rt_cr", ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			f := newFake(t)
+			c, err := NewClient(f.srv.URL, tt.key, tt.tenant)
+			require.NoError(t, err)
 
-	// roster answers with identifiers; the management API's mirror puts the
-	// rows up under the names.
-	res, err := c.TokenService().Introspect(ctx, pdpb.TokenIntrospectRequest_builder{Token: "rt_good"}.Build())
-	require.NoError(t, err)
-	require.Equal(t, f.holder, res.GetId())
-	require.Equal(t, f.tenant, res.GetTenantId())
-	require.Equal(t, "acme", res.GetTenant())
-	require.Equal(t, "ci", res.GetAlias())
+			// roster answers with identifiers; the management API's mirror puts
+			// the rows up under the names.
+			res, err := c.TokenService().Introspect(ctx, pdpb.TokenIntrospectRequest_builder{Token: "rt_good"}.Build())
+			require.NoError(t, err)
+			require.Equal(t, f.holder, res.GetId())
+			require.Equal(t, f.tenant, res.GetTenantId())
+			require.Equal(t, "acme", res.GetTenant())
+			require.Equal(t, "ci", res.GetAlias())
+			require.Equal(t, []string{"/app.TagRuleService/*"}, res.GetGrant().GetActions())
 
-	_, err = c.TokenService().Introspect(ctx, pdpb.TokenIntrospectRequest_builder{Token: "rt_nope"}.Build())
-	require.Equal(t, codes.NotFound, status.Code(err))
+			_, err = c.TokenService().Introspect(ctx, pdpb.TokenIntrospectRequest_builder{Token: "rt_nope"}.Build())
+			require.Equal(t, codes.NotFound, status.Code(err))
+		})
+	}
+}
+
+// A key and a tenant that do not go together are refused before anything is
+// asked: roster would answer that every token is unknown.
+func TestNewClientKeyAndTenant(t *testing.T) {
+	for _, tt := range []struct{ name, key, tenant string }{
+		{"a deployment key in no tenant", "rk_test", ""},
+		{"a tenant's own key and a tenant", "rt_cr", "acme"},
+		{"no key of roster's", "test", "acme"},
+		{"no key", "", "acme"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := NewClient("https://roster.example.com", tt.key, tt.tenant)
+			require.Error(t, err)
+		})
+	}
 }
