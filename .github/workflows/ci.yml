@@ -130,7 +130,7 @@ jobs:
   # `docker-bake.hcl` names, `:edge` among them; a tag `v*` pushes them with
   # the tag in place of `:edge`, and stamps the binary with it.
   image:
-    needs: [go, postgres, conformance, sandbox]
+    needs: [go, postgres, zot-import, conformance, sandbox]
     runs-on: ubuntu-latest
 
     permissions:
